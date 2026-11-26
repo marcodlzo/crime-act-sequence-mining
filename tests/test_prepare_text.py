@@ -119,3 +119,129 @@ def test_without_headings_the_narrative_ends_where_the_lower_court_ruling_is_quo
     ]
 
 
+@pytest.mark.parametrize(
+    "text, sentences",
+    [
+        ("He ran. She stayed.", ["He ran.", "She stayed."]),
+        ("He violated Sec. 5 of R.A. No. 9165. He was arrested.", ["He violated Sec. 5 of R.A. No. 9165.", "He was arrested."]),
+        ("PO1 Cruz and Atty. Reyes met at 9 p.m. They talked.", ["PO1 Cruz and Atty. Reyes met at 9 p.m.", "They talked."]),
+        ("Justice M. Lopez concurred. Done.", ["Justice M. Lopez concurred.", "Done."]),
+        ("See People v. Santos. It applies.", ["See People v. Santos.", "It applies."]),
+        ("He asked, \"Why?\" Then he left.", ["He asked, \"Why?\"", "Then he left."]),
+    ],
+)
+def test_split_sentences(text, sentences):
+    assert split_sentences(text) == sentences
+
+
+@pytest.fixture(scope="module")
+def matcher():
+    return OffenseMatcher(pd.read_csv(LEXICON_PATH))
+
+
+def test_the_supreme_courts_own_finding_of_guilt_is_the_final_offense(matcher):
+    result = convictions(WITH_PROSECUTION_VERSION, matcher)
+
+    assert result["final_offenses"] == ["MURDER"]
+    assert result["lower_court_offenses"] == ["HOMICIDE"]
+    assert not result["acquitted"]
+
+
+def test_when_the_supreme_court_only_affirms_the_lower_court_offense_is_final(matcher):
+    result = convictions(WITHOUT_HEADINGS, matcher)
+
+    assert result["final_offenses"] == ["QUALIFIED_THEFT"]
+
+
+def test_an_acquittal_is_recorded(matcher):
+    paragraphs = [
+        p("WHEREFORE, the accused is found GUILTY beyond reasonable doubt of Rape. SO ORDERED.", True),
+        p("WHEREFORE, the appeal is GRANTED. Accused-appellant is ACQUITTED of the crime of Rape for failure of the prosecution to prove his guilt beyond reasonable doubt."),
+    ]
+
+    result = convictions(paragraphs, matcher)
+
+    assert result["acquitted"]
+    assert result["final_offenses"] == []
+    assert result["lower_court_offenses"] == ["RAPE"]
+
+
+def test_vacating_an_acquittal_is_not_an_acquittal(matcher):
+    paragraphs = [
+        p("WHEREFORE, the accused is found GUILTY beyond reasonable doubt of Murder. SO ORDERED.", True),
+        p("WHEREFORE, the Decision is AFFIRMED with MODIFICATIONS. The acquittal of accused Marvin is deemed VACATED."),
+    ]
+
+    result = convictions(paragraphs, matcher)
+
+    assert not result["acquitted"]
+    assert result["final_offenses"] == ["MURDER"]
+
+
+def test_an_acquittal_on_one_count_keeps_the_affirmed_convictions(matcher):
+    paragraphs = [
+        p("WHEREFORE, the accused is found GUILTY beyond reasonable doubt of Rape. SO ORDERED.", True),
+        p("WHEREFORE, the Decision is AFFIRMED with MODIFICATION: the damages are increased; and "
+          "the appellant is ACQUITTED in Criminal Case No. 24762-R. SO ORDERED."),
+    ]
+
+    result = convictions(paragraphs, matcher)
+
+    assert not result["acquitted"]
+    assert result["final_offenses"] == ["RAPE"]
+
+
+def test_guilty_as_charged_uses_the_offenses_named_before_the_narrative(matcher):
+    paragraphs = [
+        p("Criminal Case No. 15711-13"),
+        p("(For Violation of Section 5 of Republic Act No. 9165)"),
+        p("The Facts"),
+        p("The accused sold a sachet to the poseur-buyer."),
+        p("Issue"),
+        p("WHEREFORE, the accused is found GUILTY as charged. SO ORDERED.", True),
+        p("ACCORDINGLY, the appeal is DENIED."),
+    ]
+
+    assert convictions(paragraphs, matcher)["final_offenses"] == ["ILLEGAL_SALE_OF_DRUGS"]
+
+
+def test_charges_in_captions_are_found_when_the_decision_has_no_facts_heading(matcher):
+    paragraphs = [
+        p("This Court resolves the Appeal from the Decision of the Court of Appeals."),
+        p("Criminal Case No. 15711-13"),
+        p("(For Violation of Section 11 of Republic Act No. 9165)"),
+        p("The accused was caught with a sachet of shabu."),
+        p("WHEREFORE, the accused is found GUILTY as charged. SO ORDERED.", True),
+        p("ACCORDINGLY, the appeal is DENIED."),
+    ]
+
+    assert convictions(paragraphs, matcher)["final_offenses"] == ["ILLEGAL_POSSESSION_OF_DRUGS"]
+
+
+def test_guilty_of_the_crime_charged_uses_a_charge_named_in_the_narrative(matcher):
+    paragraphs = [
+        p("Appellant was charged with violation of Section 5, Article II of R.A. No. 9165."),
+        p("The poseur-buyer handed the marked money to appellant."),
+        p("WHEREFORE, the court finds accused GUILTY beyond reasonable doubt of the crime charged. SO ORDERED.", True),
+        p("WHEREFORE, the Decision of the Court of Appeals is AFFIRMED."),
+    ]
+
+    assert convictions(paragraphs, matcher)["final_offenses"] == ["ILLEGAL_SALE_OF_DRUGS"]
+
+
+def test_a_statute_named_after_the_sentence_is_still_found(matcher):
+    paragraphs = [
+        p("WHEREFORE, the Court finds accused GUILTY beyond reasonable doubt, and hereby sentences him to suffer "
+          "life imprisonment in Criminal Case No. 03-317 for Violation of Section 5, R.A. 9165. SO ORDERED.", True),
+        p("WHEREFORE, the appeal is DISMISSED."),
+    ]
+
+    assert convictions(paragraphs, matcher)["final_offenses"] == ["ILLEGAL_SALE_OF_DRUGS"]
+
+
+def test_the_offense_after_guilty_is_read_up_to_the_sentence(matcher):
+    paragraphs = [
+        p("WHEREFORE, accused is GUILTY beyond reasonable doubt of two counts of Statutory Rape, and is sentenced to suffer reclusion perpetua for the death of the victim by homicide."),
+    ]
+
+    assert convictions(paragraphs, matcher)["final_offenses"] == ["RAPE"]
