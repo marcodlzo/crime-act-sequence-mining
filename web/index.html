@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What happened, in order · Supreme Court act sequences</title>
+  <meta name="description" content="Act sequences mined from the facts of Philippine Supreme Court criminal decisions, and the offense they predict.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 8h20M6 16h14M6 24h8' stroke='%231d1b16' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='26' cy='24' r='3' fill='%23a3361f'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#analyze">Skip to the analyzer</a>
+
+  <header class="masthead reveal">
+    <p class="kicker">CSE 15 Data Mining &middot; Final project &middot; Philippine Supreme Court criminal decisions, 2015&ndash;2025</p>
+    <h1>What happened, <em>in order.</em></h1>
+    <p class="lede">
+      Give it a criminal decision of the Supreme Court. It reads the court's account of the facts,
+      lists the acts in the order they are narrated, and predicts the offense the case ends in,
+      using patterns mined from <span data-decision-count>past</span> decisions.
+    </p>
+  </header>
+
+  <main>
+    <section id="analyze" class="workbench" aria-labelledby="analyze-title">
+      <div class="slip input-slip reveal">
+        <div class="slip-head">
+          <h2 id="analyze-title">Read a decision</h2>
+          <div class="tabs" role="tablist" aria-label="Input">
+            <button role="tab" id="tab-url" aria-selected="true" aria-controls="panel-url">E-Library link</button>
+            <button role="tab" id="tab-text" aria-selected="false" aria-controls="panel-text" tabindex="-1">Paste text</button>
+          </div>
+        </div>
+
+        <form id="panel-url" role="tabpanel" aria-labelledby="tab-url" class="panel">
+          <label for="url" class="field-label">Decision link from the SC E-Library</label>
+          <input id="url" type="url" inputmode="url" autocomplete="off" spellcheck="false"
+                 placeholder="https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/1/…">
+          <p class="hint">Decisions from 2026 are new to the models, which learned from 2015&ndash;2025.</p>
+          <div class="actions">
+            <button type="submit" class="press" id="url-button">Read decision</button>
+          </div>
+        </form>
+
+        <form id="panel-text" role="tabpanel" aria-labelledby="tab-text" class="panel" hidden>
+          <label for="text" class="field-label">The facts of the case</label>
+          <textarea id="text" rows="9" placeholder="On the evening of May 3, 2016, the accused and the victim had a drinking session.&#10;&#10;An argument ensued, and the accused stabbed the victim, who died. The accused fled."></textarea>
+          <div class="actions">
+            <button type="submit" class="press" id="text-button">Read text <kbd>Ctrl</kbd><kbd>Enter</kbd></button>
+          </div>
+        </form>
+      </div>
+
+      <div class="output reveal" id="output" aria-live="polite" aria-busy="false">
+        <div class="empty">The account of the facts will appear here as a numbered sequence of acts.</div>
+      </div>
+    </section>
+
+    <section class="findings reveal" aria-labelledby="findings-title">
+      <p class="kicker">Findings &middot; Research questions 1 and 3</p>
+      <h2 id="findings-title">Acts that set each offense apart</h2>
+      <p class="sub">
+        For each offense, the act sequences found in at least a quarter of its decisions, ranked by lift:
+        how many times more often the sequence appears in that offense than in all other convictions.
+      </p>
+      <div id="patterns" class="pattern-grid"></div>
+      <h3 class="block-title">How well the act sequence predicts the offense</h3>
+      <div class="table-scroll"><table id="scores"></table></div>
+    </section>
+  </main>
+
+  <footer class="colophon">
+    <p>Decisions from the Supreme Court E-Library. Acts found with a lexicon written from the decisions; offenses with a
+      lexicon built from Book Two of the Revised Penal Code and common special penal laws. Victims' names are withheld in the
+      source, as the Court requires.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
