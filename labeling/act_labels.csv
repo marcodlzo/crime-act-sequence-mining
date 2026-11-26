@@ -1,0 +1,35 @@
+category,label,example_wording
+after the crime,FLEEING,fled
+after the crime,REPORTING,reported the incident
+after the crime,SURRENDERING,surrendered
+after the crime,VICTIM_DIED,died
+after the crime,VICTIM_TREATED,brought to the hospital
+after the crime,VICTIM_UNCONSCIOUS,lost consciousness
+before the crime,ARGUMENT,an argument ensued
+before the crime,ARMED,armed with a gun
+before the crime,DRINKING,drinking session
+coercion,ABDUCTING,abducted
+coercion,DEMANDING_RANSOM,demanded ransom
+coercion,RESTRAINING,tied his hands
+coercion,THREATENING,threatened to kill
+coercion,THREATENING_WITH_WEAPON,pointed a gun
+deception,CHECK_DISHONORED,dishonored
+deception,DECEIVING,misrepresented
+deception,DEMANDING_RETURN,despite demand
+deception,FAILING_TO_RETURN,failed to return
+deception,MONEY_RECEIVED,received the amount
+deception,PROMISING,promised
+drugs,DRUG_SALE,sold shabu
+property,DECLARING_HOLDUP,declared a hold up
+property,ENTERING_DWELLING,entered his house
+property,TAKING_PROPERTY,took his bag
+sexual,LASCIVIOUS_ACT,kissed
+sexual,PREGNANCY,pregnant
+sexual,SEXUAL_ASSAULT,inserted his penis
+sexual,UNDRESSING,removed her
+violence,HACKING,hacked
+violence,HITTING,hit him
+violence,MAULING,punched
+violence,SHOOTING,shot
+violence,STABBING,stabbed
+violence,STRANGLING,strangled
