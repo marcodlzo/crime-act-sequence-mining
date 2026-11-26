@@ -337,3 +337,55 @@ RPC_OFFENSES = {
     ),
 }
 
+# Article titles that would make a misleading alias, so only the extra
+# aliases above are used for these articles.
+TITLE_NOT_USED = {
+    "202",  # "vagrants and prostitutes": vagrancy was decriminalized by RA 10158 (2012)
+    "208",  # "prosecution of offenses" also names a normal court process
+    "260",  # "responsibility of participants in a duel"
+    "281",  # "other forms of trespass"
+    "306",  # "brigands": courts name the crime "brigandage"
+    "365",  # "imprudence and negligence" is too general to mark an offense
+}
+
+# Offenses defined outside the Revised Penal Code that are common in criminal
+# decisions of the Supreme Court: (alias, label, source).
+SPECIAL_LAWS = [
+    ("illegal sale of dangerous drugs", "ILLEGAL_SALE_OF_DRUGS", "RA 9165"),
+    ("illegal sale of shabu", "ILLEGAL_SALE_OF_DRUGS", "RA 9165"),
+    ("illegal sale of marijuana", "ILLEGAL_SALE_OF_DRUGS", "RA 9165"),
+    ("sale of dangerous drugs", "ILLEGAL_SALE_OF_DRUGS", "RA 9165"),
+    ("illegal possession of dangerous drugs", "ILLEGAL_POSSESSION_OF_DRUGS", "RA 9165"),
+    ("illegal possession of shabu", "ILLEGAL_POSSESSION_OF_DRUGS", "RA 9165"),
+    ("illegal possession of marijuana", "ILLEGAL_POSSESSION_OF_DRUGS", "RA 9165"),
+    ("possession of dangerous drugs", "ILLEGAL_POSSESSION_OF_DRUGS", "RA 9165"),
+    ("illegal possession of drug paraphernalia", "ILLEGAL_POSSESSION_OF_DRUG_PARAPHERNALIA", "RA 9165"),
+    ("possession of drug paraphernalia", "ILLEGAL_POSSESSION_OF_DRUG_PARAPHERNALIA", "RA 9165"),
+    ("illegal possession of firearm", "ILLEGAL_POSSESSION_OF_FIREARMS", "RA 10591"),
+    ("illegal possession of firearms", "ILLEGAL_POSSESSION_OF_FIREARMS", "RA 10591"),
+    ("illegal possession of firearm and ammunition", "ILLEGAL_POSSESSION_OF_FIREARMS", "RA 10591"),
+    ("illegal possession of firearms and ammunition", "ILLEGAL_POSSESSION_OF_FIREARMS", "RA 10591"),
+    ("illegal possession of explosive", "ILLEGAL_POSSESSION_OF_EXPLOSIVES", "PD 1866"),
+    ("illegal possession of explosives", "ILLEGAL_POSSESSION_OF_EXPLOSIVES", "PD 1866"),
+    ("child abuse", "CHILD_ABUSE", "RA 7610"),
+    ("lascivious conduct", "LASCIVIOUS_CONDUCT", "RA 7610"),
+    ("violence against women", "VIOLENCE_AGAINST_WOMEN", "RA 9262"),
+    ("violence against women and their children", "VIOLENCE_AGAINST_WOMEN", "RA 9262"),
+    ("trafficking in persons", "TRAFFICKING_IN_PERSONS", "RA 9208"),
+    ("qualified trafficking in persons", "TRAFFICKING_IN_PERSONS", "RA 9208"),
+    ("qualified trafficking", "TRAFFICKING_IN_PERSONS", "RA 9208"),
+    ("illegal recruitment", "ILLEGAL_RECRUITMENT", "RA 8042"),
+    ("illegal recruitment in large scale", "ILLEGAL_RECRUITMENT", "RA 8042"),
+    ("large scale illegal recruitment", "ILLEGAL_RECRUITMENT", "RA 8042"),
+    ("carnapping", "CARNAPPING", "RA 10883"),
+    ("qualified carnapping", "CARNAPPING", "RA 10883"),
+    ("bouncing checks", "BOUNCING_CHECKS", "BP 22"),
+    ("bouncing check", "BOUNCING_CHECKS", "BP 22"),
+    ("fencing", "FENCING", "PD 1612"),
+    ("highway robbery", "HIGHWAY_ROBBERY", "PD 532"),
+    ("highway robbery with homicide", "HIGHWAY_ROBBERY", "PD 532"),
+    ("cyber libel", "CYBER_LIBEL", "RA 10175"),
+    ("child pornography", "CHILD_PORNOGRAPHY", "RA 9775"),
+    ("illegal gambling", "ILLEGAL_GAMBLING", "PD 1602"),
+]
+
