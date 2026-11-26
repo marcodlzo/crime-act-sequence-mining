@@ -1,0 +1,1603 @@
+doc_id,model,true,predicted,acts,level,classes
+69487,majority,sexual,sexual,criminal acts,group,10
+69392,majority,violence against women,sexual,criminal acts,group,10
+69395,majority,trafficking,sexual,criminal acts,group,10
+69309,majority,other,sexual,criminal acts,group,10
+69342,majority,drugs,sexual,criminal acts,group,10
+69314,majority,sexual,sexual,criminal acts,group,10
+69579,majority,sexual,sexual,criminal acts,group,10
+69340,majority,killing,sexual,criminal acts,group,10
+69506,majority,sexual,sexual,criminal acts,group,10
+69526,majority,other,sexual,criminal acts,group,10
+69412,majority,trafficking,sexual,criminal acts,group,10
+69498,majority,killing,sexual,criminal acts,group,10
+69576,majority,violence against women,sexual,criminal acts,group,10
+69468,majority,killing,sexual,criminal acts,group,10
+69469,majority,killing,sexual,criminal acts,group,10
+69596,majority,trafficking,sexual,criminal acts,group,10
+69466,majority,trafficking,sexual,criminal acts,group,10
+69453,majority,fraud,sexual,criminal acts,group,10
+69457,majority,killing,sexual,criminal acts,group,10
+69480,majority,fraud,sexual,criminal acts,group,10
+69638,majority,sexual,sexual,criminal acts,group,10
+69651,majority,sexual,sexual,criminal acts,group,10
+69435,majority,other,sexual,criminal acts,group,10
+69505,majority,public office,sexual,criminal acts,group,10
+69682,majority,trafficking,sexual,criminal acts,group,10
+69585,majority,trafficking,sexual,criminal acts,group,10
+69507,majority,trafficking,sexual,criminal acts,group,10
+69558,majority,trafficking,sexual,criminal acts,group,10
+69632,majority,fraud,sexual,criminal acts,group,10
+69802,majority,sexual,sexual,criminal acts,group,10
+69597,majority,sexual,sexual,criminal acts,group,10
+69606,majority,killing,sexual,criminal acts,group,10
+69791,majority,other,sexual,criminal acts,group,10
+69627,majority,killing,sexual,criminal acts,group,10
+69641,majority,sexual,sexual,criminal acts,group,10
+69659,majority,killing,sexual,criminal acts,group,10
+69662,majority,liberty,sexual,criminal acts,group,10
+69663,majority,violence against women,sexual,criminal acts,group,10
+69646,majority,trafficking,sexual,criminal acts,group,10
+69649,majority,other,sexual,criminal acts,group,10
+69728,majority,trafficking,sexual,criminal acts,group,10
+69733,majority,killing,sexual,criminal acts,group,10
+69755,majority,trafficking,sexual,criminal acts,group,10
+69767,majority,sexual,sexual,criminal acts,group,10
+69751,majority,sexual,sexual,criminal acts,group,10
+69753,majority,sexual,sexual,criminal acts,group,10
+69833,majority,sexual,sexual,criminal acts,group,10
+69851,majority,sexual,sexual,criminal acts,group,10
+69715,majority,sexual,sexual,criminal acts,group,10
+69679,majority,trafficking,sexual,criminal acts,group,10
+69674,majority,other,sexual,criminal acts,group,10
+69793,majority,violence against women,sexual,criminal acts,group,10
+69763,majority,trafficking,sexual,criminal acts,group,10
+69766,majority,other,sexual,criminal acts,group,10
+69797,majority,sexual,sexual,criminal acts,group,10
+69800,majority,killing,sexual,criminal acts,group,10
+69775,majority,trafficking,sexual,criminal acts,group,10
+69780,majority,trafficking,sexual,criminal acts,group,10
+69872,majority,sexual,sexual,criminal acts,group,10
+69809,majority,trafficking,sexual,criminal acts,group,10
+69850,majority,sexual,sexual,criminal acts,group,10
+69942,majority,trafficking,sexual,criminal acts,group,10
+70066,majority,trafficking,sexual,criminal acts,group,10
+69868,majority,sexual,sexual,criminal acts,group,10
+69905,majority,other,sexual,criminal acts,group,10
+69974,majority,killing,sexual,criminal acts,group,10
+69831,majority,sexual,sexual,criminal acts,group,10
+69897,majority,drugs,sexual,criminal acts,group,10
+69812,majority,public office,sexual,criminal acts,group,10
+69844,majority,public office,sexual,criminal acts,group,10
+69811,majority,killing,sexual,criminal acts,group,10
+69871,majority,sexual,sexual,criminal acts,group,10
+69876,majority,sexual,sexual,criminal acts,group,10
+69947,majority,other,sexual,criminal acts,group,10
+70029,majority,other,sexual,criminal acts,group,10
+70124,majority,trafficking,sexual,criminal acts,group,10
+69923,majority,sexual,sexual,criminal acts,group,10
+69970,majority,drugs,sexual,criminal acts,group,10
+69889,majority,robbery and theft,sexual,criminal acts,group,10
+69894,majority,sexual,sexual,criminal acts,group,10
+70170,majority,sexual,sexual,criminal acts,group,10
+69935,majority,trafficking,sexual,criminal acts,group,10
+70068,majority,trafficking,sexual,criminal acts,group,10
+69997,majority,violence against women,sexual,criminal acts,group,10
+69895,majority,killing,sexual,criminal acts,group,10
+70165,majority,trafficking,sexual,criminal acts,group,10
+70090,majority,robbery and theft,sexual,criminal acts,group,10
+70077,majority,killing,sexual,criminal acts,group,10
+70091,majority,killing,sexual,criminal acts,group,10
+70012,majority,sexual,sexual,criminal acts,group,10
+70103,majority,killing,sexual,criminal acts,group,10
+70020,majority,public office,sexual,criminal acts,group,10
+70300,majority,trafficking,sexual,criminal acts,group,10
+70114,majority,killing,sexual,criminal acts,group,10
+70208,majority,fraud,sexual,criminal acts,group,10
+70253,majority,violence against women,sexual,criminal acts,group,10
+70151,majority,violence against women,sexual,criminal acts,group,10
+70079,majority,killing,sexual,criminal acts,group,10
+70134,majority,sexual,sexual,criminal acts,group,10
+70152,majority,liberty,sexual,criminal acts,group,10
+70105,majority,drugs,sexual,criminal acts,group,10
+70140,majority,killing,sexual,criminal acts,group,10
+70223,majority,other,sexual,criminal acts,group,10
+70244,majority,other,sexual,criminal acts,group,10
+70215,majority,killing,sexual,criminal acts,group,10
+70130,majority,sexual,sexual,criminal acts,group,10
+70226,majority,public office,sexual,criminal acts,group,10
+70085,majority,sexual,sexual,criminal acts,group,10
+70119,majority,sexual,sexual,criminal acts,group,10
+70157,majority,violence against women,sexual,criminal acts,group,10
+70204,majority,trafficking,sexual,criminal acts,group,10
+70237,majority,violence against women,sexual,criminal acts,group,10
+70235,majority,drugs,sexual,criminal acts,group,10
+70175,majority,trafficking,sexual,criminal acts,group,10
+70146,majority,other,sexual,criminal acts,group,10
+70159,majority,drugs,sexual,criminal acts,group,10
+70271,majority,killing,sexual,criminal acts,group,10
+70420,majority,fraud,sexual,criminal acts,group,10
+70421,majority,killing,sexual,criminal acts,group,10
+70356,majority,trafficking,sexual,criminal acts,group,10
+70279,majority,other,sexual,criminal acts,group,10
+70308,majority,sexual,sexual,criminal acts,group,10
+70402,majority,violence against women,sexual,criminal acts,group,10
+70278,majority,violence against women,sexual,criminal acts,group,10
+70295,majority,sexual,sexual,criminal acts,group,10
+70277,majority,sexual,sexual,criminal acts,group,10
+70292,majority,fraud,sexual,criminal acts,group,10
+70294,majority,trafficking,sexual,criminal acts,group,10
+70296,majority,killing,sexual,criminal acts,group,10
+70353,majority,public office,sexual,criminal acts,group,10
+69487,logistic,sexual,sexual,criminal acts,group,10
+69392,logistic,violence against women,other,criminal acts,group,10
+69395,logistic,trafficking,public office,criminal acts,group,10
+69309,logistic,other,violence against women,criminal acts,group,10
+69342,logistic,drugs,drugs,criminal acts,group,10
+69314,logistic,sexual,sexual,criminal acts,group,10
+69579,logistic,sexual,violence against women,criminal acts,group,10
+69340,logistic,killing,killing,criminal acts,group,10
+69506,logistic,sexual,trafficking,criminal acts,group,10
+69526,logistic,other,sexual,criminal acts,group,10
+69412,logistic,trafficking,sexual,criminal acts,group,10
+69498,logistic,killing,killing,criminal acts,group,10
+69576,logistic,violence against women,violence against women,criminal acts,group,10
+69468,logistic,killing,killing,criminal acts,group,10
+69469,logistic,killing,killing,criminal acts,group,10
+69596,logistic,trafficking,sexual,criminal acts,group,10
+69466,logistic,trafficking,sexual,criminal acts,group,10
+69453,logistic,fraud,fraud,criminal acts,group,10
+69457,logistic,killing,robbery and theft,criminal acts,group,10
+69480,logistic,fraud,fraud,criminal acts,group,10
+69638,logistic,sexual,sexual,criminal acts,group,10
+69651,logistic,sexual,liberty,criminal acts,group,10
+69435,logistic,other,sexual,criminal acts,group,10
+69505,logistic,public office,public office,criminal acts,group,10
+69682,logistic,trafficking,sexual,criminal acts,group,10
+69585,logistic,trafficking,sexual,criminal acts,group,10
+69507,logistic,trafficking,other,criminal acts,group,10
+69558,logistic,trafficking,trafficking,criminal acts,group,10
+69632,logistic,fraud,fraud,criminal acts,group,10
+69802,logistic,sexual,sexual,criminal acts,group,10
+69597,logistic,sexual,sexual,criminal acts,group,10
+69606,logistic,killing,killing,criminal acts,group,10
+69791,logistic,other,killing,criminal acts,group,10
+69627,logistic,killing,sexual,criminal acts,group,10
+69641,logistic,sexual,other,criminal acts,group,10
+69659,logistic,killing,killing,criminal acts,group,10
+69662,logistic,liberty,drugs,criminal acts,group,10
+69663,logistic,violence against women,public office,criminal acts,group,10
+69646,logistic,trafficking,sexual,criminal acts,group,10
+69649,logistic,other,fraud,criminal acts,group,10
+69728,logistic,trafficking,sexual,criminal acts,group,10
+69733,logistic,killing,killing,criminal acts,group,10
+69755,logistic,trafficking,public office,criminal acts,group,10
+69767,logistic,sexual,sexual,criminal acts,group,10
+69751,logistic,sexual,sexual,criminal acts,group,10
+69753,logistic,sexual,trafficking,criminal acts,group,10
+69833,logistic,sexual,sexual,criminal acts,group,10
+69851,logistic,sexual,sexual,criminal acts,group,10
+69715,logistic,sexual,other,criminal acts,group,10
+69679,logistic,trafficking,trafficking,criminal acts,group,10
+69674,logistic,other,public office,criminal acts,group,10
+69793,logistic,violence against women,violence against women,criminal acts,group,10
+69763,logistic,trafficking,sexual,criminal acts,group,10
+69766,logistic,other,drugs,criminal acts,group,10
+69797,logistic,sexual,killing,criminal acts,group,10
+69800,logistic,killing,killing,criminal acts,group,10
+69775,logistic,trafficking,robbery and theft,criminal acts,group,10
+69780,logistic,trafficking,trafficking,criminal acts,group,10
+69872,logistic,sexual,sexual,criminal acts,group,10
+69809,logistic,trafficking,trafficking,criminal acts,group,10
+69850,logistic,sexual,trafficking,criminal acts,group,10
+69942,logistic,trafficking,trafficking,criminal acts,group,10
+70066,logistic,trafficking,violence against women,criminal acts,group,10
+69868,logistic,sexual,sexual,criminal acts,group,10
+69905,logistic,other,violence against women,criminal acts,group,10
+69974,logistic,killing,killing,criminal acts,group,10
+69831,logistic,sexual,sexual,criminal acts,group,10
+69897,logistic,drugs,drugs,criminal acts,group,10
+69812,logistic,public office,other,criminal acts,group,10
+69844,logistic,public office,public office,criminal acts,group,10
+69811,logistic,killing,killing,criminal acts,group,10
+69871,logistic,sexual,sexual,criminal acts,group,10
+69876,logistic,sexual,sexual,criminal acts,group,10
+69947,logistic,other,drugs,criminal acts,group,10
+70029,logistic,other,violence against women,criminal acts,group,10
+70124,logistic,trafficking,public office,criminal acts,group,10
+69923,logistic,sexual,robbery and theft,criminal acts,group,10
+69970,logistic,drugs,drugs,criminal acts,group,10
+69889,logistic,robbery and theft,trafficking,criminal acts,group,10
+69894,logistic,sexual,public office,criminal acts,group,10
+70170,logistic,sexual,trafficking,criminal acts,group,10
+69935,logistic,trafficking,sexual,criminal acts,group,10
+70068,logistic,trafficking,trafficking,criminal acts,group,10
+69997,logistic,violence against women,killing,criminal acts,group,10
+69895,logistic,killing,killing,criminal acts,group,10
+70165,logistic,trafficking,fraud,criminal acts,group,10
+70090,logistic,robbery and theft,robbery and theft,criminal acts,group,10
+70077,logistic,killing,robbery and theft,criminal acts,group,10
+70091,logistic,killing,killing,criminal acts,group,10
+70012,logistic,sexual,sexual,criminal acts,group,10
+70103,logistic,killing,other,criminal acts,group,10
+70020,logistic,public office,fraud,criminal acts,group,10
+70300,logistic,trafficking,sexual,criminal acts,group,10
+70114,logistic,killing,killing,criminal acts,group,10
+70208,logistic,fraud,public office,criminal acts,group,10
+70253,logistic,violence against women,violence against women,criminal acts,group,10
+70151,logistic,violence against women,public office,criminal acts,group,10
+70079,logistic,killing,killing,criminal acts,group,10
+70134,logistic,sexual,sexual,criminal acts,group,10
+70152,logistic,liberty,drugs,criminal acts,group,10
+70105,logistic,drugs,drugs,criminal acts,group,10
+70140,logistic,killing,killing,criminal acts,group,10
+70223,logistic,other,public office,criminal acts,group,10
+70244,logistic,other,drugs,criminal acts,group,10
+70215,logistic,killing,killing,criminal acts,group,10
+70130,logistic,sexual,other,criminal acts,group,10
+70226,logistic,public office,fraud,criminal acts,group,10
+70085,logistic,sexual,sexual,criminal acts,group,10
+70119,logistic,sexual,sexual,criminal acts,group,10
+70157,logistic,violence against women,violence against women,criminal acts,group,10
+70204,logistic,trafficking,trafficking,criminal acts,group,10
+70237,logistic,violence against women,killing,criminal acts,group,10
+70235,logistic,drugs,drugs,criminal acts,group,10
+70175,logistic,trafficking,public office,criminal acts,group,10
+70146,logistic,other,killing,criminal acts,group,10
+70159,logistic,drugs,drugs,criminal acts,group,10
+70271,logistic,killing,killing,criminal acts,group,10
+70420,logistic,fraud,fraud,criminal acts,group,10
+70421,logistic,killing,robbery and theft,criminal acts,group,10
+70356,logistic,trafficking,sexual,criminal acts,group,10
+70279,logistic,other,drugs,criminal acts,group,10
+70308,logistic,sexual,sexual,criminal acts,group,10
+70402,logistic,violence against women,sexual,criminal acts,group,10
+70278,logistic,violence against women,sexual,criminal acts,group,10
+70295,logistic,sexual,sexual,criminal acts,group,10
+70277,logistic,sexual,public office,criminal acts,group,10
+70292,logistic,fraud,fraud,criminal acts,group,10
+70294,logistic,trafficking,drugs,criminal acts,group,10
+70296,logistic,killing,killing,criminal acts,group,10
+70353,logistic,public office,fraud,criminal acts,group,10
+69487,sequential rules,sexual,sexual,criminal acts,group,10
+69392,sequential rules,violence against women,sexual,criminal acts,group,10
+69395,sequential rules,trafficking,sexual,criminal acts,group,10
+69309,sequential rules,other,sexual,criminal acts,group,10
+69342,sequential rules,drugs,drugs,criminal acts,group,10
+69314,sequential rules,sexual,sexual,criminal acts,group,10
+69579,sequential rules,sexual,killing,criminal acts,group,10
+69340,sequential rules,killing,killing,criminal acts,group,10
+69506,sequential rules,sexual,sexual,criminal acts,group,10
+69526,sequential rules,other,sexual,criminal acts,group,10
+69412,sequential rules,trafficking,sexual,criminal acts,group,10
+69498,sequential rules,killing,killing,criminal acts,group,10
+69576,sequential rules,violence against women,sexual,criminal acts,group,10
+69468,sequential rules,killing,killing,criminal acts,group,10
+69469,sequential rules,killing,killing,criminal acts,group,10
+69596,sequential rules,trafficking,sexual,criminal acts,group,10
+69466,sequential rules,trafficking,sexual,criminal acts,group,10
+69453,sequential rules,fraud,fraud,criminal acts,group,10
+69457,sequential rules,killing,sexual,criminal acts,group,10
+69480,sequential rules,fraud,fraud,criminal acts,group,10
+69638,sequential rules,sexual,sexual,criminal acts,group,10
+69651,sequential rules,sexual,sexual,criminal acts,group,10
+69435,sequential rules,other,sexual,criminal acts,group,10
+69505,sequential rules,public office,sexual,criminal acts,group,10
+69682,sequential rules,trafficking,sexual,criminal acts,group,10
+69585,sequential rules,trafficking,sexual,criminal acts,group,10
+69507,sequential rules,trafficking,sexual,criminal acts,group,10
+69558,sequential rules,trafficking,sexual,criminal acts,group,10
+69632,sequential rules,fraud,fraud,criminal acts,group,10
+69802,sequential rules,sexual,sexual,criminal acts,group,10
+69597,sequential rules,sexual,sexual,criminal acts,group,10
+69606,sequential rules,killing,killing,criminal acts,group,10
+69791,sequential rules,other,killing,criminal acts,group,10
+69627,sequential rules,killing,sexual,criminal acts,group,10
+69641,sequential rules,sexual,killing,criminal acts,group,10
+69659,sequential rules,killing,killing,criminal acts,group,10
+69662,sequential rules,liberty,killing,criminal acts,group,10
+69663,sequential rules,violence against women,fraud,criminal acts,group,10
+69646,sequential rules,trafficking,sexual,criminal acts,group,10
+69649,sequential rules,other,sexual,criminal acts,group,10
+69728,sequential rules,trafficking,sexual,criminal acts,group,10
+69733,sequential rules,killing,killing,criminal acts,group,10
+69755,sequential rules,trafficking,fraud,criminal acts,group,10
+69767,sequential rules,sexual,sexual,criminal acts,group,10
+69751,sequential rules,sexual,sexual,criminal acts,group,10
+69753,sequential rules,sexual,sexual,criminal acts,group,10
+69833,sequential rules,sexual,sexual,criminal acts,group,10
+69851,sequential rules,sexual,sexual,criminal acts,group,10
+69715,sequential rules,sexual,sexual,criminal acts,group,10
+69679,sequential rules,trafficking,sexual,criminal acts,group,10
+69674,sequential rules,other,sexual,criminal acts,group,10
+69793,sequential rules,violence against women,sexual,criminal acts,group,10
+69763,sequential rules,trafficking,sexual,criminal acts,group,10
+69766,sequential rules,other,sexual,criminal acts,group,10
+69797,sequential rules,sexual,killing,criminal acts,group,10
+69800,sequential rules,killing,killing,criminal acts,group,10
+69775,sequential rules,trafficking,sexual,criminal acts,group,10
+69780,sequential rules,trafficking,killing,criminal acts,group,10
+69872,sequential rules,sexual,sexual,criminal acts,group,10
+69809,sequential rules,trafficking,killing,criminal acts,group,10
+69850,sequential rules,sexual,sexual,criminal acts,group,10
+69942,sequential rules,trafficking,killing,criminal acts,group,10
+70066,sequential rules,trafficking,sexual,criminal acts,group,10
+69868,sequential rules,sexual,sexual,criminal acts,group,10
+69905,sequential rules,other,sexual,criminal acts,group,10
+69974,sequential rules,killing,killing,criminal acts,group,10
+69831,sequential rules,sexual,sexual,criminal acts,group,10
+69897,sequential rules,drugs,sexual,criminal acts,group,10
+69812,sequential rules,public office,killing,criminal acts,group,10
+69844,sequential rules,public office,sexual,criminal acts,group,10
+69811,sequential rules,killing,killing,criminal acts,group,10
+69871,sequential rules,sexual,sexual,criminal acts,group,10
+69876,sequential rules,sexual,sexual,criminal acts,group,10
+69947,sequential rules,other,killing,criminal acts,group,10
+70029,sequential rules,other,sexual,criminal acts,group,10
+70124,sequential rules,trafficking,killing,criminal acts,group,10
+69923,sequential rules,sexual,killing,criminal acts,group,10
+69970,sequential rules,drugs,drugs,criminal acts,group,10
+69889,sequential rules,robbery and theft,fraud,criminal acts,group,10
+69894,sequential rules,sexual,sexual,criminal acts,group,10
+70170,sequential rules,sexual,sexual,criminal acts,group,10
+69935,sequential rules,trafficking,sexual,criminal acts,group,10
+70068,sequential rules,trafficking,sexual,criminal acts,group,10
+69997,sequential rules,violence against women,sexual,criminal acts,group,10
+69895,sequential rules,killing,killing,criminal acts,group,10
+70165,sequential rules,trafficking,fraud,criminal acts,group,10
+70090,sequential rules,robbery and theft,robbery and theft,criminal acts,group,10
+70077,sequential rules,killing,killing,criminal acts,group,10
+70091,sequential rules,killing,killing,criminal acts,group,10
+70012,sequential rules,sexual,sexual,criminal acts,group,10
+70103,sequential rules,killing,killing,criminal acts,group,10
+70020,sequential rules,public office,fraud,criminal acts,group,10
+70300,sequential rules,trafficking,sexual,criminal acts,group,10
+70114,sequential rules,killing,killing,criminal acts,group,10
+70208,sequential rules,fraud,fraud,criminal acts,group,10
+70253,sequential rules,violence against women,sexual,criminal acts,group,10
+70151,sequential rules,violence against women,sexual,criminal acts,group,10
+70079,sequential rules,killing,killing,criminal acts,group,10
+70134,sequential rules,sexual,sexual,criminal acts,group,10
+70152,sequential rules,liberty,sexual,criminal acts,group,10
+70105,sequential rules,drugs,killing,criminal acts,group,10
+70140,sequential rules,killing,killing,criminal acts,group,10
+70223,sequential rules,other,killing,criminal acts,group,10
+70244,sequential rules,other,drugs,criminal acts,group,10
+70215,sequential rules,killing,killing,criminal acts,group,10
+70130,sequential rules,sexual,sexual,criminal acts,group,10
+70226,sequential rules,public office,fraud,criminal acts,group,10
+70085,sequential rules,sexual,sexual,criminal acts,group,10
+70119,sequential rules,sexual,sexual,criminal acts,group,10
+70157,sequential rules,violence against women,sexual,criminal acts,group,10
+70204,sequential rules,trafficking,sexual,criminal acts,group,10
+70237,sequential rules,violence against women,sexual,criminal acts,group,10
+70235,sequential rules,drugs,drugs,criminal acts,group,10
+70175,sequential rules,trafficking,fraud,criminal acts,group,10
+70146,sequential rules,other,killing,criminal acts,group,10
+70159,sequential rules,drugs,drugs,criminal acts,group,10
+70271,sequential rules,killing,killing,criminal acts,group,10
+70420,sequential rules,fraud,fraud,criminal acts,group,10
+70421,sequential rules,killing,killing,criminal acts,group,10
+70356,sequential rules,trafficking,sexual,criminal acts,group,10
+70279,sequential rules,other,killing,criminal acts,group,10
+70308,sequential rules,sexual,sexual,criminal acts,group,10
+70402,sequential rules,violence against women,sexual,criminal acts,group,10
+70278,sequential rules,violence against women,sexual,criminal acts,group,10
+70295,sequential rules,sexual,sexual,criminal acts,group,10
+70277,sequential rules,sexual,sexual,criminal acts,group,10
+70292,sequential rules,fraud,fraud,criminal acts,group,10
+70294,sequential rules,trafficking,sexual,criminal acts,group,10
+70296,sequential rules,killing,killing,criminal acts,group,10
+70353,sequential rules,public office,fraud,criminal acts,group,10
+69487,majority,RAPE,RAPE,criminal acts,offense,16
+69392,majority,VIOLENCE_AGAINST_WOMEN,RAPE,criminal acts,offense,16
+69395,majority,TRAFFICKING_IN_PERSONS,RAPE,criminal acts,offense,16
+69309,majority,OTHER,RAPE,criminal acts,offense,16
+69342,majority,ILLEGAL_SALE_OF_DRUGS,RAPE,criminal acts,offense,16
+69314,majority,RAPE,RAPE,criminal acts,offense,16
+69579,majority,LASCIVIOUS_CONDUCT,RAPE,criminal acts,offense,16
+69340,majority,MURDER,RAPE,criminal acts,offense,16
+69506,majority,OTHER,RAPE,criminal acts,offense,16
+69526,majority,OTHER,RAPE,criminal acts,offense,16
+69412,majority,TRAFFICKING_IN_PERSONS,RAPE,criminal acts,offense,16
+69498,majority,HOMICIDE,RAPE,criminal acts,offense,16
+69576,majority,VIOLENCE_AGAINST_WOMEN,RAPE,criminal acts,offense,16
+69468,majority,HOMICIDE,RAPE,criminal acts,offense,16
+69469,majority,MURDER,RAPE,criminal acts,offense,16
+69596,majority,TRAFFICKING_IN_PERSONS,RAPE,criminal acts,offense,16
+69466,majority,TRAFFICKING_IN_PERSONS,RAPE,criminal acts,offense,16
+69453,majority,ILLEGAL_RECRUITMENT,RAPE,criminal acts,offense,16
+69457,majority,MURDER,RAPE,criminal acts,offense,16
+69480,majority,OTHER,RAPE,criminal acts,offense,16
+69638,majority,RAPE,RAPE,criminal acts,offense,16
+69651,majority,RAPE,RAPE,criminal acts,offense,16
+69435,majority,OTHER,RAPE,criminal acts,offense,16
+69505,majority,GRAFT,RAPE,criminal acts,offense,16
+69682,majority,TRAFFICKING_IN_PERSONS,RAPE,criminal acts,offense,16
+69585,majority,TRAFFICKING_IN_PERSONS,RAPE,criminal acts,offense,16
+69507,majority,TRAFFICKING_IN_PERSONS,RAPE,criminal acts,offense,16
+69558,majority,TRAFFICKING_IN_PERSONS,RAPE,criminal acts,offense,16
+69632,majority,ILLEGAL_RECRUITMENT,RAPE,criminal acts,offense,16
+69802,majority,RAPE,RAPE,criminal acts,offense,16
+69597,majority,LASCIVIOUS_CONDUCT,RAPE,criminal acts,offense,16
+69606,majority,HOMICIDE,RAPE,criminal acts,offense,16
+69791,majority,OTHER,RAPE,criminal acts,offense,16
+69627,majority,MURDER,RAPE,criminal acts,offense,16
+69641,majority,OTHER,RAPE,criminal acts,offense,16
+69659,majority,MURDER,RAPE,criminal acts,offense,16
+69662,majority,KIDNAPPING,RAPE,criminal acts,offense,16
+69663,majority,VIOLENCE_AGAINST_WOMEN,RAPE,criminal acts,offense,16
+69646,majority,TRAFFICKING_IN_PERSONS,RAPE,criminal acts,offense,16
+69649,majority,OTHER,RAPE,criminal acts,offense,16
+69728,majority,TRAFFICKING_IN_PERSONS,RAPE,criminal acts,offense,16
+69733,majority,HOMICIDE,RAPE,criminal acts,offense,16
+69755,majority,TRAFFICKING_IN_PERSONS,RAPE,criminal acts,offense,16
+69767,majority,RAPE,RAPE,criminal acts,offense,16
+69751,majority,RAPE,RAPE,criminal acts,offense,16
+69753,majority,RAPE,RAPE,criminal acts,offense,16
+69833,majority,LASCIVIOUS_CONDUCT,RAPE,criminal acts,offense,16
+69851,majority,RAPE,RAPE,criminal acts,offense,16
+69715,majority,LASCIVIOUS_CONDUCT,RAPE,criminal acts,offense,16
+69679,majority,TRAFFICKING_IN_PERSONS,RAPE,criminal acts,offense,16
+69674,majority,OTHER,RAPE,criminal acts,offense,16
+69793,majority,VIOLENCE_AGAINST_WOMEN,RAPE,criminal acts,offense,16
+69763,majority,TRAFFICKING_IN_PERSONS,RAPE,criminal acts,offense,16
+69766,majority,OTHER,RAPE,criminal acts,offense,16
+69797,majority,OTHER,RAPE,criminal acts,offense,16
+69800,majority,HOMICIDE,RAPE,criminal acts,offense,16
+69775,majority,TRAFFICKING_IN_PERSONS,RAPE,criminal acts,offense,16
+69780,majority,TRAFFICKING_IN_PERSONS,RAPE,criminal acts,offense,16
+69872,majority,RAPE,RAPE,criminal acts,offense,16
+69809,majority,TRAFFICKING_IN_PERSONS,RAPE,criminal acts,offense,16
+69850,majority,OTHER,RAPE,criminal acts,offense,16
+69942,majority,TRAFFICKING_IN_PERSONS,RAPE,criminal acts,offense,16
+70066,majority,TRAFFICKING_IN_PERSONS,RAPE,criminal acts,offense,16
+69868,majority,RAPE,RAPE,criminal acts,offense,16
+69905,majority,OTHER,RAPE,criminal acts,offense,16
+69974,majority,MURDER,RAPE,criminal acts,offense,16
+69831,majority,RAPE,RAPE,criminal acts,offense,16
+69897,majority,ILLEGAL_POSSESSION_OF_DRUGS,RAPE,criminal acts,offense,16
+69812,majority,GRAFT,RAPE,criminal acts,offense,16
+69844,majority,GRAFT,RAPE,criminal acts,offense,16
+69811,majority,MURDER,RAPE,criminal acts,offense,16
+69871,majority,RAPE,RAPE,criminal acts,offense,16
+69876,majority,LASCIVIOUS_CONDUCT,RAPE,criminal acts,offense,16
+69947,majority,OTHER,RAPE,criminal acts,offense,16
+70029,majority,OTHER,RAPE,criminal acts,offense,16
+70124,majority,TRAFFICKING_IN_PERSONS,RAPE,criminal acts,offense,16
+69923,majority,OTHER,RAPE,criminal acts,offense,16
+69970,majority,ILLEGAL_SALE_OF_DRUGS,RAPE,criminal acts,offense,16
+69889,majority,OTHER,RAPE,criminal acts,offense,16
+69894,majority,LASCIVIOUS_CONDUCT,RAPE,criminal acts,offense,16
+70170,majority,RAPE,RAPE,criminal acts,offense,16
+69935,majority,TRAFFICKING_IN_PERSONS,RAPE,criminal acts,offense,16
+70068,majority,TRAFFICKING_IN_PERSONS,RAPE,criminal acts,offense,16
+69997,majority,VIOLENCE_AGAINST_WOMEN,RAPE,criminal acts,offense,16
+69895,majority,PARRICIDE,RAPE,criminal acts,offense,16
+70165,majority,TRAFFICKING_IN_PERSONS,RAPE,criminal acts,offense,16
+70090,majority,OTHER,RAPE,criminal acts,offense,16
+70077,majority,HOMICIDE,RAPE,criminal acts,offense,16
+70091,majority,HOMICIDE,RAPE,criminal acts,offense,16
+70012,majority,RAPE,RAPE,criminal acts,offense,16
+70103,majority,MURDER,RAPE,criminal acts,offense,16
+70020,majority,GRAFT,RAPE,criminal acts,offense,16
+70300,majority,TRAFFICKING_IN_PERSONS,RAPE,criminal acts,offense,16
+70114,majority,MURDER,RAPE,criminal acts,offense,16
+70208,majority,ESTAFA,RAPE,criminal acts,offense,16
+70253,majority,VIOLENCE_AGAINST_WOMEN,RAPE,criminal acts,offense,16
+70151,majority,VIOLENCE_AGAINST_WOMEN,RAPE,criminal acts,offense,16
+70079,majority,MURDER,RAPE,criminal acts,offense,16
+70134,majority,RAPE,RAPE,criminal acts,offense,16
+70152,majority,OTHER,RAPE,criminal acts,offense,16
+70105,majority,ILLEGAL_POSSESSION_OF_DRUGS,RAPE,criminal acts,offense,16
+70140,majority,HOMICIDE,RAPE,criminal acts,offense,16
+70223,majority,OTHER,RAPE,criminal acts,offense,16
+70244,majority,OTHER,RAPE,criminal acts,offense,16
+70215,majority,MURDER,RAPE,criminal acts,offense,16
+70130,majority,OTHER,RAPE,criminal acts,offense,16
+70226,majority,OTHER,RAPE,criminal acts,offense,16
+70085,majority,RAPE,RAPE,criminal acts,offense,16
+70119,majority,RAPE,RAPE,criminal acts,offense,16
+70157,majority,VIOLENCE_AGAINST_WOMEN,RAPE,criminal acts,offense,16
+70204,majority,TRAFFICKING_IN_PERSONS,RAPE,criminal acts,offense,16
+70237,majority,VIOLENCE_AGAINST_WOMEN,RAPE,criminal acts,offense,16
+70235,majority,ILLEGAL_POSSESSION_OF_DRUGS,RAPE,criminal acts,offense,16
+70175,majority,TRAFFICKING_IN_PERSONS,RAPE,criminal acts,offense,16
+70146,majority,OTHER,RAPE,criminal acts,offense,16
+70159,majority,ILLEGAL_SALE_OF_DRUGS,RAPE,criminal acts,offense,16
+70271,majority,HOMICIDE,RAPE,criminal acts,offense,16
+70420,majority,ILLEGAL_RECRUITMENT,RAPE,criminal acts,offense,16
+70421,majority,MURDER,RAPE,criminal acts,offense,16
+70356,majority,TRAFFICKING_IN_PERSONS,RAPE,criminal acts,offense,16
+70279,majority,OTHER,RAPE,criminal acts,offense,16
+70308,majority,RAPE,RAPE,criminal acts,offense,16
+70402,majority,VIOLENCE_AGAINST_WOMEN,RAPE,criminal acts,offense,16
+70278,majority,VIOLENCE_AGAINST_WOMEN,RAPE,criminal acts,offense,16
+70295,majority,RAPE,RAPE,criminal acts,offense,16
+70277,majority,OTHER,RAPE,criminal acts,offense,16
+70292,majority,ESTAFA,RAPE,criminal acts,offense,16
+70294,majority,TRAFFICKING_IN_PERSONS,RAPE,criminal acts,offense,16
+70296,majority,MURDER,RAPE,criminal acts,offense,16
+70353,majority,OTHER,RAPE,criminal acts,offense,16
+69487,logistic,RAPE,RAPE,criminal acts,offense,16
+69392,logistic,VIOLENCE_AGAINST_WOMEN,OTHER,criminal acts,offense,16
+69395,logistic,TRAFFICKING_IN_PERSONS,GRAFT,criminal acts,offense,16
+69309,logistic,OTHER,VIOLENCE_AGAINST_WOMEN,criminal acts,offense,16
+69342,logistic,ILLEGAL_SALE_OF_DRUGS,ILLEGAL_SALE_OF_DRUGS,criminal acts,offense,16
+69314,logistic,RAPE,RAPE,criminal acts,offense,16
+69579,logistic,LASCIVIOUS_CONDUCT,VIOLENCE_AGAINST_WOMEN,criminal acts,offense,16
+69340,logistic,MURDER,MURDER,criminal acts,offense,16
+69506,logistic,OTHER,ESTAFA,criminal acts,offense,16
+69526,logistic,OTHER,LASCIVIOUS_CONDUCT,criminal acts,offense,16
+69412,logistic,TRAFFICKING_IN_PERSONS,RAPE,criminal acts,offense,16
+69498,logistic,HOMICIDE,HOMICIDE,criminal acts,offense,16
+69576,logistic,VIOLENCE_AGAINST_WOMEN,VIOLENCE_AGAINST_WOMEN,criminal acts,offense,16
+69468,logistic,HOMICIDE,HOMICIDE,criminal acts,offense,16
+69469,logistic,MURDER,MURDER,criminal acts,offense,16
+69596,logistic,TRAFFICKING_IN_PERSONS,ACTS_OF_LASCIVIOUSNESS,criminal acts,offense,16
+69466,logistic,TRAFFICKING_IN_PERSONS,RAPE,criminal acts,offense,16
+69453,logistic,ILLEGAL_RECRUITMENT,ILLEGAL_RECRUITMENT,criminal acts,offense,16
+69457,logistic,MURDER,OTHER,criminal acts,offense,16
+69480,logistic,OTHER,ESTAFA,criminal acts,offense,16
+69638,logistic,RAPE,RAPE,criminal acts,offense,16
+69651,logistic,RAPE,KIDNAPPING,criminal acts,offense,16
+69435,logistic,OTHER,RAPE,criminal acts,offense,16
+69505,logistic,GRAFT,GRAFT,criminal acts,offense,16
+69682,logistic,TRAFFICKING_IN_PERSONS,RAPE,criminal acts,offense,16
+69585,logistic,TRAFFICKING_IN_PERSONS,RAPE,criminal acts,offense,16
+69507,logistic,TRAFFICKING_IN_PERSONS,LASCIVIOUS_CONDUCT,criminal acts,offense,16
+69558,logistic,TRAFFICKING_IN_PERSONS,TRAFFICKING_IN_PERSONS,criminal acts,offense,16
+69632,logistic,ILLEGAL_RECRUITMENT,ILLEGAL_RECRUITMENT,criminal acts,offense,16
+69802,logistic,RAPE,RAPE,criminal acts,offense,16
+69597,logistic,LASCIVIOUS_CONDUCT,RAPE,criminal acts,offense,16
+69606,logistic,HOMICIDE,HOMICIDE,criminal acts,offense,16
+69791,logistic,OTHER,HOMICIDE,criminal acts,offense,16
+69627,logistic,MURDER,RAPE,criminal acts,offense,16
+69641,logistic,OTHER,OTHER,criminal acts,offense,16
+69659,logistic,MURDER,MURDER,criminal acts,offense,16
+69662,logistic,KIDNAPPING,KIDNAPPING,criminal acts,offense,16
+69663,logistic,VIOLENCE_AGAINST_WOMEN,GRAFT,criminal acts,offense,16
+69646,logistic,TRAFFICKING_IN_PERSONS,ACTS_OF_LASCIVIOUSNESS,criminal acts,offense,16
+69649,logistic,OTHER,ESTAFA,criminal acts,offense,16
+69728,logistic,TRAFFICKING_IN_PERSONS,RAPE,criminal acts,offense,16
+69733,logistic,HOMICIDE,HOMICIDE,criminal acts,offense,16
+69755,logistic,TRAFFICKING_IN_PERSONS,GRAFT,criminal acts,offense,16
+69767,logistic,RAPE,RAPE,criminal acts,offense,16
+69751,logistic,RAPE,ACTS_OF_LASCIVIOUSNESS,criminal acts,offense,16
+69753,logistic,RAPE,TRAFFICKING_IN_PERSONS,criminal acts,offense,16
+69833,logistic,LASCIVIOUS_CONDUCT,LASCIVIOUS_CONDUCT,criminal acts,offense,16
+69851,logistic,RAPE,ACTS_OF_LASCIVIOUSNESS,criminal acts,offense,16
+69715,logistic,LASCIVIOUS_CONDUCT,LASCIVIOUS_CONDUCT,criminal acts,offense,16
+69679,logistic,TRAFFICKING_IN_PERSONS,TRAFFICKING_IN_PERSONS,criminal acts,offense,16
+69674,logistic,OTHER,GRAFT,criminal acts,offense,16
+69793,logistic,VIOLENCE_AGAINST_WOMEN,ACTS_OF_LASCIVIOUSNESS,criminal acts,offense,16
+69763,logistic,TRAFFICKING_IN_PERSONS,LASCIVIOUS_CONDUCT,criminal acts,offense,16
+69766,logistic,OTHER,ILLEGAL_POSSESSION_OF_DRUGS,criminal acts,offense,16
+69797,logistic,OTHER,HOMICIDE,criminal acts,offense,16
+69800,logistic,HOMICIDE,HOMICIDE,criminal acts,offense,16
+69775,logistic,TRAFFICKING_IN_PERSONS,OTHER,criminal acts,offense,16
+69780,logistic,TRAFFICKING_IN_PERSONS,TRAFFICKING_IN_PERSONS,criminal acts,offense,16
+69872,logistic,RAPE,RAPE,criminal acts,offense,16
+69809,logistic,TRAFFICKING_IN_PERSONS,TRAFFICKING_IN_PERSONS,criminal acts,offense,16
+69850,logistic,OTHER,TRAFFICKING_IN_PERSONS,criminal acts,offense,16
+69942,logistic,TRAFFICKING_IN_PERSONS,TRAFFICKING_IN_PERSONS,criminal acts,offense,16
+70066,logistic,TRAFFICKING_IN_PERSONS,LASCIVIOUS_CONDUCT,criminal acts,offense,16
+69868,logistic,RAPE,RAPE,criminal acts,offense,16
+69905,logistic,OTHER,VIOLENCE_AGAINST_WOMEN,criminal acts,offense,16
+69974,logistic,MURDER,MURDER,criminal acts,offense,16
+69831,logistic,RAPE,RAPE,criminal acts,offense,16
+69897,logistic,ILLEGAL_POSSESSION_OF_DRUGS,ILLEGAL_POSSESSION_OF_DRUGS,criminal acts,offense,16
+69812,logistic,GRAFT,MURDER,criminal acts,offense,16
+69844,logistic,GRAFT,GRAFT,criminal acts,offense,16
+69811,logistic,MURDER,MURDER,criminal acts,offense,16
+69871,logistic,RAPE,LASCIVIOUS_CONDUCT,criminal acts,offense,16
+69876,logistic,LASCIVIOUS_CONDUCT,ACTS_OF_LASCIVIOUSNESS,criminal acts,offense,16
+69947,logistic,OTHER,LASCIVIOUS_CONDUCT,criminal acts,offense,16
+70029,logistic,OTHER,VIOLENCE_AGAINST_WOMEN,criminal acts,offense,16
+70124,logistic,TRAFFICKING_IN_PERSONS,GRAFT,criminal acts,offense,16
+69923,logistic,OTHER,OTHER,criminal acts,offense,16
+69970,logistic,ILLEGAL_SALE_OF_DRUGS,ILLEGAL_SALE_OF_DRUGS,criminal acts,offense,16
+69889,logistic,OTHER,GRAFT,criminal acts,offense,16
+69894,logistic,LASCIVIOUS_CONDUCT,GRAFT,criminal acts,offense,16
+70170,logistic,RAPE,TRAFFICKING_IN_PERSONS,criminal acts,offense,16
+69935,logistic,TRAFFICKING_IN_PERSONS,LASCIVIOUS_CONDUCT,criminal acts,offense,16
+70068,logistic,TRAFFICKING_IN_PERSONS,ILLEGAL_POSSESSION_OF_DRUGS,criminal acts,offense,16
+69997,logistic,VIOLENCE_AGAINST_WOMEN,MURDER,criminal acts,offense,16
+69895,logistic,PARRICIDE,MURDER,criminal acts,offense,16
+70165,logistic,TRAFFICKING_IN_PERSONS,ILLEGAL_RECRUITMENT,criminal acts,offense,16
+70090,logistic,OTHER,OTHER,criminal acts,offense,16
+70077,logistic,HOMICIDE,PARRICIDE,criminal acts,offense,16
+70091,logistic,HOMICIDE,ROBBERY_WITH_HOMICIDE,criminal acts,offense,16
+70012,logistic,RAPE,RAPE,criminal acts,offense,16
+70103,logistic,MURDER,OTHER,criminal acts,offense,16
+70020,logistic,GRAFT,ILLEGAL_RECRUITMENT,criminal acts,offense,16
+70300,logistic,TRAFFICKING_IN_PERSONS,ACTS_OF_LASCIVIOUSNESS,criminal acts,offense,16
+70114,logistic,MURDER,MURDER,criminal acts,offense,16
+70208,logistic,ESTAFA,GRAFT,criminal acts,offense,16
+70253,logistic,VIOLENCE_AGAINST_WOMEN,VIOLENCE_AGAINST_WOMEN,criminal acts,offense,16
+70151,logistic,VIOLENCE_AGAINST_WOMEN,GRAFT,criminal acts,offense,16
+70079,logistic,MURDER,MURDER,criminal acts,offense,16
+70134,logistic,RAPE,TRAFFICKING_IN_PERSONS,criminal acts,offense,16
+70152,logistic,OTHER,ILLEGAL_POSSESSION_OF_DRUGS,criminal acts,offense,16
+70105,logistic,ILLEGAL_POSSESSION_OF_DRUGS,ILLEGAL_SALE_OF_DRUGS,criminal acts,offense,16
+70140,logistic,HOMICIDE,PARRICIDE,criminal acts,offense,16
+70223,logistic,OTHER,GRAFT,criminal acts,offense,16
+70244,logistic,OTHER,ILLEGAL_SALE_OF_DRUGS,criminal acts,offense,16
+70215,logistic,MURDER,MURDER,criminal acts,offense,16
+70130,logistic,OTHER,ILLEGAL_POSSESSION_OF_DRUGS,criminal acts,offense,16
+70226,logistic,OTHER,ESTAFA,criminal acts,offense,16
+70085,logistic,RAPE,RAPE,criminal acts,offense,16
+70119,logistic,RAPE,RAPE,criminal acts,offense,16
+70157,logistic,VIOLENCE_AGAINST_WOMEN,VIOLENCE_AGAINST_WOMEN,criminal acts,offense,16
+70204,logistic,TRAFFICKING_IN_PERSONS,TRAFFICKING_IN_PERSONS,criminal acts,offense,16
+70237,logistic,VIOLENCE_AGAINST_WOMEN,PARRICIDE,criminal acts,offense,16
+70235,logistic,ILLEGAL_POSSESSION_OF_DRUGS,ILLEGAL_SALE_OF_DRUGS,criminal acts,offense,16
+70175,logistic,TRAFFICKING_IN_PERSONS,GRAFT,criminal acts,offense,16
+70146,logistic,OTHER,HOMICIDE,criminal acts,offense,16
+70159,logistic,ILLEGAL_SALE_OF_DRUGS,ILLEGAL_SALE_OF_DRUGS,criminal acts,offense,16
+70271,logistic,HOMICIDE,HOMICIDE,criminal acts,offense,16
+70420,logistic,ILLEGAL_RECRUITMENT,ILLEGAL_RECRUITMENT,criminal acts,offense,16
+70421,logistic,MURDER,ROBBERY_WITH_HOMICIDE,criminal acts,offense,16
+70356,logistic,TRAFFICKING_IN_PERSONS,RAPE,criminal acts,offense,16
+70279,logistic,OTHER,ILLEGAL_POSSESSION_OF_DRUGS,criminal acts,offense,16
+70308,logistic,RAPE,RAPE,criminal acts,offense,16
+70402,logistic,VIOLENCE_AGAINST_WOMEN,RAPE,criminal acts,offense,16
+70278,logistic,VIOLENCE_AGAINST_WOMEN,RAPE,criminal acts,offense,16
+70295,logistic,RAPE,RAPE,criminal acts,offense,16
+70277,logistic,OTHER,GRAFT,criminal acts,offense,16
+70292,logistic,ESTAFA,ESTAFA,criminal acts,offense,16
+70294,logistic,TRAFFICKING_IN_PERSONS,ILLEGAL_POSSESSION_OF_DRUGS,criminal acts,offense,16
+70296,logistic,MURDER,MURDER,criminal acts,offense,16
+70353,logistic,OTHER,ESTAFA,criminal acts,offense,16
+69487,sequential rules,RAPE,RAPE,criminal acts,offense,16
+69392,sequential rules,VIOLENCE_AGAINST_WOMEN,RAPE,criminal acts,offense,16
+69395,sequential rules,TRAFFICKING_IN_PERSONS,RAPE,criminal acts,offense,16
+69309,sequential rules,OTHER,RAPE,criminal acts,offense,16
+69342,sequential rules,ILLEGAL_SALE_OF_DRUGS,ILLEGAL_SALE_OF_DRUGS,criminal acts,offense,16
+69314,sequential rules,RAPE,RAPE,criminal acts,offense,16
+69579,sequential rules,LASCIVIOUS_CONDUCT,MURDER,criminal acts,offense,16
+69340,sequential rules,MURDER,MURDER,criminal acts,offense,16
+69506,sequential rules,OTHER,RAPE,criminal acts,offense,16
+69526,sequential rules,OTHER,RAPE,criminal acts,offense,16
+69412,sequential rules,TRAFFICKING_IN_PERSONS,RAPE,criminal acts,offense,16
+69498,sequential rules,HOMICIDE,HOMICIDE,criminal acts,offense,16
+69576,sequential rules,VIOLENCE_AGAINST_WOMEN,RAPE,criminal acts,offense,16
+69468,sequential rules,HOMICIDE,HOMICIDE,criminal acts,offense,16
+69469,sequential rules,MURDER,MURDER,criminal acts,offense,16
+69596,sequential rules,TRAFFICKING_IN_PERSONS,RAPE,criminal acts,offense,16
+69466,sequential rules,TRAFFICKING_IN_PERSONS,RAPE,criminal acts,offense,16
+69453,sequential rules,ILLEGAL_RECRUITMENT,ILLEGAL_RECRUITMENT,criminal acts,offense,16
+69457,sequential rules,MURDER,RAPE,criminal acts,offense,16
+69480,sequential rules,OTHER,OTHER,criminal acts,offense,16
+69638,sequential rules,RAPE,RAPE,criminal acts,offense,16
+69651,sequential rules,RAPE,RAPE,criminal acts,offense,16
+69435,sequential rules,OTHER,RAPE,criminal acts,offense,16
+69505,sequential rules,GRAFT,RAPE,criminal acts,offense,16
+69682,sequential rules,TRAFFICKING_IN_PERSONS,RAPE,criminal acts,offense,16
+69585,sequential rules,TRAFFICKING_IN_PERSONS,RAPE,criminal acts,offense,16
+69507,sequential rules,TRAFFICKING_IN_PERSONS,RAPE,criminal acts,offense,16
+69558,sequential rules,TRAFFICKING_IN_PERSONS,RAPE,criminal acts,offense,16
+69632,sequential rules,ILLEGAL_RECRUITMENT,ILLEGAL_RECRUITMENT,criminal acts,offense,16
+69802,sequential rules,RAPE,RAPE,criminal acts,offense,16
+69597,sequential rules,LASCIVIOUS_CONDUCT,RAPE,criminal acts,offense,16
+69606,sequential rules,HOMICIDE,MURDER,criminal acts,offense,16
+69791,sequential rules,OTHER,HOMICIDE,criminal acts,offense,16
+69627,sequential rules,MURDER,RAPE,criminal acts,offense,16
+69641,sequential rules,OTHER,RAPE,criminal acts,offense,16
+69659,sequential rules,MURDER,MURDER,criminal acts,offense,16
+69662,sequential rules,KIDNAPPING,RAPE,criminal acts,offense,16
+69663,sequential rules,VIOLENCE_AGAINST_WOMEN,RAPE,criminal acts,offense,16
+69646,sequential rules,TRAFFICKING_IN_PERSONS,RAPE,criminal acts,offense,16
+69649,sequential rules,OTHER,RAPE,criminal acts,offense,16
+69728,sequential rules,TRAFFICKING_IN_PERSONS,RAPE,criminal acts,offense,16
+69733,sequential rules,HOMICIDE,RAPE,criminal acts,offense,16
+69755,sequential rules,TRAFFICKING_IN_PERSONS,RAPE,criminal acts,offense,16
+69767,sequential rules,RAPE,RAPE,criminal acts,offense,16
+69751,sequential rules,RAPE,RAPE,criminal acts,offense,16
+69753,sequential rules,RAPE,RAPE,criminal acts,offense,16
+69833,sequential rules,LASCIVIOUS_CONDUCT,RAPE,criminal acts,offense,16
+69851,sequential rules,RAPE,RAPE,criminal acts,offense,16
+69715,sequential rules,LASCIVIOUS_CONDUCT,RAPE,criminal acts,offense,16
+69679,sequential rules,TRAFFICKING_IN_PERSONS,RAPE,criminal acts,offense,16
+69674,sequential rules,OTHER,RAPE,criminal acts,offense,16
+69793,sequential rules,VIOLENCE_AGAINST_WOMEN,RAPE,criminal acts,offense,16
+69763,sequential rules,TRAFFICKING_IN_PERSONS,RAPE,criminal acts,offense,16
+69766,sequential rules,OTHER,RAPE,criminal acts,offense,16
+69797,sequential rules,OTHER,MURDER,criminal acts,offense,16
+69800,sequential rules,HOMICIDE,MURDER,criminal acts,offense,16
+69775,sequential rules,TRAFFICKING_IN_PERSONS,RAPE,criminal acts,offense,16
+69780,sequential rules,TRAFFICKING_IN_PERSONS,RAPE,criminal acts,offense,16
+69872,sequential rules,RAPE,RAPE,criminal acts,offense,16
+69809,sequential rules,TRAFFICKING_IN_PERSONS,MURDER,criminal acts,offense,16
+69850,sequential rules,OTHER,MURDER,criminal acts,offense,16
+69942,sequential rules,TRAFFICKING_IN_PERSONS,RAPE,criminal acts,offense,16
+70066,sequential rules,TRAFFICKING_IN_PERSONS,RAPE,criminal acts,offense,16
+69868,sequential rules,RAPE,RAPE,criminal acts,offense,16
+69905,sequential rules,OTHER,RAPE,criminal acts,offense,16
+69974,sequential rules,MURDER,MURDER,criminal acts,offense,16
+69831,sequential rules,RAPE,RAPE,criminal acts,offense,16
+69897,sequential rules,ILLEGAL_POSSESSION_OF_DRUGS,RAPE,criminal acts,offense,16
+69812,sequential rules,GRAFT,MURDER,criminal acts,offense,16
+69844,sequential rules,GRAFT,RAPE,criminal acts,offense,16
+69811,sequential rules,MURDER,MURDER,criminal acts,offense,16
+69871,sequential rules,RAPE,RAPE,criminal acts,offense,16
+69876,sequential rules,LASCIVIOUS_CONDUCT,RAPE,criminal acts,offense,16
+69947,sequential rules,OTHER,RAPE,criminal acts,offense,16
+70029,sequential rules,OTHER,RAPE,criminal acts,offense,16
+70124,sequential rules,TRAFFICKING_IN_PERSONS,RAPE,criminal acts,offense,16
+69923,sequential rules,OTHER,OTHER,criminal acts,offense,16
+69970,sequential rules,ILLEGAL_SALE_OF_DRUGS,ILLEGAL_SALE_OF_DRUGS,criminal acts,offense,16
+69889,sequential rules,OTHER,ILLEGAL_RECRUITMENT,criminal acts,offense,16
+69894,sequential rules,LASCIVIOUS_CONDUCT,RAPE,criminal acts,offense,16
+70170,sequential rules,RAPE,RAPE,criminal acts,offense,16
+69935,sequential rules,TRAFFICKING_IN_PERSONS,RAPE,criminal acts,offense,16
+70068,sequential rules,TRAFFICKING_IN_PERSONS,RAPE,criminal acts,offense,16
+69997,sequential rules,VIOLENCE_AGAINST_WOMEN,RAPE,criminal acts,offense,16
+69895,sequential rules,PARRICIDE,MURDER,criminal acts,offense,16
+70165,sequential rules,TRAFFICKING_IN_PERSONS,RAPE,criminal acts,offense,16
+70090,sequential rules,OTHER,RAPE,criminal acts,offense,16
+70077,sequential rules,HOMICIDE,RAPE,criminal acts,offense,16
+70091,sequential rules,HOMICIDE,MURDER,criminal acts,offense,16
+70012,sequential rules,RAPE,RAPE,criminal acts,offense,16
+70103,sequential rules,MURDER,RAPE,criminal acts,offense,16
+70020,sequential rules,GRAFT,ILLEGAL_RECRUITMENT,criminal acts,offense,16
+70300,sequential rules,TRAFFICKING_IN_PERSONS,RAPE,criminal acts,offense,16
+70114,sequential rules,MURDER,MURDER,criminal acts,offense,16
+70208,sequential rules,ESTAFA,RAPE,criminal acts,offense,16
+70253,sequential rules,VIOLENCE_AGAINST_WOMEN,RAPE,criminal acts,offense,16
+70151,sequential rules,VIOLENCE_AGAINST_WOMEN,RAPE,criminal acts,offense,16
+70079,sequential rules,MURDER,MURDER,criminal acts,offense,16
+70134,sequential rules,RAPE,RAPE,criminal acts,offense,16
+70152,sequential rules,OTHER,RAPE,criminal acts,offense,16
+70105,sequential rules,ILLEGAL_POSSESSION_OF_DRUGS,RAPE,criminal acts,offense,16
+70140,sequential rules,HOMICIDE,MURDER,criminal acts,offense,16
+70223,sequential rules,OTHER,RAPE,criminal acts,offense,16
+70244,sequential rules,OTHER,RAPE,criminal acts,offense,16
+70215,sequential rules,MURDER,RAPE,criminal acts,offense,16
+70130,sequential rules,OTHER,RAPE,criminal acts,offense,16
+70226,sequential rules,OTHER,ESTAFA,criminal acts,offense,16
+70085,sequential rules,RAPE,RAPE,criminal acts,offense,16
+70119,sequential rules,RAPE,RAPE,criminal acts,offense,16
+70157,sequential rules,VIOLENCE_AGAINST_WOMEN,RAPE,criminal acts,offense,16
+70204,sequential rules,TRAFFICKING_IN_PERSONS,RAPE,criminal acts,offense,16
+70237,sequential rules,VIOLENCE_AGAINST_WOMEN,RAPE,criminal acts,offense,16
+70235,sequential rules,ILLEGAL_POSSESSION_OF_DRUGS,ILLEGAL_SALE_OF_DRUGS,criminal acts,offense,16
+70175,sequential rules,TRAFFICKING_IN_PERSONS,RAPE,criminal acts,offense,16
+70146,sequential rules,OTHER,HOMICIDE,criminal acts,offense,16
+70159,sequential rules,ILLEGAL_SALE_OF_DRUGS,ILLEGAL_SALE_OF_DRUGS,criminal acts,offense,16
+70271,sequential rules,HOMICIDE,HOMICIDE,criminal acts,offense,16
+70420,sequential rules,ILLEGAL_RECRUITMENT,ILLEGAL_RECRUITMENT,criminal acts,offense,16
+70421,sequential rules,MURDER,MURDER,criminal acts,offense,16
+70356,sequential rules,TRAFFICKING_IN_PERSONS,RAPE,criminal acts,offense,16
+70279,sequential rules,OTHER,MURDER,criminal acts,offense,16
+70308,sequential rules,RAPE,RAPE,criminal acts,offense,16
+70402,sequential rules,VIOLENCE_AGAINST_WOMEN,RAPE,criminal acts,offense,16
+70278,sequential rules,VIOLENCE_AGAINST_WOMEN,RAPE,criminal acts,offense,16
+70295,sequential rules,RAPE,RAPE,criminal acts,offense,16
+70277,sequential rules,OTHER,RAPE,criminal acts,offense,16
+70292,sequential rules,ESTAFA,ILLEGAL_RECRUITMENT,criminal acts,offense,16
+70294,sequential rules,TRAFFICKING_IN_PERSONS,RAPE,criminal acts,offense,16
+70296,sequential rules,MURDER,MURDER,criminal acts,offense,16
+70353,sequential rules,OTHER,ESTAFA,criminal acts,offense,16
+69487,majority,sexual,sexual,all acts,group,10
+69392,majority,violence against women,sexual,all acts,group,10
+69395,majority,trafficking,sexual,all acts,group,10
+69309,majority,other,sexual,all acts,group,10
+69342,majority,drugs,sexual,all acts,group,10
+69314,majority,sexual,sexual,all acts,group,10
+69579,majority,sexual,sexual,all acts,group,10
+69340,majority,killing,sexual,all acts,group,10
+69506,majority,sexual,sexual,all acts,group,10
+69526,majority,other,sexual,all acts,group,10
+69412,majority,trafficking,sexual,all acts,group,10
+69498,majority,killing,sexual,all acts,group,10
+69576,majority,violence against women,sexual,all acts,group,10
+69468,majority,killing,sexual,all acts,group,10
+69469,majority,killing,sexual,all acts,group,10
+69536,majority,trafficking,sexual,all acts,group,10
+69596,majority,trafficking,sexual,all acts,group,10
+69466,majority,trafficking,sexual,all acts,group,10
+69453,majority,fraud,sexual,all acts,group,10
+69457,majority,killing,sexual,all acts,group,10
+69480,majority,fraud,sexual,all acts,group,10
+69638,majority,sexual,sexual,all acts,group,10
+69651,majority,sexual,sexual,all acts,group,10
+69435,majority,other,sexual,all acts,group,10
+69505,majority,public office,sexual,all acts,group,10
+69537,majority,drugs,sexual,all acts,group,10
+69682,majority,trafficking,sexual,all acts,group,10
+69530,majority,robbery and theft,sexual,all acts,group,10
+69585,majority,trafficking,sexual,all acts,group,10
+69507,majority,trafficking,sexual,all acts,group,10
+69558,majority,trafficking,sexual,all acts,group,10
+69632,majority,fraud,sexual,all acts,group,10
+69802,majority,sexual,sexual,all acts,group,10
+69597,majority,sexual,sexual,all acts,group,10
+69606,majority,killing,sexual,all acts,group,10
+69791,majority,other,sexual,all acts,group,10
+69627,majority,killing,sexual,all acts,group,10
+69641,majority,sexual,sexual,all acts,group,10
+69659,majority,killing,sexual,all acts,group,10
+69662,majority,liberty,sexual,all acts,group,10
+69663,majority,violence against women,sexual,all acts,group,10
+69646,majority,trafficking,sexual,all acts,group,10
+69649,majority,other,sexual,all acts,group,10
+69728,majority,trafficking,sexual,all acts,group,10
+69733,majority,killing,sexual,all acts,group,10
+69755,majority,trafficking,sexual,all acts,group,10
+69767,majority,sexual,sexual,all acts,group,10
+69751,majority,sexual,sexual,all acts,group,10
+69753,majority,sexual,sexual,all acts,group,10
+69833,majority,sexual,sexual,all acts,group,10
+69851,majority,sexual,sexual,all acts,group,10
+69715,majority,sexual,sexual,all acts,group,10
+69679,majority,trafficking,sexual,all acts,group,10
+69674,majority,other,sexual,all acts,group,10
+69793,majority,violence against women,sexual,all acts,group,10
+69763,majority,trafficking,sexual,all acts,group,10
+69766,majority,other,sexual,all acts,group,10
+69797,majority,sexual,sexual,all acts,group,10
+69800,majority,killing,sexual,all acts,group,10
+69775,majority,trafficking,sexual,all acts,group,10
+69780,majority,trafficking,sexual,all acts,group,10
+69872,majority,sexual,sexual,all acts,group,10
+69809,majority,trafficking,sexual,all acts,group,10
+69850,majority,sexual,sexual,all acts,group,10
+69942,majority,trafficking,sexual,all acts,group,10
+70066,majority,trafficking,sexual,all acts,group,10
+69868,majority,sexual,sexual,all acts,group,10
+69905,majority,other,sexual,all acts,group,10
+69974,majority,killing,sexual,all acts,group,10
+69831,majority,sexual,sexual,all acts,group,10
+69897,majority,drugs,sexual,all acts,group,10
+69812,majority,public office,sexual,all acts,group,10
+69844,majority,public office,sexual,all acts,group,10
+69811,majority,killing,sexual,all acts,group,10
+69871,majority,sexual,sexual,all acts,group,10
+69876,majority,sexual,sexual,all acts,group,10
+69947,majority,other,sexual,all acts,group,10
+70029,majority,other,sexual,all acts,group,10
+70124,majority,trafficking,sexual,all acts,group,10
+69992,majority,trafficking,sexual,all acts,group,10
+69923,majority,sexual,sexual,all acts,group,10
+69970,majority,drugs,sexual,all acts,group,10
+69889,majority,robbery and theft,sexual,all acts,group,10
+69894,majority,sexual,sexual,all acts,group,10
+70170,majority,sexual,sexual,all acts,group,10
+69935,majority,trafficking,sexual,all acts,group,10
+70068,majority,trafficking,sexual,all acts,group,10
+69991,majority,trafficking,sexual,all acts,group,10
+69997,majority,violence against women,sexual,all acts,group,10
+69895,majority,killing,sexual,all acts,group,10
+70165,majority,trafficking,sexual,all acts,group,10
+70090,majority,robbery and theft,sexual,all acts,group,10
+70077,majority,killing,sexual,all acts,group,10
+70091,majority,killing,sexual,all acts,group,10
+70012,majority,sexual,sexual,all acts,group,10
+70103,majority,killing,sexual,all acts,group,10
+70020,majority,public office,sexual,all acts,group,10
+70300,majority,trafficking,sexual,all acts,group,10
+70114,majority,killing,sexual,all acts,group,10
+70208,majority,fraud,sexual,all acts,group,10
+70253,majority,violence against women,sexual,all acts,group,10
+70151,majority,violence against women,sexual,all acts,group,10
+70079,majority,killing,sexual,all acts,group,10
+70134,majority,sexual,sexual,all acts,group,10
+70152,majority,liberty,sexual,all acts,group,10
+70105,majority,drugs,sexual,all acts,group,10
+70140,majority,killing,sexual,all acts,group,10
+70223,majority,other,sexual,all acts,group,10
+70244,majority,other,sexual,all acts,group,10
+70215,majority,killing,sexual,all acts,group,10
+70130,majority,sexual,sexual,all acts,group,10
+70226,majority,public office,sexual,all acts,group,10
+70085,majority,sexual,sexual,all acts,group,10
+70119,majority,sexual,sexual,all acts,group,10
+70157,majority,violence against women,sexual,all acts,group,10
+70204,majority,trafficking,sexual,all acts,group,10
+70237,majority,violence against women,sexual,all acts,group,10
+70235,majority,drugs,sexual,all acts,group,10
+70175,majority,trafficking,sexual,all acts,group,10
+70146,majority,other,sexual,all acts,group,10
+70159,majority,drugs,sexual,all acts,group,10
+70271,majority,killing,sexual,all acts,group,10
+70420,majority,fraud,sexual,all acts,group,10
+70421,majority,killing,sexual,all acts,group,10
+70356,majority,trafficking,sexual,all acts,group,10
+70178,majority,trafficking,sexual,all acts,group,10
+70279,majority,other,sexual,all acts,group,10
+70308,majority,sexual,sexual,all acts,group,10
+70402,majority,violence against women,sexual,all acts,group,10
+70278,majority,violence against women,sexual,all acts,group,10
+70295,majority,sexual,sexual,all acts,group,10
+70277,majority,sexual,sexual,all acts,group,10
+70292,majority,fraud,sexual,all acts,group,10
+70293,majority,drugs,sexual,all acts,group,10
+70294,majority,trafficking,sexual,all acts,group,10
+70296,majority,killing,sexual,all acts,group,10
+70353,majority,public office,sexual,all acts,group,10
+69487,logistic,sexual,sexual,all acts,group,10
+69392,logistic,violence against women,other,all acts,group,10
+69395,logistic,trafficking,other,all acts,group,10
+69309,logistic,other,violence against women,all acts,group,10
+69342,logistic,drugs,drugs,all acts,group,10
+69314,logistic,sexual,sexual,all acts,group,10
+69579,logistic,sexual,liberty,all acts,group,10
+69340,logistic,killing,killing,all acts,group,10
+69506,logistic,sexual,other,all acts,group,10
+69526,logistic,other,violence against women,all acts,group,10
+69412,logistic,trafficking,sexual,all acts,group,10
+69498,logistic,killing,killing,all acts,group,10
+69576,logistic,violence against women,violence against women,all acts,group,10
+69468,logistic,killing,killing,all acts,group,10
+69469,logistic,killing,killing,all acts,group,10
+69536,logistic,trafficking,drugs,all acts,group,10
+69596,logistic,trafficking,sexual,all acts,group,10
+69466,logistic,trafficking,sexual,all acts,group,10
+69453,logistic,fraud,fraud,all acts,group,10
+69457,logistic,killing,robbery and theft,all acts,group,10
+69480,logistic,fraud,fraud,all acts,group,10
+69638,logistic,sexual,sexual,all acts,group,10
+69651,logistic,sexual,sexual,all acts,group,10
+69435,logistic,other,sexual,all acts,group,10
+69505,logistic,public office,public office,all acts,group,10
+69537,logistic,drugs,public office,all acts,group,10
+69682,logistic,trafficking,sexual,all acts,group,10
+69530,logistic,robbery and theft,public office,all acts,group,10
+69585,logistic,trafficking,trafficking,all acts,group,10
+69507,logistic,trafficking,trafficking,all acts,group,10
+69558,logistic,trafficking,trafficking,all acts,group,10
+69632,logistic,fraud,fraud,all acts,group,10
+69802,logistic,sexual,sexual,all acts,group,10
+69597,logistic,sexual,sexual,all acts,group,10
+69606,logistic,killing,killing,all acts,group,10
+69791,logistic,other,killing,all acts,group,10
+69627,logistic,killing,sexual,all acts,group,10
+69641,logistic,sexual,other,all acts,group,10
+69659,logistic,killing,killing,all acts,group,10
+69662,logistic,liberty,robbery and theft,all acts,group,10
+69663,logistic,violence against women,public office,all acts,group,10
+69646,logistic,trafficking,sexual,all acts,group,10
+69649,logistic,other,fraud,all acts,group,10
+69728,logistic,trafficking,sexual,all acts,group,10
+69733,logistic,killing,killing,all acts,group,10
+69755,logistic,trafficking,public office,all acts,group,10
+69767,logistic,sexual,sexual,all acts,group,10
+69751,logistic,sexual,sexual,all acts,group,10
+69753,logistic,sexual,trafficking,all acts,group,10
+69833,logistic,sexual,sexual,all acts,group,10
+69851,logistic,sexual,sexual,all acts,group,10
+69715,logistic,sexual,other,all acts,group,10
+69679,logistic,trafficking,trafficking,all acts,group,10
+69674,logistic,other,public office,all acts,group,10
+69793,logistic,violence against women,sexual,all acts,group,10
+69763,logistic,trafficking,sexual,all acts,group,10
+69766,logistic,other,public office,all acts,group,10
+69797,logistic,sexual,killing,all acts,group,10
+69800,logistic,killing,killing,all acts,group,10
+69775,logistic,trafficking,robbery and theft,all acts,group,10
+69780,logistic,trafficking,trafficking,all acts,group,10
+69872,logistic,sexual,sexual,all acts,group,10
+69809,logistic,trafficking,public office,all acts,group,10
+69850,logistic,sexual,trafficking,all acts,group,10
+69942,logistic,trafficking,trafficking,all acts,group,10
+70066,logistic,trafficking,fraud,all acts,group,10
+69868,logistic,sexual,sexual,all acts,group,10
+69905,logistic,other,violence against women,all acts,group,10
+69974,logistic,killing,killing,all acts,group,10
+69831,logistic,sexual,sexual,all acts,group,10
+69897,logistic,drugs,drugs,all acts,group,10
+69812,logistic,public office,other,all acts,group,10
+69844,logistic,public office,public office,all acts,group,10
+69811,logistic,killing,killing,all acts,group,10
+69871,logistic,sexual,sexual,all acts,group,10
+69876,logistic,sexual,sexual,all acts,group,10
+69947,logistic,other,drugs,all acts,group,10
+70029,logistic,other,public office,all acts,group,10
+70124,logistic,trafficking,liberty,all acts,group,10
+69992,logistic,trafficking,other,all acts,group,10
+69923,logistic,sexual,robbery and theft,all acts,group,10
+69970,logistic,drugs,drugs,all acts,group,10
+69889,logistic,robbery and theft,public office,all acts,group,10
+69894,logistic,sexual,public office,all acts,group,10
+70170,logistic,sexual,sexual,all acts,group,10
+69935,logistic,trafficking,sexual,all acts,group,10
+70068,logistic,trafficking,other,all acts,group,10
+69991,logistic,trafficking,public office,all acts,group,10
+69997,logistic,violence against women,killing,all acts,group,10
+69895,logistic,killing,killing,all acts,group,10
+70165,logistic,trafficking,trafficking,all acts,group,10
+70090,logistic,robbery and theft,robbery and theft,all acts,group,10
+70077,logistic,killing,other,all acts,group,10
+70091,logistic,killing,killing,all acts,group,10
+70012,logistic,sexual,sexual,all acts,group,10
+70103,logistic,killing,robbery and theft,all acts,group,10
+70020,logistic,public office,fraud,all acts,group,10
+70300,logistic,trafficking,trafficking,all acts,group,10
+70114,logistic,killing,robbery and theft,all acts,group,10
+70208,logistic,fraud,public office,all acts,group,10
+70253,logistic,violence against women,violence against women,all acts,group,10
+70151,logistic,violence against women,public office,all acts,group,10
+70079,logistic,killing,killing,all acts,group,10
+70134,logistic,sexual,sexual,all acts,group,10
+70152,logistic,liberty,other,all acts,group,10
+70105,logistic,drugs,drugs,all acts,group,10
+70140,logistic,killing,killing,all acts,group,10
+70223,logistic,other,public office,all acts,group,10
+70244,logistic,other,sexual,all acts,group,10
+70215,logistic,killing,killing,all acts,group,10
+70130,logistic,sexual,robbery and theft,all acts,group,10
+70226,logistic,public office,fraud,all acts,group,10
+70085,logistic,sexual,sexual,all acts,group,10
+70119,logistic,sexual,sexual,all acts,group,10
+70157,logistic,violence against women,violence against women,all acts,group,10
+70204,logistic,trafficking,trafficking,all acts,group,10
+70237,logistic,violence against women,killing,all acts,group,10
+70235,logistic,drugs,drugs,all acts,group,10
+70175,logistic,trafficking,public office,all acts,group,10
+70146,logistic,other,killing,all acts,group,10
+70159,logistic,drugs,drugs,all acts,group,10
+70271,logistic,killing,killing,all acts,group,10
+70420,logistic,fraud,fraud,all acts,group,10
+70421,logistic,killing,robbery and theft,all acts,group,10
+70356,logistic,trafficking,sexual,all acts,group,10
+70178,logistic,trafficking,public office,all acts,group,10
+70279,logistic,other,other,all acts,group,10
+70308,logistic,sexual,sexual,all acts,group,10
+70402,logistic,violence against women,sexual,all acts,group,10
+70278,logistic,violence against women,trafficking,all acts,group,10
+70295,logistic,sexual,sexual,all acts,group,10
+70277,logistic,sexual,public office,all acts,group,10
+70292,logistic,fraud,fraud,all acts,group,10
+70293,logistic,drugs,drugs,all acts,group,10
+70294,logistic,trafficking,trafficking,all acts,group,10
+70296,logistic,killing,killing,all acts,group,10
+70353,logistic,public office,fraud,all acts,group,10
+69487,sequential rules,sexual,sexual,all acts,group,10
+69392,sequential rules,violence against women,sexual,all acts,group,10
+69395,sequential rules,trafficking,sexual,all acts,group,10
+69309,sequential rules,other,sexual,all acts,group,10
+69342,sequential rules,drugs,drugs,all acts,group,10
+69314,sequential rules,sexual,sexual,all acts,group,10
+69579,sequential rules,sexual,drugs,all acts,group,10
+69340,sequential rules,killing,killing,all acts,group,10
+69506,sequential rules,sexual,sexual,all acts,group,10
+69526,sequential rules,other,sexual,all acts,group,10
+69412,sequential rules,trafficking,sexual,all acts,group,10
+69498,sequential rules,killing,killing,all acts,group,10
+69576,sequential rules,violence against women,sexual,all acts,group,10
+69468,sequential rules,killing,killing,all acts,group,10
+69469,sequential rules,killing,killing,all acts,group,10
+69536,sequential rules,trafficking,drugs,all acts,group,10
+69596,sequential rules,trafficking,sexual,all acts,group,10
+69466,sequential rules,trafficking,sexual,all acts,group,10
+69453,sequential rules,fraud,fraud,all acts,group,10
+69457,sequential rules,killing,sexual,all acts,group,10
+69480,sequential rules,fraud,fraud,all acts,group,10
+69638,sequential rules,sexual,sexual,all acts,group,10
+69651,sequential rules,sexual,sexual,all acts,group,10
+69435,sequential rules,other,sexual,all acts,group,10
+69505,sequential rules,public office,sexual,all acts,group,10
+69537,sequential rules,drugs,drugs,all acts,group,10
+69682,sequential rules,trafficking,sexual,all acts,group,10
+69530,sequential rules,robbery and theft,sexual,all acts,group,10
+69585,sequential rules,trafficking,sexual,all acts,group,10
+69507,sequential rules,trafficking,sexual,all acts,group,10
+69558,sequential rules,trafficking,sexual,all acts,group,10
+69632,sequential rules,fraud,fraud,all acts,group,10
+69802,sequential rules,sexual,sexual,all acts,group,10
+69597,sequential rules,sexual,sexual,all acts,group,10
+69606,sequential rules,killing,killing,all acts,group,10
+69791,sequential rules,other,killing,all acts,group,10
+69627,sequential rules,killing,sexual,all acts,group,10
+69641,sequential rules,sexual,sexual,all acts,group,10
+69659,sequential rules,killing,drugs,all acts,group,10
+69662,sequential rules,liberty,drugs,all acts,group,10
+69663,sequential rules,violence against women,fraud,all acts,group,10
+69646,sequential rules,trafficking,sexual,all acts,group,10
+69649,sequential rules,other,sexual,all acts,group,10
+69728,sequential rules,trafficking,sexual,all acts,group,10
+69733,sequential rules,killing,killing,all acts,group,10
+69755,sequential rules,trafficking,fraud,all acts,group,10
+69767,sequential rules,sexual,sexual,all acts,group,10
+69751,sequential rules,sexual,sexual,all acts,group,10
+69753,sequential rules,sexual,sexual,all acts,group,10
+69833,sequential rules,sexual,sexual,all acts,group,10
+69851,sequential rules,sexual,sexual,all acts,group,10
+69715,sequential rules,sexual,sexual,all acts,group,10
+69679,sequential rules,trafficking,sexual,all acts,group,10
+69674,sequential rules,other,sexual,all acts,group,10
+69793,sequential rules,violence against women,sexual,all acts,group,10
+69763,sequential rules,trafficking,sexual,all acts,group,10
+69766,sequential rules,other,sexual,all acts,group,10
+69797,sequential rules,sexual,killing,all acts,group,10
+69800,sequential rules,killing,killing,all acts,group,10
+69775,sequential rules,trafficking,drugs,all acts,group,10
+69780,sequential rules,trafficking,drugs,all acts,group,10
+69872,sequential rules,sexual,sexual,all acts,group,10
+69809,sequential rules,trafficking,killing,all acts,group,10
+69850,sequential rules,sexual,sexual,all acts,group,10
+69942,sequential rules,trafficking,killing,all acts,group,10
+70066,sequential rules,trafficking,sexual,all acts,group,10
+69868,sequential rules,sexual,sexual,all acts,group,10
+69905,sequential rules,other,sexual,all acts,group,10
+69974,sequential rules,killing,killing,all acts,group,10
+69831,sequential rules,sexual,sexual,all acts,group,10
+69897,sequential rules,drugs,drugs,all acts,group,10
+69812,sequential rules,public office,killing,all acts,group,10
+69844,sequential rules,public office,drugs,all acts,group,10
+69811,sequential rules,killing,killing,all acts,group,10
+69871,sequential rules,sexual,sexual,all acts,group,10
+69876,sequential rules,sexual,sexual,all acts,group,10
+69947,sequential rules,other,drugs,all acts,group,10
+70029,sequential rules,other,sexual,all acts,group,10
+70124,sequential rules,trafficking,drugs,all acts,group,10
+69992,sequential rules,trafficking,drugs,all acts,group,10
+69923,sequential rules,sexual,drugs,all acts,group,10
+69970,sequential rules,drugs,drugs,all acts,group,10
+69889,sequential rules,robbery and theft,fraud,all acts,group,10
+69894,sequential rules,sexual,sexual,all acts,group,10
+70170,sequential rules,sexual,sexual,all acts,group,10
+69935,sequential rules,trafficking,sexual,all acts,group,10
+70068,sequential rules,trafficking,sexual,all acts,group,10
+69991,sequential rules,trafficking,sexual,all acts,group,10
+69997,sequential rules,violence against women,sexual,all acts,group,10
+69895,sequential rules,killing,killing,all acts,group,10
+70165,sequential rules,trafficking,drugs,all acts,group,10
+70090,sequential rules,robbery and theft,robbery and theft,all acts,group,10
+70077,sequential rules,killing,drugs,all acts,group,10
+70091,sequential rules,killing,killing,all acts,group,10
+70012,sequential rules,sexual,sexual,all acts,group,10
+70103,sequential rules,killing,killing,all acts,group,10
+70020,sequential rules,public office,fraud,all acts,group,10
+70300,sequential rules,trafficking,sexual,all acts,group,10
+70114,sequential rules,killing,killing,all acts,group,10
+70208,sequential rules,fraud,fraud,all acts,group,10
+70253,sequential rules,violence against women,sexual,all acts,group,10
+70151,sequential rules,violence against women,sexual,all acts,group,10
+70079,sequential rules,killing,killing,all acts,group,10
+70134,sequential rules,sexual,sexual,all acts,group,10
+70152,sequential rules,liberty,sexual,all acts,group,10
+70105,sequential rules,drugs,drugs,all acts,group,10
+70140,sequential rules,killing,killing,all acts,group,10
+70223,sequential rules,other,killing,all acts,group,10
+70244,sequential rules,other,drugs,all acts,group,10
+70215,sequential rules,killing,drugs,all acts,group,10
+70130,sequential rules,sexual,drugs,all acts,group,10
+70226,sequential rules,public office,fraud,all acts,group,10
+70085,sequential rules,sexual,sexual,all acts,group,10
+70119,sequential rules,sexual,sexual,all acts,group,10
+70157,sequential rules,violence against women,sexual,all acts,group,10
+70204,sequential rules,trafficking,sexual,all acts,group,10
+70237,sequential rules,violence against women,sexual,all acts,group,10
+70235,sequential rules,drugs,drugs,all acts,group,10
+70175,sequential rules,trafficking,fraud,all acts,group,10
+70146,sequential rules,other,killing,all acts,group,10
+70159,sequential rules,drugs,drugs,all acts,group,10
+70271,sequential rules,killing,killing,all acts,group,10
+70420,sequential rules,fraud,fraud,all acts,group,10
+70421,sequential rules,killing,killing,all acts,group,10
+70356,sequential rules,trafficking,sexual,all acts,group,10
+70178,sequential rules,trafficking,sexual,all acts,group,10
+70279,sequential rules,other,killing,all acts,group,10
+70308,sequential rules,sexual,sexual,all acts,group,10
+70402,sequential rules,violence against women,sexual,all acts,group,10
+70278,sequential rules,violence against women,sexual,all acts,group,10
+70295,sequential rules,sexual,sexual,all acts,group,10
+70277,sequential rules,sexual,sexual,all acts,group,10
+70292,sequential rules,fraud,fraud,all acts,group,10
+70293,sequential rules,drugs,drugs,all acts,group,10
+70294,sequential rules,trafficking,drugs,all acts,group,10
+70296,sequential rules,killing,drugs,all acts,group,10
+70353,sequential rules,public office,fraud,all acts,group,10
+69487,majority,RAPE,RAPE,all acts,offense,17
+69392,majority,VIOLENCE_AGAINST_WOMEN,RAPE,all acts,offense,17
+69395,majority,TRAFFICKING_IN_PERSONS,RAPE,all acts,offense,17
+69309,majority,OTHER,RAPE,all acts,offense,17
+69342,majority,ILLEGAL_SALE_OF_DRUGS,RAPE,all acts,offense,17
+69314,majority,RAPE,RAPE,all acts,offense,17
+69579,majority,LASCIVIOUS_CONDUCT,RAPE,all acts,offense,17
+69340,majority,MURDER,RAPE,all acts,offense,17
+69506,majority,OTHER,RAPE,all acts,offense,17
+69526,majority,OTHER,RAPE,all acts,offense,17
+69412,majority,TRAFFICKING_IN_PERSONS,RAPE,all acts,offense,17
+69498,majority,HOMICIDE,RAPE,all acts,offense,17
+69576,majority,VIOLENCE_AGAINST_WOMEN,RAPE,all acts,offense,17
+69468,majority,HOMICIDE,RAPE,all acts,offense,17
+69469,majority,MURDER,RAPE,all acts,offense,17
+69536,majority,TRAFFICKING_IN_PERSONS,RAPE,all acts,offense,17
+69596,majority,TRAFFICKING_IN_PERSONS,RAPE,all acts,offense,17
+69466,majority,TRAFFICKING_IN_PERSONS,RAPE,all acts,offense,17
+69453,majority,ILLEGAL_RECRUITMENT,RAPE,all acts,offense,17
+69457,majority,MURDER,RAPE,all acts,offense,17
+69480,majority,OTHER,RAPE,all acts,offense,17
+69638,majority,RAPE,RAPE,all acts,offense,17
+69651,majority,RAPE,RAPE,all acts,offense,17
+69435,majority,OTHER,RAPE,all acts,offense,17
+69505,majority,GRAFT,RAPE,all acts,offense,17
+69537,majority,OTHER,RAPE,all acts,offense,17
+69682,majority,TRAFFICKING_IN_PERSONS,RAPE,all acts,offense,17
+69530,majority,ROBBERY,RAPE,all acts,offense,17
+69585,majority,TRAFFICKING_IN_PERSONS,RAPE,all acts,offense,17
+69507,majority,TRAFFICKING_IN_PERSONS,RAPE,all acts,offense,17
+69558,majority,TRAFFICKING_IN_PERSONS,RAPE,all acts,offense,17
+69632,majority,ILLEGAL_RECRUITMENT,RAPE,all acts,offense,17
+69802,majority,RAPE,RAPE,all acts,offense,17
+69597,majority,LASCIVIOUS_CONDUCT,RAPE,all acts,offense,17
+69606,majority,HOMICIDE,RAPE,all acts,offense,17
+69791,majority,OTHER,RAPE,all acts,offense,17
+69627,majority,MURDER,RAPE,all acts,offense,17
+69641,majority,OTHER,RAPE,all acts,offense,17
+69659,majority,MURDER,RAPE,all acts,offense,17
+69662,majority,KIDNAPPING,RAPE,all acts,offense,17
+69663,majority,VIOLENCE_AGAINST_WOMEN,RAPE,all acts,offense,17
+69646,majority,TRAFFICKING_IN_PERSONS,RAPE,all acts,offense,17
+69649,majority,OTHER,RAPE,all acts,offense,17
+69728,majority,TRAFFICKING_IN_PERSONS,RAPE,all acts,offense,17
+69733,majority,HOMICIDE,RAPE,all acts,offense,17
+69755,majority,TRAFFICKING_IN_PERSONS,RAPE,all acts,offense,17
+69767,majority,RAPE,RAPE,all acts,offense,17
+69751,majority,RAPE,RAPE,all acts,offense,17
+69753,majority,RAPE,RAPE,all acts,offense,17
+69833,majority,LASCIVIOUS_CONDUCT,RAPE,all acts,offense,17
+69851,majority,RAPE,RAPE,all acts,offense,17
+69715,majority,LASCIVIOUS_CONDUCT,RAPE,all acts,offense,17
+69679,majority,TRAFFICKING_IN_PERSONS,RAPE,all acts,offense,17
+69674,majority,OTHER,RAPE,all acts,offense,17
+69793,majority,VIOLENCE_AGAINST_WOMEN,RAPE,all acts,offense,17
+69763,majority,TRAFFICKING_IN_PERSONS,RAPE,all acts,offense,17
+69766,majority,OTHER,RAPE,all acts,offense,17
+69797,majority,OTHER,RAPE,all acts,offense,17
+69800,majority,HOMICIDE,RAPE,all acts,offense,17
+69775,majority,TRAFFICKING_IN_PERSONS,RAPE,all acts,offense,17
+69780,majority,TRAFFICKING_IN_PERSONS,RAPE,all acts,offense,17
+69872,majority,RAPE,RAPE,all acts,offense,17
+69809,majority,TRAFFICKING_IN_PERSONS,RAPE,all acts,offense,17
+69850,majority,OTHER,RAPE,all acts,offense,17
+69942,majority,TRAFFICKING_IN_PERSONS,RAPE,all acts,offense,17
+70066,majority,TRAFFICKING_IN_PERSONS,RAPE,all acts,offense,17
+69868,majority,RAPE,RAPE,all acts,offense,17
+69905,majority,OTHER,RAPE,all acts,offense,17
+69974,majority,MURDER,RAPE,all acts,offense,17
+69831,majority,RAPE,RAPE,all acts,offense,17
+69897,majority,ILLEGAL_POSSESSION_OF_DRUGS,RAPE,all acts,offense,17
+69812,majority,GRAFT,RAPE,all acts,offense,17
+69844,majority,GRAFT,RAPE,all acts,offense,17
+69811,majority,MURDER,RAPE,all acts,offense,17
+69871,majority,RAPE,RAPE,all acts,offense,17
+69876,majority,LASCIVIOUS_CONDUCT,RAPE,all acts,offense,17
+69947,majority,OTHER,RAPE,all acts,offense,17
+70029,majority,OTHER,RAPE,all acts,offense,17
+70124,majority,TRAFFICKING_IN_PERSONS,RAPE,all acts,offense,17
+69992,majority,TRAFFICKING_IN_PERSONS,RAPE,all acts,offense,17
+69923,majority,OTHER,RAPE,all acts,offense,17
+69970,majority,ILLEGAL_SALE_OF_DRUGS,RAPE,all acts,offense,17
+69889,majority,OTHER,RAPE,all acts,offense,17
+69894,majority,LASCIVIOUS_CONDUCT,RAPE,all acts,offense,17
+70170,majority,RAPE,RAPE,all acts,offense,17
+69935,majority,TRAFFICKING_IN_PERSONS,RAPE,all acts,offense,17
+70068,majority,TRAFFICKING_IN_PERSONS,RAPE,all acts,offense,17
+69991,majority,TRAFFICKING_IN_PERSONS,RAPE,all acts,offense,17
+69997,majority,VIOLENCE_AGAINST_WOMEN,RAPE,all acts,offense,17
+69895,majority,PARRICIDE,RAPE,all acts,offense,17
+70165,majority,TRAFFICKING_IN_PERSONS,RAPE,all acts,offense,17
+70090,majority,OTHER,RAPE,all acts,offense,17
+70077,majority,HOMICIDE,RAPE,all acts,offense,17
+70091,majority,HOMICIDE,RAPE,all acts,offense,17
+70012,majority,RAPE,RAPE,all acts,offense,17
+70103,majority,MURDER,RAPE,all acts,offense,17
+70020,majority,GRAFT,RAPE,all acts,offense,17
+70300,majority,TRAFFICKING_IN_PERSONS,RAPE,all acts,offense,17
+70114,majority,MURDER,RAPE,all acts,offense,17
+70208,majority,ESTAFA,RAPE,all acts,offense,17
+70253,majority,VIOLENCE_AGAINST_WOMEN,RAPE,all acts,offense,17
+70151,majority,VIOLENCE_AGAINST_WOMEN,RAPE,all acts,offense,17
+70079,majority,MURDER,RAPE,all acts,offense,17
+70134,majority,RAPE,RAPE,all acts,offense,17
+70152,majority,OTHER,RAPE,all acts,offense,17
+70105,majority,ILLEGAL_POSSESSION_OF_DRUGS,RAPE,all acts,offense,17
+70140,majority,HOMICIDE,RAPE,all acts,offense,17
+70223,majority,OTHER,RAPE,all acts,offense,17
+70244,majority,OTHER,RAPE,all acts,offense,17
+70215,majority,MURDER,RAPE,all acts,offense,17
+70130,majority,OTHER,RAPE,all acts,offense,17
+70226,majority,OTHER,RAPE,all acts,offense,17
+70085,majority,RAPE,RAPE,all acts,offense,17
+70119,majority,RAPE,RAPE,all acts,offense,17
+70157,majority,VIOLENCE_AGAINST_WOMEN,RAPE,all acts,offense,17
+70204,majority,TRAFFICKING_IN_PERSONS,RAPE,all acts,offense,17
+70237,majority,VIOLENCE_AGAINST_WOMEN,RAPE,all acts,offense,17
+70235,majority,ILLEGAL_POSSESSION_OF_DRUGS,RAPE,all acts,offense,17
+70175,majority,TRAFFICKING_IN_PERSONS,RAPE,all acts,offense,17
+70146,majority,OTHER,RAPE,all acts,offense,17
+70159,majority,ILLEGAL_SALE_OF_DRUGS,RAPE,all acts,offense,17
+70271,majority,HOMICIDE,RAPE,all acts,offense,17
+70420,majority,ILLEGAL_RECRUITMENT,RAPE,all acts,offense,17
+70421,majority,MURDER,RAPE,all acts,offense,17
+70356,majority,TRAFFICKING_IN_PERSONS,RAPE,all acts,offense,17
+70178,majority,TRAFFICKING_IN_PERSONS,RAPE,all acts,offense,17
+70279,majority,OTHER,RAPE,all acts,offense,17
+70308,majority,RAPE,RAPE,all acts,offense,17
+70402,majority,VIOLENCE_AGAINST_WOMEN,RAPE,all acts,offense,17
+70278,majority,VIOLENCE_AGAINST_WOMEN,RAPE,all acts,offense,17
+70295,majority,RAPE,RAPE,all acts,offense,17
+70277,majority,OTHER,RAPE,all acts,offense,17
+70292,majority,ESTAFA,RAPE,all acts,offense,17
+70293,majority,ILLEGAL_POSSESSION_OF_DRUGS,RAPE,all acts,offense,17
+70294,majority,TRAFFICKING_IN_PERSONS,RAPE,all acts,offense,17
+70296,majority,MURDER,RAPE,all acts,offense,17
+70353,majority,OTHER,RAPE,all acts,offense,17
+69487,logistic,RAPE,RAPE,all acts,offense,17
+69392,logistic,VIOLENCE_AGAINST_WOMEN,OTHER,all acts,offense,17
+69395,logistic,TRAFFICKING_IN_PERSONS,ACTS_OF_LASCIVIOUSNESS,all acts,offense,17
+69309,logistic,OTHER,VIOLENCE_AGAINST_WOMEN,all acts,offense,17
+69342,logistic,ILLEGAL_SALE_OF_DRUGS,ILLEGAL_SALE_OF_DRUGS,all acts,offense,17
+69314,logistic,RAPE,RAPE,all acts,offense,17
+69579,logistic,LASCIVIOUS_CONDUCT,KIDNAPPING,all acts,offense,17
+69340,logistic,MURDER,MURDER,all acts,offense,17
+69506,logistic,OTHER,ESTAFA,all acts,offense,17
+69526,logistic,OTHER,LASCIVIOUS_CONDUCT,all acts,offense,17
+69412,logistic,TRAFFICKING_IN_PERSONS,RAPE,all acts,offense,17
+69498,logistic,HOMICIDE,HOMICIDE,all acts,offense,17
+69576,logistic,VIOLENCE_AGAINST_WOMEN,VIOLENCE_AGAINST_WOMEN,all acts,offense,17
+69468,logistic,HOMICIDE,HOMICIDE,all acts,offense,17
+69469,logistic,MURDER,MURDER,all acts,offense,17
+69536,logistic,TRAFFICKING_IN_PERSONS,ILLEGAL_SALE_OF_DRUGS,all acts,offense,17
+69596,logistic,TRAFFICKING_IN_PERSONS,ACTS_OF_LASCIVIOUSNESS,all acts,offense,17
+69466,logistic,TRAFFICKING_IN_PERSONS,RAPE,all acts,offense,17
+69453,logistic,ILLEGAL_RECRUITMENT,ILLEGAL_RECRUITMENT,all acts,offense,17
+69457,logistic,MURDER,OTHER,all acts,offense,17
+69480,logistic,OTHER,ESTAFA,all acts,offense,17
+69638,logistic,RAPE,RAPE,all acts,offense,17
+69651,logistic,RAPE,RAPE,all acts,offense,17
+69435,logistic,OTHER,RAPE,all acts,offense,17
+69505,logistic,GRAFT,GRAFT,all acts,offense,17
+69537,logistic,OTHER,GRAFT,all acts,offense,17
+69682,logistic,TRAFFICKING_IN_PERSONS,RAPE,all acts,offense,17
+69530,logistic,ROBBERY,GRAFT,all acts,offense,17
+69585,logistic,TRAFFICKING_IN_PERSONS,TRAFFICKING_IN_PERSONS,all acts,offense,17
+69507,logistic,TRAFFICKING_IN_PERSONS,ROBBERY,all acts,offense,17
+69558,logistic,TRAFFICKING_IN_PERSONS,TRAFFICKING_IN_PERSONS,all acts,offense,17
+69632,logistic,ILLEGAL_RECRUITMENT,ILLEGAL_RECRUITMENT,all acts,offense,17
+69802,logistic,RAPE,RAPE,all acts,offense,17
+69597,logistic,LASCIVIOUS_CONDUCT,RAPE,all acts,offense,17
+69606,logistic,HOMICIDE,HOMICIDE,all acts,offense,17
+69791,logistic,OTHER,HOMICIDE,all acts,offense,17
+69627,logistic,MURDER,RAPE,all acts,offense,17
+69641,logistic,OTHER,OTHER,all acts,offense,17
+69659,logistic,MURDER,MURDER,all acts,offense,17
+69662,logistic,KIDNAPPING,ROBBERY_WITH_HOMICIDE,all acts,offense,17
+69663,logistic,VIOLENCE_AGAINST_WOMEN,GRAFT,all acts,offense,17
+69646,logistic,TRAFFICKING_IN_PERSONS,RAPE,all acts,offense,17
+69649,logistic,OTHER,ESTAFA,all acts,offense,17
+69728,logistic,TRAFFICKING_IN_PERSONS,RAPE,all acts,offense,17
+69733,logistic,HOMICIDE,MURDER,all acts,offense,17
+69755,logistic,TRAFFICKING_IN_PERSONS,GRAFT,all acts,offense,17
+69767,logistic,RAPE,LASCIVIOUS_CONDUCT,all acts,offense,17
+69751,logistic,RAPE,RAPE,all acts,offense,17
+69753,logistic,RAPE,TRAFFICKING_IN_PERSONS,all acts,offense,17
+69833,logistic,LASCIVIOUS_CONDUCT,RAPE,all acts,offense,17
+69851,logistic,RAPE,RAPE,all acts,offense,17
+69715,logistic,LASCIVIOUS_CONDUCT,LASCIVIOUS_CONDUCT,all acts,offense,17
+69679,logistic,TRAFFICKING_IN_PERSONS,TRAFFICKING_IN_PERSONS,all acts,offense,17
+69674,logistic,OTHER,GRAFT,all acts,offense,17
+69793,logistic,VIOLENCE_AGAINST_WOMEN,ACTS_OF_LASCIVIOUSNESS,all acts,offense,17
+69763,logistic,TRAFFICKING_IN_PERSONS,LASCIVIOUS_CONDUCT,all acts,offense,17
+69766,logistic,OTHER,LASCIVIOUS_CONDUCT,all acts,offense,17
+69797,logistic,OTHER,HOMICIDE,all acts,offense,17
+69800,logistic,HOMICIDE,MURDER,all acts,offense,17
+69775,logistic,TRAFFICKING_IN_PERSONS,OTHER,all acts,offense,17
+69780,logistic,TRAFFICKING_IN_PERSONS,TRAFFICKING_IN_PERSONS,all acts,offense,17
+69872,logistic,RAPE,RAPE,all acts,offense,17
+69809,logistic,TRAFFICKING_IN_PERSONS,GRAFT,all acts,offense,17
+69850,logistic,OTHER,TRAFFICKING_IN_PERSONS,all acts,offense,17
+69942,logistic,TRAFFICKING_IN_PERSONS,TRAFFICKING_IN_PERSONS,all acts,offense,17
+70066,logistic,TRAFFICKING_IN_PERSONS,LASCIVIOUS_CONDUCT,all acts,offense,17
+69868,logistic,RAPE,LASCIVIOUS_CONDUCT,all acts,offense,17
+69905,logistic,OTHER,VIOLENCE_AGAINST_WOMEN,all acts,offense,17
+69974,logistic,MURDER,MURDER,all acts,offense,17
+69831,logistic,RAPE,RAPE,all acts,offense,17
+69897,logistic,ILLEGAL_POSSESSION_OF_DRUGS,ILLEGAL_POSSESSION_OF_DRUGS,all acts,offense,17
+69812,logistic,GRAFT,OTHER,all acts,offense,17
+69844,logistic,GRAFT,GRAFT,all acts,offense,17
+69811,logistic,MURDER,HOMICIDE,all acts,offense,17
+69871,logistic,RAPE,ACTS_OF_LASCIVIOUSNESS,all acts,offense,17
+69876,logistic,LASCIVIOUS_CONDUCT,LASCIVIOUS_CONDUCT,all acts,offense,17
+69947,logistic,OTHER,ILLEGAL_POSSESSION_OF_DRUGS,all acts,offense,17
+70029,logistic,OTHER,GRAFT,all acts,offense,17
+70124,logistic,TRAFFICKING_IN_PERSONS,GRAFT,all acts,offense,17
+69992,logistic,TRAFFICKING_IN_PERSONS,ROBBERY,all acts,offense,17
+69923,logistic,OTHER,ROBBERY,all acts,offense,17
+69970,logistic,ILLEGAL_SALE_OF_DRUGS,ILLEGAL_SALE_OF_DRUGS,all acts,offense,17
+69889,logistic,OTHER,GRAFT,all acts,offense,17
+69894,logistic,LASCIVIOUS_CONDUCT,GRAFT,all acts,offense,17
+70170,logistic,RAPE,RAPE,all acts,offense,17
+69935,logistic,TRAFFICKING_IN_PERSONS,LASCIVIOUS_CONDUCT,all acts,offense,17
+70068,logistic,TRAFFICKING_IN_PERSONS,LASCIVIOUS_CONDUCT,all acts,offense,17
+69991,logistic,TRAFFICKING_IN_PERSONS,GRAFT,all acts,offense,17
+69997,logistic,VIOLENCE_AGAINST_WOMEN,MURDER,all acts,offense,17
+69895,logistic,PARRICIDE,MURDER,all acts,offense,17
+70165,logistic,TRAFFICKING_IN_PERSONS,TRAFFICKING_IN_PERSONS,all acts,offense,17
+70090,logistic,OTHER,GRAFT,all acts,offense,17
+70077,logistic,HOMICIDE,PARRICIDE,all acts,offense,17
+70091,logistic,HOMICIDE,HOMICIDE,all acts,offense,17
+70012,logistic,RAPE,RAPE,all acts,offense,17
+70103,logistic,MURDER,ROBBERY_WITH_HOMICIDE,all acts,offense,17
+70020,logistic,GRAFT,ILLEGAL_RECRUITMENT,all acts,offense,17
+70300,logistic,TRAFFICKING_IN_PERSONS,TRAFFICKING_IN_PERSONS,all acts,offense,17
+70114,logistic,MURDER,ROBBERY_WITH_HOMICIDE,all acts,offense,17
+70208,logistic,ESTAFA,GRAFT,all acts,offense,17
+70253,logistic,VIOLENCE_AGAINST_WOMEN,VIOLENCE_AGAINST_WOMEN,all acts,offense,17
+70151,logistic,VIOLENCE_AGAINST_WOMEN,GRAFT,all acts,offense,17
+70079,logistic,MURDER,MURDER,all acts,offense,17
+70134,logistic,RAPE,RAPE,all acts,offense,17
+70152,logistic,OTHER,OTHER,all acts,offense,17
+70105,logistic,ILLEGAL_POSSESSION_OF_DRUGS,ILLEGAL_SALE_OF_DRUGS,all acts,offense,17
+70140,logistic,HOMICIDE,PARRICIDE,all acts,offense,17
+70223,logistic,OTHER,GRAFT,all acts,offense,17
+70244,logistic,OTHER,LASCIVIOUS_CONDUCT,all acts,offense,17
+70215,logistic,MURDER,MURDER,all acts,offense,17
+70130,logistic,OTHER,TRAFFICKING_IN_PERSONS,all acts,offense,17
+70226,logistic,OTHER,ESTAFA,all acts,offense,17
+70085,logistic,RAPE,RAPE,all acts,offense,17
+70119,logistic,RAPE,RAPE,all acts,offense,17
+70157,logistic,VIOLENCE_AGAINST_WOMEN,VIOLENCE_AGAINST_WOMEN,all acts,offense,17
+70204,logistic,TRAFFICKING_IN_PERSONS,TRAFFICKING_IN_PERSONS,all acts,offense,17
+70237,logistic,VIOLENCE_AGAINST_WOMEN,PARRICIDE,all acts,offense,17
+70235,logistic,ILLEGAL_POSSESSION_OF_DRUGS,ILLEGAL_SALE_OF_DRUGS,all acts,offense,17
+70175,logistic,TRAFFICKING_IN_PERSONS,GRAFT,all acts,offense,17
+70146,logistic,OTHER,HOMICIDE,all acts,offense,17
+70159,logistic,ILLEGAL_SALE_OF_DRUGS,ILLEGAL_SALE_OF_DRUGS,all acts,offense,17
+70271,logistic,HOMICIDE,HOMICIDE,all acts,offense,17
+70420,logistic,ILLEGAL_RECRUITMENT,ILLEGAL_RECRUITMENT,all acts,offense,17
+70421,logistic,MURDER,ROBBERY_WITH_HOMICIDE,all acts,offense,17
+70356,logistic,TRAFFICKING_IN_PERSONS,RAPE,all acts,offense,17
+70178,logistic,TRAFFICKING_IN_PERSONS,GRAFT,all acts,offense,17
+70279,logistic,OTHER,ESTAFA,all acts,offense,17
+70308,logistic,RAPE,RAPE,all acts,offense,17
+70402,logistic,VIOLENCE_AGAINST_WOMEN,RAPE,all acts,offense,17
+70278,logistic,VIOLENCE_AGAINST_WOMEN,TRAFFICKING_IN_PERSONS,all acts,offense,17
+70295,logistic,RAPE,RAPE,all acts,offense,17
+70277,logistic,OTHER,GRAFT,all acts,offense,17
+70292,logistic,ESTAFA,ESTAFA,all acts,offense,17
+70293,logistic,ILLEGAL_POSSESSION_OF_DRUGS,ILLEGAL_POSSESSION_OF_DRUGS,all acts,offense,17
+70294,logistic,TRAFFICKING_IN_PERSONS,TRAFFICKING_IN_PERSONS,all acts,offense,17
+70296,logistic,MURDER,MURDER,all acts,offense,17
+70353,logistic,OTHER,ESTAFA,all acts,offense,17
+69487,sequential rules,RAPE,RAPE,all acts,offense,17
+69392,sequential rules,VIOLENCE_AGAINST_WOMEN,RAPE,all acts,offense,17
+69395,sequential rules,TRAFFICKING_IN_PERSONS,RAPE,all acts,offense,17
+69309,sequential rules,OTHER,RAPE,all acts,offense,17
+69342,sequential rules,ILLEGAL_SALE_OF_DRUGS,ILLEGAL_SALE_OF_DRUGS,all acts,offense,17
+69314,sequential rules,RAPE,RAPE,all acts,offense,17
+69579,sequential rules,LASCIVIOUS_CONDUCT,ILLEGAL_SALE_OF_DRUGS,all acts,offense,17
+69340,sequential rules,MURDER,MURDER,all acts,offense,17
+69506,sequential rules,OTHER,RAPE,all acts,offense,17
+69526,sequential rules,OTHER,RAPE,all acts,offense,17
+69412,sequential rules,TRAFFICKING_IN_PERSONS,RAPE,all acts,offense,17
+69498,sequential rules,HOMICIDE,ILLEGAL_SALE_OF_DRUGS,all acts,offense,17
+69576,sequential rules,VIOLENCE_AGAINST_WOMEN,RAPE,all acts,offense,17
+69468,sequential rules,HOMICIDE,MURDER,all acts,offense,17
+69469,sequential rules,MURDER,MURDER,all acts,offense,17
+69536,sequential rules,TRAFFICKING_IN_PERSONS,ILLEGAL_SALE_OF_DRUGS,all acts,offense,17
+69596,sequential rules,TRAFFICKING_IN_PERSONS,RAPE,all acts,offense,17
+69466,sequential rules,TRAFFICKING_IN_PERSONS,RAPE,all acts,offense,17
+69453,sequential rules,ILLEGAL_RECRUITMENT,ILLEGAL_RECRUITMENT,all acts,offense,17
+69457,sequential rules,MURDER,RAPE,all acts,offense,17
+69480,sequential rules,OTHER,OTHER,all acts,offense,17
+69638,sequential rules,RAPE,RAPE,all acts,offense,17
+69651,sequential rules,RAPE,RAPE,all acts,offense,17
+69435,sequential rules,OTHER,RAPE,all acts,offense,17
+69505,sequential rules,GRAFT,RAPE,all acts,offense,17
+69537,sequential rules,OTHER,ILLEGAL_SALE_OF_DRUGS,all acts,offense,17
+69682,sequential rules,TRAFFICKING_IN_PERSONS,RAPE,all acts,offense,17
+69530,sequential rules,ROBBERY,RAPE,all acts,offense,17
+69585,sequential rules,TRAFFICKING_IN_PERSONS,RAPE,all acts,offense,17
+69507,sequential rules,TRAFFICKING_IN_PERSONS,RAPE,all acts,offense,17
+69558,sequential rules,TRAFFICKING_IN_PERSONS,RAPE,all acts,offense,17
+69632,sequential rules,ILLEGAL_RECRUITMENT,ILLEGAL_RECRUITMENT,all acts,offense,17
+69802,sequential rules,RAPE,RAPE,all acts,offense,17
+69597,sequential rules,LASCIVIOUS_CONDUCT,RAPE,all acts,offense,17
+69606,sequential rules,HOMICIDE,MURDER,all acts,offense,17
+69791,sequential rules,OTHER,HOMICIDE,all acts,offense,17
+69627,sequential rules,MURDER,RAPE,all acts,offense,17
+69641,sequential rules,OTHER,RAPE,all acts,offense,17
+69659,sequential rules,MURDER,MURDER,all acts,offense,17
+69662,sequential rules,KIDNAPPING,ILLEGAL_SALE_OF_DRUGS,all acts,offense,17
+69663,sequential rules,VIOLENCE_AGAINST_WOMEN,RAPE,all acts,offense,17
+69646,sequential rules,TRAFFICKING_IN_PERSONS,RAPE,all acts,offense,17
+69649,sequential rules,OTHER,RAPE,all acts,offense,17
+69728,sequential rules,TRAFFICKING_IN_PERSONS,RAPE,all acts,offense,17
+69733,sequential rules,HOMICIDE,RAPE,all acts,offense,17
+69755,sequential rules,TRAFFICKING_IN_PERSONS,RAPE,all acts,offense,17
+69767,sequential rules,RAPE,RAPE,all acts,offense,17
+69751,sequential rules,RAPE,RAPE,all acts,offense,17
+69753,sequential rules,RAPE,RAPE,all acts,offense,17
+69833,sequential rules,LASCIVIOUS_CONDUCT,RAPE,all acts,offense,17
+69851,sequential rules,RAPE,RAPE,all acts,offense,17
+69715,sequential rules,LASCIVIOUS_CONDUCT,RAPE,all acts,offense,17
+69679,sequential rules,TRAFFICKING_IN_PERSONS,RAPE,all acts,offense,17
+69674,sequential rules,OTHER,RAPE,all acts,offense,17
+69793,sequential rules,VIOLENCE_AGAINST_WOMEN,RAPE,all acts,offense,17
+69763,sequential rules,TRAFFICKING_IN_PERSONS,RAPE,all acts,offense,17
+69766,sequential rules,OTHER,RAPE,all acts,offense,17
+69797,sequential rules,OTHER,MURDER,all acts,offense,17
+69800,sequential rules,HOMICIDE,MURDER,all acts,offense,17
+69775,sequential rules,TRAFFICKING_IN_PERSONS,RAPE,all acts,offense,17
+69780,sequential rules,TRAFFICKING_IN_PERSONS,ILLEGAL_SALE_OF_DRUGS,all acts,offense,17
+69872,sequential rules,RAPE,RAPE,all acts,offense,17
+69809,sequential rules,TRAFFICKING_IN_PERSONS,MURDER,all acts,offense,17
+69850,sequential rules,OTHER,MURDER,all acts,offense,17
+69942,sequential rules,TRAFFICKING_IN_PERSONS,RAPE,all acts,offense,17
+70066,sequential rules,TRAFFICKING_IN_PERSONS,RAPE,all acts,offense,17
+69868,sequential rules,RAPE,RAPE,all acts,offense,17
+69905,sequential rules,OTHER,RAPE,all acts,offense,17
+69974,sequential rules,MURDER,MURDER,all acts,offense,17
+69831,sequential rules,RAPE,RAPE,all acts,offense,17
+69897,sequential rules,ILLEGAL_POSSESSION_OF_DRUGS,ILLEGAL_SALE_OF_DRUGS,all acts,offense,17
+69812,sequential rules,GRAFT,MURDER,all acts,offense,17
+69844,sequential rules,GRAFT,RAPE,all acts,offense,17
+69811,sequential rules,MURDER,MURDER,all acts,offense,17
+69871,sequential rules,RAPE,RAPE,all acts,offense,17
+69876,sequential rules,LASCIVIOUS_CONDUCT,RAPE,all acts,offense,17
+69947,sequential rules,OTHER,ILLEGAL_POSSESSION_OF_DRUGS,all acts,offense,17
+70029,sequential rules,OTHER,RAPE,all acts,offense,17
+70124,sequential rules,TRAFFICKING_IN_PERSONS,ILLEGAL_SALE_OF_DRUGS,all acts,offense,17
+69992,sequential rules,TRAFFICKING_IN_PERSONS,ILLEGAL_SALE_OF_DRUGS,all acts,offense,17
+69923,sequential rules,OTHER,ILLEGAL_SALE_OF_DRUGS,all acts,offense,17
+69970,sequential rules,ILLEGAL_SALE_OF_DRUGS,ILLEGAL_SALE_OF_DRUGS,all acts,offense,17
+69889,sequential rules,OTHER,ILLEGAL_RECRUITMENT,all acts,offense,17
+69894,sequential rules,LASCIVIOUS_CONDUCT,RAPE,all acts,offense,17
+70170,sequential rules,RAPE,RAPE,all acts,offense,17
+69935,sequential rules,TRAFFICKING_IN_PERSONS,RAPE,all acts,offense,17
+70068,sequential rules,TRAFFICKING_IN_PERSONS,RAPE,all acts,offense,17
+69991,sequential rules,TRAFFICKING_IN_PERSONS,RAPE,all acts,offense,17
+69997,sequential rules,VIOLENCE_AGAINST_WOMEN,RAPE,all acts,offense,17
+69895,sequential rules,PARRICIDE,MURDER,all acts,offense,17
+70165,sequential rules,TRAFFICKING_IN_PERSONS,ILLEGAL_SALE_OF_DRUGS,all acts,offense,17
+70090,sequential rules,OTHER,RAPE,all acts,offense,17
+70077,sequential rules,HOMICIDE,ILLEGAL_SALE_OF_DRUGS,all acts,offense,17
+70091,sequential rules,HOMICIDE,MURDER,all acts,offense,17
+70012,sequential rules,RAPE,RAPE,all acts,offense,17
+70103,sequential rules,MURDER,RAPE,all acts,offense,17
+70020,sequential rules,GRAFT,ILLEGAL_RECRUITMENT,all acts,offense,17
+70300,sequential rules,TRAFFICKING_IN_PERSONS,RAPE,all acts,offense,17
+70114,sequential rules,MURDER,MURDER,all acts,offense,17
+70208,sequential rules,ESTAFA,RAPE,all acts,offense,17
+70253,sequential rules,VIOLENCE_AGAINST_WOMEN,RAPE,all acts,offense,17
+70151,sequential rules,VIOLENCE_AGAINST_WOMEN,RAPE,all acts,offense,17
+70079,sequential rules,MURDER,MURDER,all acts,offense,17
+70134,sequential rules,RAPE,RAPE,all acts,offense,17
+70152,sequential rules,OTHER,RAPE,all acts,offense,17
+70105,sequential rules,ILLEGAL_POSSESSION_OF_DRUGS,ILLEGAL_SALE_OF_DRUGS,all acts,offense,17
+70140,sequential rules,HOMICIDE,MURDER,all acts,offense,17
+70223,sequential rules,OTHER,RAPE,all acts,offense,17
+70244,sequential rules,OTHER,RAPE,all acts,offense,17
+70215,sequential rules,MURDER,ILLEGAL_SALE_OF_DRUGS,all acts,offense,17
+70130,sequential rules,OTHER,RAPE,all acts,offense,17
+70226,sequential rules,OTHER,ESTAFA,all acts,offense,17
+70085,sequential rules,RAPE,RAPE,all acts,offense,17
+70119,sequential rules,RAPE,RAPE,all acts,offense,17
+70157,sequential rules,VIOLENCE_AGAINST_WOMEN,RAPE,all acts,offense,17
+70204,sequential rules,TRAFFICKING_IN_PERSONS,RAPE,all acts,offense,17
+70237,sequential rules,VIOLENCE_AGAINST_WOMEN,RAPE,all acts,offense,17
+70235,sequential rules,ILLEGAL_POSSESSION_OF_DRUGS,ILLEGAL_SALE_OF_DRUGS,all acts,offense,17
+70175,sequential rules,TRAFFICKING_IN_PERSONS,RAPE,all acts,offense,17
+70146,sequential rules,OTHER,HOMICIDE,all acts,offense,17
+70159,sequential rules,ILLEGAL_SALE_OF_DRUGS,ILLEGAL_SALE_OF_DRUGS,all acts,offense,17
+70271,sequential rules,HOMICIDE,ILLEGAL_SALE_OF_DRUGS,all acts,offense,17
+70420,sequential rules,ILLEGAL_RECRUITMENT,ILLEGAL_RECRUITMENT,all acts,offense,17
+70421,sequential rules,MURDER,RAPE,all acts,offense,17
+70356,sequential rules,TRAFFICKING_IN_PERSONS,RAPE,all acts,offense,17
+70178,sequential rules,TRAFFICKING_IN_PERSONS,RAPE,all acts,offense,17
+70279,sequential rules,OTHER,MURDER,all acts,offense,17
+70308,sequential rules,RAPE,RAPE,all acts,offense,17
+70402,sequential rules,VIOLENCE_AGAINST_WOMEN,RAPE,all acts,offense,17
+70278,sequential rules,VIOLENCE_AGAINST_WOMEN,RAPE,all acts,offense,17
+70295,sequential rules,RAPE,RAPE,all acts,offense,17
+70277,sequential rules,OTHER,RAPE,all acts,offense,17
+70292,sequential rules,ESTAFA,ILLEGAL_RECRUITMENT,all acts,offense,17
+70293,sequential rules,ILLEGAL_POSSESSION_OF_DRUGS,ILLEGAL_SALE_OF_DRUGS,all acts,offense,17
+70294,sequential rules,TRAFFICKING_IN_PERSONS,ILLEGAL_SALE_OF_DRUGS,all acts,offense,17
+70296,sequential rules,MURDER,ILLEGAL_SALE_OF_DRUGS,all acts,offense,17
+70353,sequential rules,OTHER,ESTAFA,all acts,offense,17
