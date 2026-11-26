@@ -156,3 +156,53 @@ def evaluate_prediction(acts, cases):
     return pd.concat(scores, ignore_index=True), pd.concat(folds, ignore_index=True), pd.concat(predictions, ignore_index=True), final
 
 
+def main():
+    acts = pd.read_csv(PROCESSED / "acts.csv", dtype={"doc_id": str})
+    cases = pd.read_csv(PROCESSED / "cases.csv", dtype={"doc_id": str}, keep_default_na=False)
+    crime_acts = crime_act_matches(acts)
+    RESULTS.mkdir(exist_ok=True)
+
+    # RQ1 and RQ2 use decisions with at least two different acts.
+    sequences = build_sequences(crime_acts)
+    summarize_dataset(cases, sequences).to_csv(RESULTS / "dataset_summary.csv")
+
+    patterns = gsp(list(sequences.values()), MIN_SUPPORT, MAX_LENGTH)
+    patterns_frame(patterns, len(sequences)).to_csv(RESULTS / "act_patterns.csv", index=False)
+    rules = generate_rules(patterns, MIN_CONFIDENCE)
+    rules_to_frame(rules).sort_values(["confidence", "lift"], ascending=False).to_csv(
+        RESULTS / "act_rules.csv", index=False
+    )
+    next_act = evaluate(sequences, MIN_SUPPORT, min_confidence=0.0, max_length=MAX_LENGTH, seed=SEED)
+    pd.DataFrame([next_act]).to_csv(RESULTS / "next_act_evaluation.csv", index=False)
+
+    # RQ1 within each offense, on the criminal acts.
+    target = prediction_target(cases, MIN_CASES_PER_OFFENSE, docs=sequences.keys())
+    by_offense = patterns_by_offense(sequences, target, min_decisions=MIN_CASES_PER_OFFENSE,
+                                     min_support=0.25, max_length=MAX_LENGTH)
+    by_offense.to_csv(RESULTS / "act_patterns_by_offense.csv", index=False)
+
+    # RQ3: every convicted decision with at least one act.
+    scores, folds, predictions, final_models = evaluate_prediction(acts, cases)
+    scores.to_csv(RESULTS / "offense_prediction.csv", index=False)
+    folds.to_csv(RESULTS / "offense_prediction_folds.csv", index=False)
+    predictions.to_csv(RESULTS / "offense_holdout_predictions.csv", index=False)
+    for level, models in final_models.items():
+        rules_to_frame(models["sequential rules"].rules).to_csv(RESULTS / f"offense_rules_{level}.csv", index=False)
+    MODEL_PATH.parent.mkdir(exist_ok=True)
+    joblib.dump({"levels": final_models, "act_set": PROTOTYPE_ACT_SET, "excluded": ACT_SETS[PROTOTYPE_ACT_SET]}, MODEL_PATH)
+
+    print(f"{len(cases):,} decisions; {len(sequences):,} with 2+ distinct criminal acts")
+    print(f"\nRQ1: {len(patterns):,} frequent patterns (support >= {MIN_SUPPORT})")
+    print(patterns_frame(patterns, len(sequences)).query("acts >= 2").head(12).to_string(index=False))
+    print("\nRQ1 by offense (most distinctive 2+ act patterns):")
+    top = by_offense[by_offense["acts"] >= 2].groupby("offense").head(4)
+    print(top[["offense", "pattern", "support", "support_elsewhere", "lift"]].round(2).to_string(index=False))
+    print(f"\nRQ2: {len(rules):,} rules with confidence >= {MIN_CONFIDENCE}; next-act evaluation:")
+    print({key: round(value, 3) if isinstance(value, float) else value for key, value in next_act.items()})
+    print("\nRQ3: offense prediction")
+    columns = ["acts", "level", "classes", "split", "model", "accuracy", "macro_f1"]
+    print(scores[columns].round(3).to_string(index=False))
+
+
+if __name__ == "__main__":
+    main()
