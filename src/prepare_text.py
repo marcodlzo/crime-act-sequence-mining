@@ -180,3 +180,98 @@ def charged_offenses(paragraphs, matcher):
     return list(dict.fromkeys(matcher.labels(text) + statute_offenses(text)))
 
 
+def split_sentences(text):
+    """Split text into sentences, keeping abbreviations and citations whole."""
+    protected = LEGAL_ACRONYMS.sub(lambda m: m.group(0).replace(".", HIDDEN_PERIOD), text)
+    # Inside "p.m." or "i.e." only the inner periods are protected, because
+    # "9 p.m. They" can end a sentence.
+    protected = DOTTED_ACRONYM.sub(lambda m: m.group(0)[:-1].replace(".", HIDDEN_PERIOD) + ".", protected)
+    protected = ABBREVIATIONS.sub(lambda m: m.group(0)[:-1] + HIDDEN_PERIOD, protected)
+    protected = INITIAL.sub(lambda m: m.group(1) + HIDDEN_PERIOD, protected)
+
+    sentences, start = [], 0
+    for match in SENTENCE_END.finditer(protected):
+        sentences.append(protected[start : match.end(1)])
+        start = match.end()
+    sentences.append(protected[start:])
+    return [s.replace(HIDDEN_PERIOD, ".").strip() for s in sentences if s.strip()]
+
+
+def statute_offenses(text):
+    """Offenses cited by statute and section, such as "Section 5 of R.A. No. 9165"."""
+    labels = []
+    for section, law in STATUTE_CITATION.findall(text):
+        label = STATUTE_SECTIONS.get((law, section))
+        if label:
+            labels.append(label)
+    if BOUNCING_CHECKS.search(text):
+        labels.append("BOUNCING_CHECKS")
+    return labels
+
+
+def guilty_offenses(text, matcher, charged=()):
+    """Offenses named right after each "guilty" in the text, in order, each once.
+
+    "Guilty as charged" names no offense, so the `charged` offenses are used.
+    """
+    labels = []
+    for match in re.finditer(r"\bguilty\b", text, re.I):
+        if re.search(r"\bnot\s*$", text[: match.start()], re.I):
+            continue
+        phrase = split_sentences(text[match.end() : match.end() + 400])[0]
+        end = OFFENSE_PHRASE_END.search(phrase)
+        phrase = phrase[: end.start()] if end else phrase
+        found = matcher.labels(phrase) + statute_offenses(phrase)
+        if not found and AS_CHARGED.search(phrase):
+            found = list(charged)
+        if not found:
+            # Some rulings name the law only after the sentence: "GUILTY ...,
+            # and hereby sentences him ... for Violation of Section 5, R.A. 9165".
+            # A statute citation is specific enough to trust there.
+            found = statute_offenses(split_sentences(text[match.end() : match.end() + 600])[0])
+        labels += found
+    return list(dict.fromkeys(labels))
+
+
+def _dispositive_blocks(paragraphs):
+    """Each dispositive portion as (quoted, text), from WHEREFORE to SO ORDERED."""
+    blocks, current = [], None
+    for paragraph in paragraphs:
+        if DISPOSITIVE_START.match(paragraph.text.strip()):
+            current = [paragraph.quoted, [paragraph.text]]
+            blocks.append(current)
+        elif current is not None:
+            current[1].append(paragraph.text)
+            if SO_ORDERED.match(paragraph.text.strip()):
+                current = None
+    return [(quoted, " ".join(texts)) for quoted, texts in blocks]
+
+
+def convictions(paragraphs, matcher):
+    """What the accused was found guilty of.
+
+    Returns a dict with:
+      final_offenses        labels from the Supreme Court's own dispositive portion,
+                            or the lower court's when the Court only affirms
+      lower_court_offenses  labels from the latest quoted lower-court ruling that
+                            finds the accused guilty
+      acquitted             True when the Court's dispositive portion acquits
+    """
+    charged = charged_offenses(paragraphs, matcher)
+    blocks = _dispositive_blocks(paragraphs)
+    own = [text for quoted, text in blocks if not quoted]
+    quoted_findings = [guilty_offenses(text, matcher, charged) for quoted, text in blocks if quoted]
+    quoted_findings = [labels for labels in quoted_findings if labels]
+
+    lower_court = quoted_findings[-1] if quoted_findings else []
+    final_text = own[-1] if own else ""
+    # Only the verb counts: "The acquittal of X is deemed VACATED" reinstates a conviction.
+    acquitted = bool(ACQUITTAL.search(final_text))
+    final = guilty_offenses(final_text, matcher, charged)
+    # An acquittal on one count while the rest of the ruling is affirmed
+    # leaves the accused convicted of the affirmed offenses.
+    if acquitted and re.search(r"\baffirmed\b", final_text, re.I):
+        acquitted = False
+    if not final and not acquitted:
+        final = lower_court
+    return {"final_offenses": final, "lower_court_offenses": lower_court, "acquitted": acquitted}
