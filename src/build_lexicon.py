@@ -45,8 +45,12 @@ SPECIAL_LAWS_CATEGORY = "special penal laws"
 # "reckless imprudence resulting in homicide", are listed by hand.
 MAX_TITLE_ALIAS_WORDS = 6
 
-ARTICLE_HEADING = re.compile(r"^(\[?)(?:Art\.|Article)\s*(\d+(?:-[A-Z])?)\.\s*(.+?)\s*\.?\s*—")
+# A heading starts a paragraph, or follows the end of the previous article's
+# text inside the same paragraph, as Articles 196 and 361 do in the source.
+ARTICLE_HEADING = re.compile(r"(?:^|(?<=[.\]] ))(\[?)(?:Art\.|Article)\s*(\d+(?:-[A-Z])?)\.\s*([^—]+?)\s*\.?\s*—")
 TITLE_HEADING = re.compile(r"^Title\s+[A-Z][a-z]+$")
+# Book Two ends at Article 365; the two articles after this heading are not crimes.
+END_OF_BOOK_TWO = "FINAL PROVISIONS"
 
 # The WIPO text numbers Article 294 as a second Article 295.
 NUMBER_FIXES = {("295", "Robbery with violence against or intimidation of persons; Penalties"): "294"}
@@ -422,21 +426,21 @@ def read_book_two(html):
 
     rows, category, awaiting_category, seen = [], None, False, set()
     for block in blocks[start:]:
+        if block.startswith(END_OF_BOOK_TWO):
+            break
         if awaiting_category:
             category, awaiting_category = block.lower(), False
             continue
         if TITLE_HEADING.match(block):
             awaiting_category = True
             continue
-        match = ARTICLE_HEADING.match(block)
-        if not match:
-            continue
-        bracket, article, title = match.groups()
-        article = NUMBER_FIXES.get((article, title), article)
-        if article in seen:
-            raise ValueError(f"Article {article} appears twice in the source; add it to NUMBER_FIXES.")
-        seen.add(article)
-        rows.append({"article": article, "title": title, "category": category, "repealed": bracket == "["})
+        for match in ARTICLE_HEADING.finditer(block):
+            bracket, article, title = match.groups()
+            article = NUMBER_FIXES.get((article, title), article)
+            if article in seen:
+                raise ValueError(f"Article {article} appears twice in the source; add it to NUMBER_FIXES.")
+            seen.add(article)
+            rows.append({"article": article, "title": title, "category": category, "repealed": bracket == "["})
     return pd.DataFrame(rows, columns=["article", "title", "category", "repealed"])
 
 

@@ -25,6 +25,9 @@ SNIPPET = """
 <p>Art. 295. Robbery with physical injuries, committed in an uninhabited place. — If the offenses.</p>
 <p>Article 134-A. Coup d'etat; How committed. — The crime of coup d'etat is a swift attack.</p>
 <p>[Art. 190. Possession, preparation and use of prohibited drugs. — The penalty.]</p>
+<p>Art. 195. What acts are punishable in gambling. — The penalty shall apply if the game is about to take place.<span> </span><span>Art. 196.</span><span> Importation, sale and possession of lottery tickets or advertisements. </span><span>— The penalty of arresto mayor.</span></p>
+<p>FINAL PROVISIONS</p>
+<p>Art. 366. Application of laws enacted prior to this Code. — Without prejudice to Article 22.</p>
 </body></html>
 """
 
@@ -53,6 +56,15 @@ def test_article_headings_written_as_article_are_read(snippet_articles):
 def test_the_robbery_article_misnumbered_in_the_source_is_corrected(snippet_articles):
     assert snippet_articles.loc["294", "title"].startswith("Robbery with violence")
     assert snippet_articles.loc["295", "title"].startswith("Robbery with physical injuries")
+
+
+def test_a_heading_that_starts_inside_the_previous_paragraph_is_read(snippet_articles):
+    assert snippet_articles.loc["195", "title"] == "What acts are punishable in gambling"
+    assert snippet_articles.loc["196", "title"] == "Importation, sale and possession of lottery tickets or advertisements"
+
+
+def test_the_final_provisions_after_book_two_are_not_read(snippet_articles):
+    assert "366" not in snippet_articles.index
 
 
 def test_articles_in_square_brackets_are_marked_repealed(snippet_articles):
@@ -84,6 +96,14 @@ def test_clean_title_turns_a_title_into_lowercase_aliases(title, aliases):
 @pytest.fixture(scope="module")
 def lexicon():
     return build_lexicon(RPC_SOURCE_PATH.read_text(encoding="utf-8"))
+
+
+def test_every_book_two_article_is_read_once():
+    articles = read_book_two(RPC_SOURCE_PATH.read_text(encoding="utf-8"))
+    numbers = {int(article.split("-")[0]) for article in articles["article"]}
+    # Articles 114 to 365, plus 134-A, 326-A, and 326-B.
+    assert numbers == set(range(114, 366))
+    assert len(articles) == 255
 
 
 def label_of(lexicon, alias):
