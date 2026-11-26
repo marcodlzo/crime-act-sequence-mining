@@ -88,3 +88,77 @@ def draw_decisions_by_year(summary):
     save(fig, "fig1_decisions_by_year.png")
 
 
+def draw_act_frequency(frequency, top=20):
+    rows = frequency.head(top)[::-1]
+    fig, ax = new_axes(6.5, 0.27 * len(rows) + 0.9)
+    bars = ax.barh([f"{pretty(label)} ({row.category})" for label, row in rows.iterrows()], rows["percent"],
+                   height=0.6, color=BLUE)
+    ax.bar_label(bars, labels=[f"{p:.0f}%" for p in rows["percent"]], padding=3, fontsize=7.5, color=INK)
+    ax.set_xlabel("Share of decisions that narrate the act (%)", color=INK, fontsize=9)
+    ax.xaxis.grid(color=GRID, linewidth=0.8)
+    save(fig, "fig2_act_frequency.png")
+
+
+def draw_model_scores(scores):
+    cv = scores[(scores["acts"] == "all acts") & scores["split"].str.contains("cross-validation")]
+    fig, axes = new_axes(6.5, 3.0, ncols=2)
+    levels = [("group", "Kind of crime"), ("offense", "Exact offense")]
+    width = 0.26
+    for ax, metric, title in zip(axes, ["accuracy", "macro_f1"], ["Accuracy", "Macro-F1"]):
+        for i, model in enumerate(MODEL_COLORS):
+            rows = cv[cv["model"] == model].set_index("level").loc[[level for level, _ in levels]]
+            positions = [x + (i - 1) * width for x in range(len(levels))]
+            bars = ax.bar(positions, rows[metric], width=width * 0.92, color=MODEL_COLORS[model],
+                          label=MODEL_NAMES[model], yerr=rows[f"{metric}_std"], ecolor=INK,
+                          error_kw={"elinewidth": 0.7, "capsize": 2})
+            ax.bar_label(bars, labels=[f"{v:.2f}" for v in rows[metric]], padding=2, fontsize=7, color=INK)
+        ax.set_xticks(range(len(levels)), [name for _, name in levels])
+        ax.set_ylim(0, 1)
+        ax.set_title(title, fontsize=9.5, color=INK)
+        ax.yaxis.grid(color=GRID, linewidth=0.8)
+    handles, labels = axes[0].get_legend_handles_labels()
+    fig.tight_layout()
+    fig.legend(handles, labels, frameon=False, fontsize=8.5, loc="upper center", ncol=3, bbox_to_anchor=(0.5, 0.0))
+    save(fig, "fig3_model_scores.png")
+
+
+def draw_confusion(predictions):
+    chosen = predictions[(predictions["acts"] == "all acts") & (predictions["level"] == "group")
+                         & (predictions["model"] == "logistic")]
+    table = confusion_share(chosen)
+    fig, ax = new_axes(6.2, 5.2)
+    image = ax.imshow(table.to_numpy(), cmap="Blues", vmin=0, vmax=100)
+    names = [pretty(c) for c in table.columns]
+    ax.set_xticks(range(len(names)), names, rotation=40, ha="right")
+    ax.set_yticks(range(len(names)), names)
+    for i in range(len(names)):
+        for j in range(len(names)):
+            value = table.iat[i, j]
+            if value >= 1:
+                ax.text(j, i, f"{value:.0f}", ha="center", va="center", fontsize=7,
+                        color="white" if value > 55 else INK)
+    ax.set_xlabel("Predicted kind of crime", color=INK, fontsize=9)
+    ax.set_ylabel("Kind of crime in the verdict", color=INK, fontsize=9)
+    fig.colorbar(image, ax=ax, fraction=0.04, pad=0.02, label="% of the row")
+    save(fig, "fig4_confusion_group.png")
+
+
+def main():
+    summary = pd.read_csv(RESULTS / "dataset_summary.csv", index_col="year")
+    acts = pd.read_csv(PROCESSED / "acts.csv", dtype={"doc_id": str})
+    cases = pd.read_csv(PROCESSED / "cases.csv", dtype={"doc_id": str})
+    scores = pd.read_csv(RESULTS / "offense_prediction.csv")
+    predictions = pd.read_csv(RESULTS / "offense_holdout_predictions.csv")
+
+    print("Figures:")
+    draw_decisions_by_year(summary)
+    crime_acts = acts[~acts["category"].isin(EXCLUDED_CATEGORIES)]
+    frequency = act_frequency(crime_acts, decisions=len(cases))
+    frequency.to_csv(RESULTS / "act_frequency.csv")
+    draw_act_frequency(frequency)
+    draw_model_scores(scores)
+    draw_confusion(predictions)
+
+
+if __name__ == "__main__":
+    main()
