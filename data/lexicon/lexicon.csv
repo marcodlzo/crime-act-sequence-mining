@@ -1,0 +1,321 @@
+alias,label,category,source,ngram_len
+acts of lasciviousness,ACTS_OF_LASCIVIOUSNESS,crimes against chastity,RPC Art. 336,3
+adultery,ADULTERY,crimes against chastity,RPC Art. 333,1
+concubinage,CONCUBINAGE,crimes against chastity,RPC Art. 334,1
+consented abduction,CONSENTED_ABDUCTION,crimes against chastity,RPC Art. 343,2
+corruption of minors,CORRUPTION_OF_MINORS,crimes against chastity,RPC Art. 340,3
+forcible abduction,FORCIBLE_ABDUCTION,crimes against chastity,RPC Art. 342,2
+qualified seduction,SEDUCTION,crimes against chastity,RPC Art. 337,2
+seduction,SEDUCTION,crimes against chastity,RPC Art. 337,1
+simple seduction,SEDUCTION,crimes against chastity,RPC Art. 338,2
+white slave trade,WHITE_SLAVE_TRADE,crimes against chastity,RPC Art. 341,3
+incriminating innocent person,INCRIMINATING_INNOCENT_PERSON,crimes against honor,RPC Art. 363,3
+intriguing against honor,INTRIGUING_AGAINST_HONOR,crimes against honor,RPC Art. 364,3
+libel,LIBEL,crimes against honor,RPC Art. 353,1
+grave oral defamation,SLANDER,crimes against honor,RPC Art. 358,3
+oral defamation,SLANDER,crimes against honor,RPC Art. 358,2
+slander,SLANDER,crimes against honor,RPC Art. 358,1
+slight oral defamation,SLANDER,crimes against honor,RPC Art. 358,3
+slander by deed,SLANDER_BY_DEED,crimes against honor,RPC Art. 359,3
+threatening to publish,THREATENING_TO_PUBLISH,crimes against honor,RPC Art. 356,3
+conspiracy and proposal to commit treason,CONSPIRACY_TO_COMMIT_TREASON,crimes against national security and the law of nations,RPC Art. 115,6
+conspiracy to commit treason,CONSPIRACY_TO_COMMIT_TREASON,crimes against national security and the law of nations,RPC Art. 115,4
+proposal to commit treason,CONSPIRACY_TO_COMMIT_TREASON,crimes against national security and the law of nations,RPC Art. 115,4
+correspondence with hostile country,CORRESPONDENCE_WITH_HOSTILE_COUNTRY,crimes against national security and the law of nations,RPC Art. 120,4
+espionage,ESPIONAGE,crimes against national security and the law of nations,RPC Art. 117,1
+flight to enemy country,FLIGHT_TO_ENEMY_COUNTRY,crimes against national security and the law of nations,RPC Art. 121,4
+inciting to war,INCITING_TO_WAR,crimes against national security and the law of nations,RPC Art. 118,3
+misprision of treason,MISPRISION_OF_TREASON,crimes against national security and the law of nations,RPC Art. 116,3
+mutiny,MUTINY,crimes against national security and the law of nations,RPC Art. 122,1
+mutiny on the high seas,MUTINY,crimes against national security and the law of nations,RPC Art. 122,5
+piracy,PIRACY,crimes against national security and the law of nations,RPC Art. 122,1
+qualified piracy,QUALIFIED_PIRACY,crimes against national security and the law of nations,RPC Art. 123,2
+treason,TREASON,crimes against national security and the law of nations,RPC Art. 114,1
+violation of neutrality,VIOLATION_OF_NEUTRALITY,crimes against national security and the law of nations,RPC Art. 119,3
+abandoning a minor,ABANDONMENT_OF_MINOR,crimes against personal liberty and security,RPC Art. 276,3
+abandonment of a minor,ABANDONMENT_OF_MINOR,crimes against personal liberty and security,RPC Art. 277,4
+abandonment of minor,ABANDONMENT_OF_MINOR,crimes against personal liberty and security,RPC Art. 277,3
+abandonment of person in danger,ABANDONMENT_OF_PERSONS_IN_DANGER,crimes against personal liberty and security,RPC Art. 275,5
+abandonment of persons in danger,ABANDONMENT_OF_PERSONS_IN_DANGER,crimes against personal liberty and security,RPC Art. 275,5
+discovering secrets through seizure of correspondence,DISCOVERING_SECRETS,crimes against personal liberty and security,RPC Art. 290,6
+exploitation of child labor,EXPLOITATION_OF_CHILD_LABOR,crimes against personal liberty and security,RPC Art. 273,4
+exploitation of minors,EXPLOITATION_OF_MINORS,crimes against personal liberty and security,RPC Art. 278,3
+failure to return a minor,FAILURE_TO_RETURN_A_MINOR,crimes against personal liberty and security,RPC Art. 270,5
+kidnapping and failure to return a minor,FAILURE_TO_RETURN_A_MINOR,crimes against personal liberty and security,RPC Art. 270,7
+grave coercion,GRAVE_COERCION,crimes against personal liberty and security,RPC Art. 286,2
+grave coercions,GRAVE_COERCION,crimes against personal liberty and security,RPC Art. 286,2
+grave threat,GRAVE_THREATS,crimes against personal liberty and security,RPC Art. 282,2
+grave threats,GRAVE_THREATS,crimes against personal liberty and security,RPC Art. 282,2
+inducing a minor to abandon his home,INDUCING_A_MINOR_TO_ABANDON_HOME,crimes against personal liberty and security,RPC Art. 271,7
+involuntary servitude,INVOLUNTARY_SERVITUDE,crimes against personal liberty and security,RPC Art. 274,2
+services rendered under compulsion,INVOLUNTARY_SERVITUDE,crimes against personal liberty and security,RPC Art. 274,4
+kidnapped,KIDNAPPING,crimes against personal liberty and security,RPC Art. 267,1
+kidnapping,KIDNAPPING,crimes against personal liberty and security,RPC Art. 267,1
+kidnapping and serious illegal detention,KIDNAPPING,crimes against personal liberty and security,RPC Art. 267,5
+kidnapping for ransom,KIDNAPPING,crimes against personal liberty and security,RPC Art. 267,3
+serious illegal detention,KIDNAPPING,crimes against personal liberty and security,RPC Art. 267,3
+kidnapping with homicide,KIDNAPPING_WITH_HOMICIDE,crimes against personal liberty and security,RPC Art. 267,3
+light coercion,LIGHT_COERCION,crimes against personal liberty and security,RPC Art. 287,2
+light coercions,LIGHT_COERCION,crimes against personal liberty and security,RPC Art. 287,2
+light threats,LIGHT_THREATS,crimes against personal liberty and security,RPC Art. 283,2
+other light threats,LIGHT_THREATS,crimes against personal liberty and security,RPC Art. 285,3
+revelation of industrial secrets,REVELATION_OF_INDUSTRIAL_SECRETS,crimes against personal liberty and security,RPC Art. 292,4
+slavery,SLAVERY,crimes against personal liberty and security,RPC Art. 272,1
+slight illegal detention,SLIGHT_ILLEGAL_DETENTION,crimes against personal liberty and security,RPC Art. 268,3
+qualified trespass to dwelling,TRESPASS_TO_DWELLING,crimes against personal liberty and security,RPC Art. 280,4
+trespass to dwelling,TRESPASS_TO_DWELLING,crimes against personal liberty and security,RPC Art. 280,3
+trespass,TRESPASS_TO_PROPERTY,crimes against personal liberty and security,RPC Art. 281,1
+trespass to property,TRESPASS_TO_PROPERTY,crimes against personal liberty and security,RPC Art. 281,3
+unjust vexation,UNJUST_VEXATION,crimes against personal liberty and security,RPC Art. 287,2
+unlawful arrest,UNLAWFUL_ARREST,crimes against personal liberty and security,RPC Art. 269,2
+abortion,ABORTION,crimes against persons,RPC Art. 256,1
+intentional abortion,ABORTION,crimes against persons,RPC Art. 256,2
+unintentional abortion,ABORTION,crimes against persons,RPC Art. 257,2
+administering injurious substances,ADMINISTERING_INJURIOUS_SUBSTANCES,crimes against persons,RPC Art. 264,3
+administering injurious substances or beverages,ADMINISTERING_INJURIOUS_SUBSTANCES,crimes against persons,RPC Art. 264,5
+assistance to suicide,ASSISTANCE_TO_SUICIDE,crimes against persons,RPC Art. 253,3
+giving assistance to suicide,ASSISTANCE_TO_SUICIDE,crimes against persons,RPC Art. 253,4
+discharge of firearm,DISCHARGE_OF_FIREARMS,crimes against persons,RPC Art. 254,3
+discharge of firearms,DISCHARGE_OF_FIREARMS,crimes against persons,RPC Art. 254,3
+illegal discharge of firearm,DISCHARGE_OF_FIREARMS,crimes against persons,RPC Art. 254,4
+illegal discharge of firearms,DISCHARGE_OF_FIREARMS,crimes against persons,RPC Art. 254,4
+challenging to a duel,DUEL,crimes against persons,RPC Art. 261,4
+duel,DUEL,crimes against persons,RPC Art. 260,1
+homicide,HOMICIDE,crimes against persons,RPC Art. 249,1
+infanticide,INFANTICIDE,crimes against persons,RPC Art. 255,1
+less serious physical injuries,LESS_SERIOUS_PHYSICAL_INJURIES,crimes against persons,RPC Art. 265,4
+murder,MURDER,crimes against persons,RPC Art. 248,1
+murdered,MURDER,crimes against persons,RPC Art. 248,1
+mutilation,MUTILATION,crimes against persons,RPC Art. 262,1
+parricide,PARRICIDE,crimes against persons,RPC Art. 246,1
+qualified rape,RAPE,crimes against persons,RPC Art. 266-A (RA 8353; formerly Art. 335),2
+rape,RAPE,crimes against persons,RPC Art. 266-A (RA 8353; formerly Art. 335),1
+rape by sexual assault,RAPE,crimes against persons,RPC Art. 266-A (RA 8353; formerly Art. 335),4
+rape through sexual assault,RAPE,crimes against persons,RPC Art. 266-A (RA 8353; formerly Art. 335),4
+raped,RAPE,crimes against persons,RPC Art. 266-A (RA 8353; formerly Art. 335),1
+statutory rape,RAPE,crimes against persons,RPC Art. 266-A (RA 8353; formerly Art. 335),2
+serious physical injuries,SERIOUS_PHYSICAL_INJURIES,crimes against persons,RPC Art. 263,3
+slight physical injuries,SLIGHT_PHYSICAL_INJURIES,crimes against persons,RPC Art. 266,3
+slight physical injuries and maltreatment,SLIGHT_PHYSICAL_INJURIES,crimes against persons,RPC Art. 266,5
+death caused in a tumultuous affray,TUMULTUOUS_AFFRAY,crimes against persons,RPC Art. 251,6
+tumultuous affray,TUMULTUOUS_AFFRAY,crimes against persons,RPC Art. 251,2
+altering boundaries,ALTERING_BOUNDARIES,crimes against property,RPC Art. 313,2
+altering boundaries or landmarks,ALTERING_BOUNDARIES,crimes against property,RPC Art. 313,4
+arson,ARSON,crimes against property,RPC Art. 320,1
+destructive arson,ARSON,crimes against property,RPC Art. 320,2
+simple arson,ARSON,crimes against property,RPC Art. 320,2
+brigandage,BRIGANDAGE,crimes against property,RPC Art. 306,1
+estafa,ESTAFA,crimes against property,RPC Art. 315,1
+swindling,ESTAFA,crimes against property,RPC Art. 315,1
+fraudulent insolvency,FRAUDULENT_INSOLVENCY,crimes against property,RPC Art. 314,2
+malicious mischief,MALICIOUS_MISCHIEF,crimes against property,RPC Art. 327,2
+special cases of malicious mischief,MALICIOUS_MISCHIEF,crimes against property,RPC Art. 328,5
+other deceits,OTHER_DECEITS,crimes against property,RPC Art. 318,2
+possession of picklocks,POSSESSION_OF_PICKLOCKS,crimes against property,RPC Art. 304,3
+possession of picklocks or similar tools,POSSESSION_OF_PICKLOCKS,crimes against property,RPC Art. 304,6
+qualified theft,QUALIFIED_THEFT,crimes against property,RPC Art. 310,2
+pledge of mortgaged property,REMOVAL_OF_MORTGAGED_PROPERTY,crimes against property,RPC Art. 319,4
+removal of mortgaged property,REMOVAL_OF_MORTGAGED_PROPERTY,crimes against property,RPC Art. 319,4
+sale of mortgaged property,REMOVAL_OF_MORTGAGED_PROPERTY,crimes against property,RPC Art. 319,4
+robbed,ROBBERY,crimes against property,RPC Art. 293,1
+robbery,ROBBERY,crimes against property,RPC Art. 293,1
+robbery by a band,ROBBERY,crimes against property,RPC Art. 300,4
+robbery in an inhabited house,ROBBERY,crimes against property,RPC Art. 299,5
+robbery in band,ROBBERY,crimes against property,RPC Art. 300,3
+robbery with intimidation,ROBBERY,crimes against property,RPC Art. 294,3
+robbery with violence,ROBBERY,crimes against property,RPC Art. 294,3
+robbery with violence against or intimidation of persons,ROBBERY,crimes against property,RPC Art. 294,8
+robbery with homicide,ROBBERY_WITH_HOMICIDE,crimes against property,RPC Art. 294,3
+robbery with physical injuries,ROBBERY_WITH_PHYSICAL_INJURIES,crimes against property,RPC Art. 294,4
+robbery with serious physical injuries,ROBBERY_WITH_PHYSICAL_INJURIES,crimes against property,RPC Art. 294,5
+robbery with rape,ROBBERY_WITH_RAPE,crimes against property,RPC Art. 294,3
+theft,THEFT,crimes against property,RPC Art. 308,1
+usurpation of real property,USURPATION_OF_REAL_PROPERTY,crimes against property,RPC Art. 312,4
+usurpation of real rights,USURPATION_OF_REAL_PROPERTY,crimes against property,RPC Art. 312,4
+counterfeit bank notes,COUNTERFEITING,crimes against public interest,RPC Art. 166,3
+counterfeit coins,COUNTERFEITING,crimes against public interest,RPC Art. 163,2
+counterfeiting,COUNTERFEITING,crimes against public interest,RPC Art. 166,1
+false bank notes,COUNTERFEITING,crimes against public interest,RPC Art. 168,3
+false coins,COUNTERFEITING,crimes against public interest,RPC Art. 163,2
+false treasury notes,COUNTERFEITING,crimes against public interest,RPC Art. 168,3
+forging bank notes,COUNTERFEITING,crimes against public interest,RPC Art. 166,3
+forging treasury notes,COUNTERFEITING,crimes against public interest,RPC Art. 166,3
+mutilation of coins,COUNTERFEITING,crimes against public interest,RPC Art. 164,3
+false medical certificate,FALSE_CERTIFICATES,crimes against public interest,RPC Art. 174,3
+false medical certificates,FALSE_CERTIFICATES,crimes against public interest,RPC Art. 174,3
+using false certificates,FALSE_CERTIFICATES,crimes against public interest,RPC Art. 175,3
+false testimony,FALSE_TESTIMONY,crimes against public interest,RPC Art. 180,2
+false testimony against a defendant,FALSE_TESTIMONY,crimes against public interest,RPC Art. 180,5
+false testimony favorable to the defendants,FALSE_TESTIMONY,crimes against public interest,RPC Art. 181,6
+false testimony in civil cases,FALSE_TESTIMONY,crimes against public interest,RPC Art. 182,5
+offering false testimony in evidence,FALSE_TESTIMONY,crimes against public interest,RPC Art. 184,5
+falsification,FALSIFICATION,crimes against public interest,RPC Art. 171,1
+falsification by private individual,FALSIFICATION,crimes against public interest,RPC Art. 172,4
+falsification of commercial document,FALSIFICATION,crimes against public interest,RPC Art. 172,4
+falsification of commercial documents,FALSIFICATION,crimes against public interest,RPC Art. 172,4
+falsification of legislative documents,FALSIFICATION,crimes against public interest,RPC Art. 170,4
+falsification of official document,FALSIFICATION,crimes against public interest,RPC Art. 171,4
+falsification of official documents,FALSIFICATION,crimes against public interest,RPC Art. 171,4
+falsification of private document,FALSIFICATION,crimes against public interest,RPC Art. 172,4
+falsification of private documents,FALSIFICATION,crimes against public interest,RPC Art. 172,4
+falsification of public document,FALSIFICATION,crimes against public interest,RPC Art. 171,4
+falsification of public documents,FALSIFICATION,crimes against public interest,RPC Art. 171,4
+use of falsified document,FALSIFICATION,crimes against public interest,RPC Art. 172,4
+use of falsified documents,FALSIFICATION,crimes against public interest,RPC Art. 172,4
+forgery,FORGERY,crimes against public interest,RPC Art. 169,1
+using forged signature,FORGERY,crimes against public interest,RPC Art. 162,3
+illegal use of uniforms,ILLEGAL_USE_OF_UNIFORMS,crimes against public interest,RPC Art. 179,4
+illegal use of uniforms or insignia,ILLEGAL_USE_OF_UNIFORMS,crimes against public interest,RPC Art. 179,6
+machinations in public auctions,MACHINATIONS_IN_PUBLIC_AUCTIONS,crimes against public interest,RPC Art. 185,4
+perjury,PERJURY,crimes against public interest,RPC Art. 183,1
+use of fictitious name,USING_FICTITIOUS_NAME,crimes against public interest,RPC Art. 178,4
+using fictitious name,USING_FICTITIOUS_NAME,crimes against public interest,RPC Art. 178,3
+usurpation of authority,USURPATION_OF_AUTHORITY,crimes against public interest,RPC Art. 177,3
+usurpation of authority or official functions,USURPATION_OF_AUTHORITY,crimes against public interest,RPC Art. 177,6
+usurpation of official functions,USURPATION_OF_AUTHORITY,crimes against public interest,RPC Art. 177,4
+grave scandal,GRAVE_SCANDAL,crimes against public morals,RPC Art. 200,2
+immoral doctrines,OBSCENITY,crimes against public morals,RPC Art. 201,2
+indecent shows,OBSCENITY,crimes against public morals,RPC Art. 201,2
+obscene publications,OBSCENITY,crimes against public morals,RPC Art. 201,2
+prostitution,PROSTITUTION,crimes against public morals,RPC Art. 202,1
+alarms and scandals,ALARMS_AND_SCANDALS,crimes against public order,RPC Art. 155,3
+conspiracy to commit coup d'etat,CONSPIRACY_TO_COMMIT_REBELLION,crimes against public order,RPC Art. 136,5
+conspiracy to commit rebellion,CONSPIRACY_TO_COMMIT_REBELLION,crimes against public order,RPC Art. 136,4
+proposal to commit rebellion,CONSPIRACY_TO_COMMIT_REBELLION,crimes against public order,RPC Art. 136,4
+conspiracy to commit sedition,CONSPIRACY_TO_COMMIT_SEDITION,crimes against public order,RPC Art. 141,4
+coup d'etat,COUP_DETAT,crimes against public order,RPC Art. 134-A,2
+delivery of prisoners from jail,DELIVERY_OF_PRISONERS_FROM_JAIL,crimes against public order,RPC Art. 156,5
+delivery of prisoners from jails,DELIVERY_OF_PRISONERS_FROM_JAIL,crimes against public order,RPC Art. 156,5
+direct assault,DIRECT_ASSAULT,crimes against public order,RPC Art. 148,2
+direct assaults,DIRECT_ASSAULT,crimes against public order,RPC Art. 148,2
+disloyalty of public officers,DISLOYALTY_OF_PUBLIC_OFFICERS,crimes against public order,RPC Art. 137,4
+disloyalty of public officers or employees,DISLOYALTY_OF_PUBLIC_OFFICERS,crimes against public order,RPC Art. 137,6
+disturbance of proceedings,DISTURBANCE_OF_PROCEEDINGS,crimes against public order,RPC Art. 144,3
+evasion of service of sentence,EVASION_OF_SERVICE_OF_SENTENCE,crimes against public order,RPC Art. 157,5
+illegal assemblies,ILLEGAL_ASSEMBLY,crimes against public order,RPC Art. 146,2
+illegal assembly,ILLEGAL_ASSEMBLY,crimes against public order,RPC Art. 146,2
+illegal association,ILLEGAL_ASSOCIATION,crimes against public order,RPC Art. 147,2
+illegal associations,ILLEGAL_ASSOCIATION,crimes against public order,RPC Art. 147,2
+inciting a rebellion,INCITING_TO_REBELLION,crimes against public order,RPC Art. 138,3
+inciting a rebellion or insurrection,INCITING_TO_REBELLION,crimes against public order,RPC Art. 138,5
+inciting to rebellion,INCITING_TO_REBELLION,crimes against public order,RPC Art. 138,3
+inciting to sedition,INCITING_TO_SEDITION,crimes against public order,RPC Art. 142,3
+indirect assault,INDIRECT_ASSAULT,crimes against public order,RPC Art. 149,2
+indirect assaults,INDIRECT_ASSAULT,crimes against public order,RPC Art. 149,2
+insurrection,REBELLION,crimes against public order,RPC Art. 134,1
+rebellion,REBELLION,crimes against public order,RPC Art. 134,1
+rebellion or insurrection,REBELLION,crimes against public order,RPC Art. 134,3
+disobedience to a person in authority,RESISTANCE_AND_DISOBEDIENCE,crimes against public order,RPC Art. 151,6
+resistance and disobedience,RESISTANCE_AND_DISOBEDIENCE,crimes against public order,RPC Art. 151,3
+sedition,SEDITION,crimes against public order,RPC Art. 139,1
+tumultuous disturbance,TUMULTUOUS_DISTURBANCE,crimes against public order,RPC Art. 153,2
+unlawful utterances,UNLAWFUL_UTTERANCES,crimes against public order,RPC Art. 154,2
+violation of conditional pardon,VIOLATION_OF_CONDITIONAL_PARDON,crimes against public order,RPC Art. 159,4
+violation of parliamentary immunity,VIOLATION_OF_PARLIAMENTARY_IMMUNITY,crimes against public order,RPC Art. 145,4
+bigamy,BIGAMY,crimes against the civil status of persons,RPC Art. 349,1
+illegal marriage,ILLEGAL_MARRIAGE,crimes against the civil status of persons,RPC Art. 350,2
+marriage contracted against provisions of laws,ILLEGAL_MARRIAGE,crimes against the civil status of persons,RPC Art. 350,6
+performance of illegal marriage ceremony,ILLEGAL_MARRIAGE_CEREMONY,crimes against the civil status of persons,RPC Art. 352,5
+premature marriage,PREMATURE_MARRIAGE,crimes against the civil status of persons,RPC Art. 351,2
+premature marriages,PREMATURE_MARRIAGE,crimes against the civil status of persons,RPC Art. 351,2
+simulation of birth,SIMULATION_OF_BIRTH,crimes against the civil status of persons,RPC Art. 347,3
+simulation of births,SIMULATION_OF_BIRTH,crimes against the civil status of persons,RPC Art. 347,3
+usurpation of civil status,USURPATION_OF_CIVIL_STATUS,crimes against the civil status of persons,RPC Art. 348,4
+arbitrary detention,ARBITRARY_DETENTION,crimes against the fundamental laws of the state,RPC Art. 124,2
+delaying release,DELAYING_RELEASE,crimes against the fundamental laws of the state,RPC Art. 126,2
+interruption of religious worship,INTERRUPTION_OF_RELIGIOUS_WORSHIP,crimes against the fundamental laws of the state,RPC Art. 132,4
+offending religious feelings,OFFENDING_RELIGIOUS_FEELINGS,crimes against the fundamental laws of the state,RPC Art. 133,3
+offending the religious feelings,OFFENDING_RELIGIOUS_FEELINGS,crimes against the fundamental laws of the state,RPC Art. 133,4
+dissolution of peaceful meetings,PROHIBITION_OF_PEACEFUL_MEETINGS,crimes against the fundamental laws of the state,RPC Art. 131,4
+interruption of peaceful meetings,PROHIBITION_OF_PEACEFUL_MEETINGS,crimes against the fundamental laws of the state,RPC Art. 131,4
+searching domicile without witnesses,SEARCHING_DOMICILE_WITHOUT_WITNESSES,crimes against the fundamental laws of the state,RPC Art. 130,4
+search warrants maliciously obtained,SEARCH_WARRANTS_MALICIOUSLY_OBTAINED,crimes against the fundamental laws of the state,RPC Art. 129,4
+violation of domicile,VIOLATION_OF_DOMICILE,crimes against the fundamental laws of the state,RPC Art. 128,3
+abandonment of office,ABANDONMENT_OF_OFFICE,crimes committed by public officers,RPC Art. 238,3
+abandonment of office or position,ABANDONMENT_OF_OFFICE,crimes committed by public officers,RPC Art. 238,5
+abuses against chastity,ABUSES_AGAINST_CHASTITY,crimes committed by public officers,RPC Art. 245,3
+betrayal of trust by an attorney,BETRAYAL_OF_TRUST_BY_ATTORNEY,crimes committed by public officers,RPC Art. 209,6
+bribery,BRIBERY,crimes committed by public officers,RPC Art. 210,1
+direct bribery,BRIBERY,crimes committed by public officers,RPC Art. 210,2
+indirect bribery,BRIBERY,crimes committed by public officers,RPC Art. 211,2
+corruption of public officials,CORRUPTION_OF_PUBLIC_OFFICIALS,crimes committed by public officers,RPC Art. 212,4
+dereliction of duty,DERELICTION_OF_DUTY,crimes committed by public officers,RPC Art. 208,3
+negligence and tolerance,DERELICTION_OF_DUTY,crimes committed by public officers,RPC Art. 208,3
+failure to render accounts,FAILURE_TO_RENDER_ACCOUNTS,crimes committed by public officers,RPC Art. 218,4
+fraud against the public treasury,FRAUD_AGAINST_PUBLIC_TREASURY,crimes committed by public officers,RPC Art. 213,5
+frauds against the public treasury,FRAUD_AGAINST_PUBLIC_TREASURY,crimes committed by public officers,RPC Art. 213,5
+illegal exactions,ILLEGAL_EXACTIONS,crimes committed by public officers,RPC Art. 213,2
+infidelity in the custody of document,INFIDELITY_IN_CUSTODY_OF_DOCUMENTS,crimes committed by public officers,RPC Art. 226,6
+infidelity in the custody of documents,INFIDELITY_IN_CUSTODY_OF_DOCUMENTS,crimes committed by public officers,RPC Art. 226,6
+officer breaking seal,INFIDELITY_IN_CUSTODY_OF_DOCUMENTS,crimes committed by public officers,RPC Art. 227,3
+opening of closed documents,INFIDELITY_IN_CUSTODY_OF_DOCUMENTS,crimes committed by public officers,RPC Art. 228,4
+conniving with or consenting to evasion,INFIDELITY_IN_CUSTODY_OF_PRISONERS,crimes committed by public officers,RPC Art. 223,6
+escape of prisoner,INFIDELITY_IN_CUSTODY_OF_PRISONERS,crimes committed by public officers,RPC Art. 225,3
+evasion through negligence,INFIDELITY_IN_CUSTODY_OF_PRISONERS,crimes committed by public officers,RPC Art. 224,3
+infidelity in the custody of prisoner,INFIDELITY_IN_CUSTODY_OF_PRISONERS,crimes committed by public officers,RPC Art. 223,6
+infidelity in the custody of prisoners,INFIDELITY_IN_CUSTODY_OF_PRISONERS,crimes committed by public officers,RPC Art. 223,6
+malicious delay in the administration of justice,MALICIOUS_DELAY,crimes committed by public officers,RPC Art. 207,7
+maltreatment of prisoners,MALTREATMENT_OF_PRISONERS,crimes committed by public officers,RPC Art. 235,3
+malversation,MALVERSATION,crimes committed by public officers,RPC Art. 217,1
+malversation of public funds,MALVERSATION,crimes committed by public officers,RPC Art. 217,4
+malversation of public funds or property,MALVERSATION,crimes committed by public officers,RPC Art. 217,6
+open disobedience,OPEN_DISOBEDIENCE,crimes committed by public officers,RPC Art. 231,2
+possession of prohibited interest,PROHIBITED_INTEREST,crimes committed by public officers,RPC Art. 216,4
+prohibited transactions,PROHIBITED_TRANSACTIONS,crimes committed by public officers,RPC Art. 215,2
+refusal of assistance,REFUSAL_OF_ASSISTANCE,crimes committed by public officers,RPC Art. 233,3
+refusal to discharge elective office,REFUSAL_TO_DISCHARGE_ELECTIVE_OFFICE,crimes committed by public officers,RPC Art. 234,5
+revelation of secrets,REVELATION_OF_SECRETS,crimes committed by public officers,RPC Art. 229,3
+revelation of secrets by an officer,REVELATION_OF_SECRETS,crimes committed by public officers,RPC Art. 229,6
+illegal use of public funds,TECHNICAL_MALVERSATION,crimes committed by public officers,RPC Art. 220,5
+technical malversation,TECHNICAL_MALVERSATION,crimes committed by public officers,RPC Art. 220,2
+unjust interlocutory order,UNJUST_INTERLOCUTORY_ORDER,crimes committed by public officers,RPC Art. 206,3
+judgment rendered through negligence,UNJUST_JUDGMENT,crimes committed by public officers,RPC Art. 205,4
+knowingly rendering unjust judgment,UNJUST_JUDGMENT,crimes committed by public officers,RPC Art. 204,4
+unjust judgment,UNJUST_JUDGMENT,crimes committed by public officers,RPC Art. 204,2
+unlawful appointment,UNLAWFUL_APPOINTMENTS,crimes committed by public officers,RPC Art. 244,2
+unlawful appointments,UNLAWFUL_APPOINTMENTS,crimes committed by public officers,RPC Art. 244,2
+usurpation of executive functions,USURPATION_OF_POWERS,crimes committed by public officers,RPC Art. 240,4
+usurpation of judicial functions,USURPATION_OF_POWERS,crimes committed by public officers,RPC Art. 241,4
+usurpation of legislative powers,USURPATION_OF_POWERS,crimes committed by public officers,RPC Art. 239,4
+reckless imprudence,RECKLESS_IMPRUDENCE,quasi-offenses,RPC Art. 365,2
+reckless imprudence resulting in damage to property,RECKLESS_IMPRUDENCE,quasi-offenses,RPC Art. 365,7
+reckless imprudence resulting in homicide,RECKLESS_IMPRUDENCE,quasi-offenses,RPC Art. 365,5
+reckless imprudence resulting in multiple homicide,RECKLESS_IMPRUDENCE,quasi-offenses,RPC Art. 365,6
+reckless imprudence resulting in serious physical injuries,RECKLESS_IMPRUDENCE,quasi-offenses,RPC Art. 365,7
+simple imprudence,RECKLESS_IMPRUDENCE,quasi-offenses,RPC Art. 365,2
+bouncing check,BOUNCING_CHECKS,special penal laws,BP 22,2
+bouncing checks,BOUNCING_CHECKS,special penal laws,BP 22,2
+carnapping,CARNAPPING,special penal laws,RA 10883,1
+qualified carnapping,CARNAPPING,special penal laws,RA 10883,2
+child abuse,CHILD_ABUSE,special penal laws,RA 7610,2
+child pornography,CHILD_PORNOGRAPHY,special penal laws,RA 9775,2
+cyber libel,CYBER_LIBEL,special penal laws,RA 10175,2
+fencing,FENCING,special penal laws,PD 1612,1
+highway robbery,HIGHWAY_ROBBERY,special penal laws,PD 532,2
+highway robbery with homicide,HIGHWAY_ROBBERY,special penal laws,PD 532,4
+illegal gambling,ILLEGAL_GAMBLING,special penal laws,PD 1602,2
+illegal possession of dangerous drugs,ILLEGAL_POSSESSION_OF_DRUGS,special penal laws,RA 9165,5
+illegal possession of marijuana,ILLEGAL_POSSESSION_OF_DRUGS,special penal laws,RA 9165,4
+illegal possession of shabu,ILLEGAL_POSSESSION_OF_DRUGS,special penal laws,RA 9165,4
+possession of dangerous drugs,ILLEGAL_POSSESSION_OF_DRUGS,special penal laws,RA 9165,4
+illegal possession of drug paraphernalia,ILLEGAL_POSSESSION_OF_DRUG_PARAPHERNALIA,special penal laws,RA 9165,5
+possession of drug paraphernalia,ILLEGAL_POSSESSION_OF_DRUG_PARAPHERNALIA,special penal laws,RA 9165,4
+illegal possession of explosive,ILLEGAL_POSSESSION_OF_EXPLOSIVES,special penal laws,PD 1866,4
+illegal possession of explosives,ILLEGAL_POSSESSION_OF_EXPLOSIVES,special penal laws,PD 1866,4
+illegal possession of firearm,ILLEGAL_POSSESSION_OF_FIREARMS,special penal laws,RA 10591,4
+illegal possession of firearm and ammunition,ILLEGAL_POSSESSION_OF_FIREARMS,special penal laws,RA 10591,6
+illegal possession of firearms,ILLEGAL_POSSESSION_OF_FIREARMS,special penal laws,RA 10591,4
+illegal possession of firearms and ammunition,ILLEGAL_POSSESSION_OF_FIREARMS,special penal laws,RA 10591,6
+illegal recruitment,ILLEGAL_RECRUITMENT,special penal laws,RA 8042,2
+illegal recruitment in large scale,ILLEGAL_RECRUITMENT,special penal laws,RA 8042,5
+large scale illegal recruitment,ILLEGAL_RECRUITMENT,special penal laws,RA 8042,4
+illegal sale of dangerous drugs,ILLEGAL_SALE_OF_DRUGS,special penal laws,RA 9165,5
+illegal sale of marijuana,ILLEGAL_SALE_OF_DRUGS,special penal laws,RA 9165,4
+illegal sale of shabu,ILLEGAL_SALE_OF_DRUGS,special penal laws,RA 9165,4
+sale of dangerous drugs,ILLEGAL_SALE_OF_DRUGS,special penal laws,RA 9165,4
+lascivious conduct,LASCIVIOUS_CONDUCT,special penal laws,RA 7610,2
+qualified trafficking,TRAFFICKING_IN_PERSONS,special penal laws,RA 9208,2
+qualified trafficking in persons,TRAFFICKING_IN_PERSONS,special penal laws,RA 9208,4
+trafficking in persons,TRAFFICKING_IN_PERSONS,special penal laws,RA 9208,3
+violence against women,VIOLENCE_AGAINST_WOMEN,special penal laws,RA 9262,3
+violence against women and their children,VIOLENCE_AGAINST_WOMEN,special penal laws,RA 9262,6
