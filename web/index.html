@@ -5,67 +5,71 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>What happened, in order · Supreme Court act sequences</title>
   <meta name="description" content="Act sequences mined from the facts of Philippine Supreme Court criminal decisions, and the offense they predict.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 8h20M6 16h14M6 24h8' stroke='%231d1b16' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='26' cy='24' r='3' fill='%23a3361f'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 8h20M6 16h14M6 24h8' stroke='%231f1b16' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='26' cy='24' r='3' fill='%23a3361f'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
   <a class="skip" href="#analyze">Skip to the analyzer</a>
 
   <header class="masthead reveal">
-    <p class="kicker">CSE 15 Data Mining &middot; Final project &middot; Philippine Supreme Court criminal decisions, 2015&ndash;2025</p>
-    <h1>What happened, <em>in order.</em></h1>
+    <p class="kicker">CSE 15 Data Mining &middot; Philippine Supreme Court criminal decisions, 2015&ndash;2025</p>
+    <h1>What happened, in order</h1>
     <p class="lede">
-      Give it a criminal decision of the Supreme Court. It reads the court's account of the facts,
+      Give it a criminal decision of the Supreme Court. It reads the Court's account of the facts,
       lists the acts in the order they are narrated, and predicts the offense the case ends in,
-      using patterns mined from <span data-decision-count>past</span> decisions.
+      using patterns mined from the Court's decisions of 2015 to 2025.
     </p>
   </header>
 
   <main>
-    <section id="analyze" class="workbench" aria-labelledby="analyze-title">
-      <div class="slip input-slip reveal">
-        <div class="slip-head">
-          <h2 id="analyze-title">Read a decision</h2>
-          <div class="tabs" role="tablist" aria-label="Input">
-            <button role="tab" id="tab-url" aria-selected="true" aria-controls="panel-url">E-Library link</button>
-            <button role="tab" id="tab-text" aria-selected="false" aria-controls="panel-text" tabindex="-1">Paste text</button>
+    <section id="analyze" class="workbench reveal" aria-labelledby="analyze-title">
+      <div class="column">
+        <div class="card input-card">
+          <div class="card-head">
+            <h2 id="analyze-title" class="card-title">Read a decision</h2>
+            <div class="tabs" role="tablist" aria-label="Input">
+              <button type="button" role="tab" id="tab-url" aria-selected="false" aria-controls="panel-url" tabindex="-1">E-Library link</button>
+              <button type="button" role="tab" id="tab-text" aria-selected="true" aria-controls="panel-text">Paste text</button>
+            </div>
           </div>
+
+          <form id="panel-url" role="tabpanel" aria-labelledby="tab-url" class="panel" hidden>
+            <label for="url" class="field-label">Decision link from the SC E-Library</label>
+            <input id="url" type="url" inputmode="url" autocomplete="off" spellcheck="false"
+                   placeholder="https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/1/…">
+            <p class="hint">Decisions from 2026 are new to the models, which learned from 2015&ndash;2025</p>
+            <div class="actions">
+              <button type="submit" class="press" id="url-button">Read decision</button>
+            </div>
+          </form>
+
+          <form id="panel-text" role="tabpanel" aria-labelledby="tab-text" class="panel">
+            <label for="text" class="field-label">The facts of the case</label>
+            <textarea id="text" rows="10" placeholder="Paste the facts, and the ruling that starts with WHEREFORE if you have it"></textarea>
+            <p class="hint" id="example-note" hidden>Example facts written for this demo. Replace them with the facts of a real decision</p>
+            <div class="actions">
+              <button type="submit" class="press" id="text-button">Read text <kbd>Ctrl</kbd><kbd>Enter</kbd></button>
+            </div>
+          </form>
         </div>
 
-        <form id="panel-url" role="tabpanel" aria-labelledby="tab-url" class="panel">
-          <label for="url" class="field-label">Decision link from the SC E-Library</label>
-          <input id="url" type="url" inputmode="url" autocomplete="off" spellcheck="false"
-                 placeholder="https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/1/…">
-          <p class="hint">Decisions from 2026 are new to the models, which learned from 2015&ndash;2025.</p>
-          <div class="actions">
-            <button type="submit" class="press" id="url-button">Read decision</button>
-          </div>
-        </form>
-
-        <form id="panel-text" role="tabpanel" aria-labelledby="tab-text" class="panel" hidden>
-          <label for="text" class="field-label">The facts of the case</label>
-          <textarea id="text" rows="9" placeholder="On the evening of May 3, 2016, the accused and the victim had a drinking session.&#10;&#10;An argument ensued, and the accused stabbed the victim, who died. The accused fled."></textarea>
-          <div class="actions">
-            <button type="submit" class="press" id="text-button">Read text <kbd>Ctrl</kbd><kbd>Enter</kbd></button>
-          </div>
-        </form>
+        <div id="prediction-slot" aria-live="polite" aria-busy="false"></div>
       </div>
 
-      <div class="output reveal" id="output" aria-live="polite" aria-busy="false">
-        <div class="empty">The account of the facts will appear here as a numbered sequence of acts.</div>
-      </div>
+      <div class="column" id="sequence-slot"></div>
     </section>
 
     <section class="findings reveal" aria-labelledby="findings-title">
-      <p class="kicker">Findings &middot; Research questions 1 and 3</p>
+      <p class="kicker">Research questions 1 and 3</p>
       <h2 id="findings-title">Acts that set each offense apart</h2>
       <p class="sub">
         For each offense, the act sequences found in at least a quarter of its decisions, ranked by lift:
         how many times more often the sequence appears in that offense than in all other convictions.
       </p>
-      <div id="patterns" class="pattern-grid"></div>
+      <div id="patterns" class="ledger"></div>
+
       <h3 class="block-title">How well the act sequence predicts the offense</h3>
-      <div class="table-scroll"><table id="scores"></table></div>
+      <div class="card table-card"><table id="scores"></table></div>
     </section>
   </main>
 
@@ -75,6 +79,6 @@
       source, as the Court requires.</p>
   </footer>
 
-  <script src="app.js"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>
