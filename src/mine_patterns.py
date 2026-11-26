@@ -303,3 +303,172 @@ def most_frequent_offenses(sequences) -> list[str]:
 # --- evaluation -----------------------------------------------------------------
 
 
+def hit_at_k(predicted: list[str], hidden: set[str], k: int) -> float:
+    """1.0 if any of the first k predictions is a hidden offense, else 0.0."""
+    for offense in predicted[:k]:
+        if offense in hidden:
+            return 1.0
+    return 0.0
+
+
+def precision_at_k(predicted: list[str], hidden: set[str], k: int) -> float:
+    """Share of the k slots filled with a hidden offense.
+
+    We divide by k even when fewer than k offenses were predicted, so a
+    method is not rewarded for staying silent.
+    """
+    correct = 0
+    for offense in predicted[:k]:
+        if offense in hidden:
+            correct += 1
+    return correct / k
+
+
+def split_by_doc(sequences: dict, test_fraction: float = 0.2, seed: int = 42) -> tuple[dict, dict]:
+    """Random train/test split of {doc_id: sequence}, by decision.
+
+    A decision is wholly in train or wholly in test, so no sentence of a test
+    decision is seen while mining. Doc ids are sorted before shuffling, so the
+    same seed gives the same split whatever order the dict is in.
+    """
+    if not 0 < test_fraction < 1:
+        raise ValueError("test_fraction must be between 0 and 1")
+    doc_ids = sorted(sequences)
+    if len(doc_ids) < 2:
+        raise ValueError("need at least two decisions to split")
+    random.Random(seed).shuffle(doc_ids)
+    n_test = round(len(doc_ids) * test_fraction)
+    n_test = min(max(n_test, 1), len(doc_ids) - 1)
+    test_ids = set(doc_ids[:n_test])
+
+    train = {}
+    test = {}
+    for doc_id, sequence in sequences.items():
+        if doc_id in test_ids:
+            test[doc_id] = sequence
+        else:
+            train[doc_id] = sequence
+    return train, test
+
+
+def evaluate_split(
+    train: dict,
+    test: dict,
+    min_support: float,
+    min_confidence: float = 0.0,
+    top_k: int = 3,
+    max_length: int | None = None,
+    exclude_observed: bool = True,
+) -> dict:
+    """Mine rules on train, then predict the last sentence of each test decision.
+
+    For every test decision with at least two itemsets, the last itemset is
+    hidden and the earlier ones are the observed history. Three methods are
+    scored with hit rate@k and precision@k:
+    - "rules": mined rules only (no answer when no rule fires),
+    - "rules_with_fallback": rules, with empty slots filled by the baseline,
+    - "baseline": the most frequent offenses in train, ignoring the history.
+    coverage is the share of evaluated decisions where at least one rule fired.
+    Metrics are NaN when no test decision could be evaluated.
+    """
+    patterns = gsp(train, min_support, max_length)
+    rules = generate_rules(patterns, min_confidence)
+    ranking = most_frequent_offenses(train)
+
+    scores = {"rules": [], "rules_with_fallback": [], "baseline": []}
+    covered = 0
+    skipped = 0
+    for doc_id in sorted(test):
+        sequence = _clean_sequence(test[doc_id])
+        if len(sequence) < 2:
+            # The whole decision is one sentence: there is no history to
+            # predict from, so it cannot be scored.
+            skipped += 1
+            continue
+        observed = sequence[:-1]
+        hidden = set(sequence[-1])
+
+        by_rules = predict_next(observed, rules, top_k, exclude_observed)
+        by_rules_with_fallback = predict_next(observed, rules, top_k, exclude_observed, ranking)
+        by_baseline = predict_next(observed, [], top_k, exclude_observed, ranking)
+        if by_rules:
+            covered += 1
+
+        scores["rules"].append(_score(by_rules, hidden, top_k))
+        scores["rules_with_fallback"].append(_score(by_rules_with_fallback, hidden, top_k))
+        scores["baseline"].append(_score(by_baseline, hidden, top_k))
+
+    evaluated = len(scores["baseline"])
+    result = {
+        "n_train": len(train),
+        "n_test": len(test),
+        "n_evaluated": evaluated,
+        "n_skipped": skipped,
+        "n_patterns": len(patterns),
+        "n_rules": len(rules),
+        "top_k": top_k,
+        "coverage": _safe_share(covered, evaluated),
+        "test_doc_ids": sorted(test),
+    }
+    for method, method_scores in scores.items():
+        result[method] = _average_scores(method_scores)
+    return result
+
+
+def evaluate(
+    sequences: dict,
+    min_support: float,
+    test_fraction: float = 0.2,
+    seed: int = 42,
+    min_confidence: float = 0.0,
+    top_k: int = 3,
+    max_length: int | None = None,
+    exclude_observed: bool = True,
+) -> dict:
+    """split_by_doc, then evaluate_split. See evaluate_split for the result."""
+    train, test = split_by_doc(sequences, test_fraction, seed)
+    return evaluate_split(
+        train,
+        test,
+        min_support,
+        min_confidence=min_confidence,
+        top_k=top_k,
+        max_length=max_length,
+        exclude_observed=exclude_observed,
+    )
+
+
+# --- helpers ------------------------------------------------------------------
+
+
+def _clean_sequence(sequence) -> list[frozenset[str]]:
+    """Itemsets as frozensets (fast subset checks), with empty ones removed."""
+    itemsets = []
+    for itemset in sequence:
+        if itemset:
+            itemsets.append(frozenset(itemset))
+    return itemsets
+
+
+def _items_in(sequence) -> set[str]:
+    items = set()
+    for itemset in sequence:
+        items.update(itemset)
+    return items
+
+
+def _best_rule_per_offense(observed, rules, already_seen: set[str]) -> dict:
+    """For each offense some fired rule predicts, the strongest such rule."""
+    best_rule = {}
+    for rule in rules:
+        if not sequence_contains(observed, rule.antecedent):
+            continue
+        for offense in _items_in(rule.consequent):
+            if offense in already_seen:
+                continue
+            current = best_rule.get(offense)
+            if current is None or _rule_rank(rule) < _rule_rank(current):
+                best_rule[offense] = rule
+    return best_rule
+
+
