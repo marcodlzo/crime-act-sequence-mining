@@ -323,3 +323,134 @@ def four_sequence_rules():
     return generate_rules(gsp(FOUR_SEQUENCES, min_support=0.5))
 
 
+def test_predict_after_a(four_sequence_rules):
+    # Rules with X = <{A}>: A => B (.75), A => C (.5), A => C,B (.5).
+    # B's best rule has .75, C's best has .5.
+    predictions = predict_next([{"A"}], four_sequence_rules, top_k=3)
+    assert [p.offense for p in predictions] == ["B", "C"]
+    assert [p.score for p in predictions] == [0.75, 0.5]
+    assert [p.source for p in predictions] == ["rule", "rule"]
+
+
+def test_predict_respects_top_k(four_sequence_rules):
+    predictions = predict_next([{"A"}], four_sequence_rules, top_k=1)
+    assert [p.offense for p in predictions] == ["B"]
+
+
+def test_predict_skips_offenses_already_seen_and_reports_the_rule(four_sequence_rules):
+    # After A then C, the rules A,C => B and C => B both say B with
+    # confidence 1. C itself is already seen, so it is not suggested again.
+    predictions = predict_next([{"A"}, {"C"}], four_sequence_rules, top_k=3)
+    assert [p.offense for p in predictions] == ["B"]
+    assert predictions[0].score == 1.0
+    assert predictions[0].rule.antecedent == A_C
+
+
+def test_predict_can_keep_offenses_already_seen(four_sequence_rules):
+    predictions = predict_next([{"A"}, {"C"}], four_sequence_rules, top_k=3, exclude_observed=False)
+    assert [p.offense for p in predictions] == ["B", "C"]
+
+
+def test_predict_returns_nothing_when_no_rule_fires(four_sequence_rules):
+    assert predict_next([{"D"}], four_sequence_rules, top_k=3) == []
+
+
+def test_predict_fills_empty_slots_from_the_fallback_list(four_sequence_rules):
+    # C => B fires. Then the fallback list adds A; B is already predicted
+    # and C was already seen.
+    predictions = predict_next([{"C"}], four_sequence_rules, top_k=3, fallback=["A", "B", "C"])
+    assert [p.offense for p in predictions] == ["B", "A"]
+    assert [p.source for p in predictions] == ["rule", "baseline"]
+    assert predictions[1].rule is None
+
+
+def test_most_frequent_offenses_ranks_by_support_then_name():
+    # A and B are in all 4 sequences, C in 2.
+    assert most_frequent_offenses(FOUR_SEQUENCES) == ["A", "B", "C"]
+
+
+# --- evaluation -----------------------------------------------------------------
+
+
+def test_hit_at_k():
+    assert hit_at_k(["A", "B"], {"B"}, k=2) == 1.0
+    assert hit_at_k(["A", "B"], {"B"}, k=1) == 0.0
+
+
+def test_precision_at_k_divides_by_k_even_with_fewer_predictions():
+    assert precision_at_k(["B"], {"B"}, k=2) == 0.5
+    assert precision_at_k(["A", "B", "C"], {"B", "C"}, k=3) == pytest.approx(2 / 3)
+    assert precision_at_k([], {"A"}, k=3) == 0.0
+
+
+def test_split_by_doc_keeps_each_decision_on_one_side():
+    sequences = {f"GR_{i:03d}": [{"A"}, {"B"}] for i in range(10)}
+    train, test = split_by_doc(sequences, test_fraction=0.2, seed=7)
+    assert len(test) == 2
+    assert len(train) == 8
+    assert set(train).isdisjoint(test)
+    assert set(train) | set(test) == set(sequences)
+
+
+def test_split_by_doc_is_repeatable_with_the_same_seed():
+    sequences = {f"GR_{i:03d}": [{"A"}, {"B"}] for i in range(10)}
+    assert split_by_doc(sequences, 0.3, seed=1) == split_by_doc(sequences, 0.3, seed=1)
+
+
+def test_split_by_doc_puts_at_least_one_decision_on_each_side():
+    sequences = {"a": [{"A"}, {"B"}], "b": [{"A"}, {"B"}], "c": [{"A"}, {"B"}]}
+    train, test = split_by_doc(sequences, test_fraction=0.1, seed=0)
+    assert len(test) == 1
+    assert len(train) == 2
+
+
+def test_evaluate_split_by_hand():
+    # Mined on FOUR_SEQUENCES only, min_support .5, top_k 1.
+    # Baseline ranking from train: A, B, C.
+    #   T1 <{C},{B}>: seen C, hidden B. Rules: C => B, so B: hit.
+    #                 Baseline: A (C excluded): miss. Fallback: B: hit.
+    #   T2 <{A},{C}>: seen A, hidden C. Rules: B (.75): miss.
+    #                 Baseline: B: miss. Fallback: B: miss.
+    #   T3 <{D},{A}>: seen D, hidden A. No rule fires: miss.
+    #                 Baseline: A: hit. Fallback: A: hit.
+    #   T4 <{A,B}>:   one sentence only, nothing to predict from: skipped.
+    train = {f"S{i}": sequence for i, sequence in enumerate(FOUR_SEQUENCES, start=1)}
+    test = {
+        "T1": [{"C"}, {"B"}],
+        "T2": [{"A"}, {"C"}],
+        "T3": [{"D"}, {"A"}],
+        "T4": [{"A", "B"}],
+    }
+    result = evaluate_split(train, test, min_support=0.5, top_k=1)
+    assert result["n_train"] == 4
+    assert result["n_test"] == 4
+    assert result["n_evaluated"] == 3
+    assert result["n_skipped"] == 1
+    assert result["n_rules"] == 5
+    assert result["coverage"] == pytest.approx(2 / 3)
+    assert result["rules"] == {"hit_rate": pytest.approx(1 / 3), "precision": pytest.approx(1 / 3)}
+    assert result["rules_with_fallback"] == {
+        "hit_rate": pytest.approx(2 / 3),
+        "precision": pytest.approx(2 / 3),
+    }
+    assert result["baseline"] == {"hit_rate": pytest.approx(1 / 3), "precision": pytest.approx(1 / 3)}
+
+
+def test_evaluate_split_with_nothing_to_evaluate_gives_nan():
+    train = {"S1": [{"A"}, {"B"}], "S2": [{"A"}, {"B"}]}
+    result = evaluate_split(train, {"T1": [{"A", "B"}]}, min_support=0.5)
+    assert result["n_evaluated"] == 0
+    assert math.isnan(result["rules"]["hit_rate"])
+
+
+def test_evaluate_splits_mines_and_scores():
+    sequences = {}
+    for i in range(20):
+        sequences[f"GR_{i:03d}"] = FOUR_SEQUENCES[i % 4]
+    result = evaluate(sequences, min_support=0.3, test_fraction=0.25, seed=3, top_k=2)
+    assert result["n_train"] == 15
+    assert result["n_test"] == 5
+    assert len(result["test_doc_ids"]) == 5
+    for method in ("rules", "rules_with_fallback", "baseline"):
+        assert 0.0 <= result[method]["hit_rate"] <= 1.0
+        assert 0.0 <= result[method]["precision"] <= 1.0
