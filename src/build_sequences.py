@@ -76,3 +76,87 @@ def build_sequences(matches: pd.DataFrame, min_distinct: int = MIN_DISTINCT_OFFE
     return table_to_sequences(build_sequence_table(matches, min_distinct))
 
 
+def write_sequence_db(table: pd.DataFrame, path) -> None:
+    """Save a sequence table as CSV with the header doc_id,sentence_index,label."""
+    _check_columns(table)
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    table[COLUMNS].to_csv(path, index=False, encoding="utf-8")
+
+
+def read_sequence_db(path) -> pd.DataFrame:
+    """Read a sequence database CSV written by write_sequence_db.
+
+    doc_id is read as text so docket-style ids such as "00123" keep their
+    leading zeros, and labels such as "NA" are not mistaken for missing values.
+    """
+    table = pd.read_csv(
+        path,
+        dtype={"doc_id": str, "label": str},
+        keep_default_na=False,
+        encoding="utf-8",
+    )
+    _check_columns(table)
+    table["sentence_index"] = table["sentence_index"].astype(int)
+    return table[COLUMNS]
+
+
+# --- helpers ---------------------------------------------------------------
+
+
+def _check_columns(table: pd.DataFrame) -> None:
+    missing = [column for column in COLUMNS if column not in table.columns]
+    if missing:
+        raise ValueError(f"missing column(s): {', '.join(missing)}; expected {COLUMNS}")
+
+
+def _clean_matches(matches: pd.DataFrame) -> pd.DataFrame:
+    """Keep only the three columns, with consistent types and no blank labels."""
+    _check_columns(matches)
+    clean = matches[COLUMNS].dropna(subset=["label"]).copy()
+    clean["label"] = clean["label"].astype(str).str.strip()
+    clean = clean[clean["label"] != ""]
+    clean["doc_id"] = clean["doc_id"].astype(str)
+    clean["sentence_index"] = clean["sentence_index"].astype(int)
+    return clean
+
+
+def _sentence_itemsets(doc_rows: pd.DataFrame) -> list[tuple[int, frozenset[str]]]:
+    """One (sentence_index, labels) pair per sentence, in sentence order."""
+    itemsets = []
+    for sentence_index, sentence_rows in doc_rows.groupby("sentence_index", sort=True):
+        itemsets.append((int(sentence_index), frozenset(sentence_rows["label"])))
+    return itemsets
+
+
+def _drop_consecutive_repeats(
+    itemsets: list[tuple[int, frozenset[str]]],
+) -> list[tuple[int, frozenset[str]]]:
+    """Remove each label that was already in the previous sentence.
+
+    We compare with the previous sentence as written, not with what is left
+    of it after trimming. So for A / A,B / A the second and third mentions of
+    A are one continuous mention, and the result is {A}, {B}. A sentence that
+    loses all its labels this way is dropped.
+    """
+    kept = []
+    previous_labels = frozenset()
+    for sentence_index, labels in itemsets:
+        new_labels = labels - previous_labels
+        if new_labels:
+            kept.append((sentence_index, new_labels))
+        previous_labels = labels
+    return kept
+
+
+def _count_distinct_offenses(itemsets: list[tuple[int, frozenset[str]]]) -> int:
+    distinct = set()
+    for _, labels in itemsets:
+        distinct.update(labels)
+    return len(distinct)
+
+
+def _rows_to_table(rows: list[tuple[str, int, str]]) -> pd.DataFrame:
+    table = pd.DataFrame(rows, columns=COLUMNS)
+    table["sentence_index"] = table["sentence_index"].astype(int)
+    return table
