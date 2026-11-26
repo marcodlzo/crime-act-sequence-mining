@@ -1,0 +1,26 @@
+.venv/
+__pycache__/
+.pytest_cache/
+
+# Kept off GitHub at the project owner's request.
+*.md
+CSE 15 FINAL PROJECT GUIDELINES 26-27.pdf
+.claude/
+
+# Cached copies of the 2,515 decisions (114 MB). data/raw/decision_index.csv
+# lists their URLs; src/collect_all.py downloads them again.
+data/raw/decisions/
+data/raw/*_log.txt
+
+# Lawphil is run by a private foundation; the study uses the Supreme Court E-Library only.
+data/samples/lawphil_*.html
+
+# The program's answers to the hand-check sheets. Kept out until the team has
+# filled in the sheets, so the checks stay blind.
+labeling/*_key.csv
+
+# Older output, replaced by offense_rules_group.csv and offense_rules_offense.csv.
+results/offense_rules.csv
+
+# A teammate's own lexicon, kept locally for comparison.
+wilian/
