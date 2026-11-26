@@ -212,3 +212,28 @@ ACTS = {
 }
 
 
+def build_act_lexicon():
+    rows = [
+        {"alias": alias, "label": label, "category": category, "source": SOURCE}
+        for label, (category, aliases) in ACTS.items()
+        for alias in aliases
+    ]
+    acts = pd.DataFrame(rows)
+    repeated = acts.loc[acts["alias"].duplicated(), "alias"].tolist()
+    if repeated:
+        raise ValueError(f"These act aliases appear more than once: {repeated}")
+    acts["ngram_len"] = acts["alias"].map(lambda alias: len(tokenize(alias)))
+    return acts[COLUMNS]
+
+
+def main():
+    acts = build_act_lexicon()
+    ACTS_PATH.parent.mkdir(parents=True, exist_ok=True)
+    acts.to_csv(ACTS_PATH, index=False)
+    print(f"{len(acts)} act aliases, {acts['label'].nunique()} acts, longest {acts['ngram_len'].max()} words")
+    print(acts.groupby("category")["label"].nunique().to_string())
+    print(f"\nSaved to {ACTS_PATH}")
+
+
+if __name__ == "__main__":
+    main()
