@@ -50,3 +50,165 @@ PROPERTY_OBJECTS = [
 ]
 DWELLINGS = ["house", "room", "home", "store", "residence", "compound", "yard"]
 
+# label -> (category, aliases)
+ACTS = {
+    # Before the crime
+    "DRINKING": ("before the crime", [
+        "drinking session", "drinking spree", "had a drinking", "were drinking", "was drinking",
+        "drinking liquor", "drinking gin", "drinking beer", "drinking tuba", "drank", "was drunk", "were drunk",
+        "intoxicated",
+    ]),
+    "ARGUMENT": ("before the crime", [
+        "an argument ensued", "argument ensued", "heated argument", "had an argument", "had a heated argument",
+        "quarrel", "quarreled", "quarrelled", "quarreling", "altercation", "had a fight", "a fight ensued",
+        "commotion", "heated exchange",
+    ]),
+    "ARMED": ("before the crime", combine(["armed with a", "armed with an", "carrying a"],
+                                          ["gun", "knife", "bolo", "pistol", "firearm", "handgun", "ice pick",
+                                           "kitchen knife", "revolver"])),
+    # Violence
+    # The base forms "stab" and "hack" are left out: in "stab wounds" and
+    # "hack wounds" they describe injuries found later, not the act.
+    "STABBING": ("violence", ["stabbed", "stabbing"]),
+    "HACKING": ("violence", ["hacked", "hacking"]),
+    "SHOOTING": ("violence", [
+        "shot", "shoot", "shoots", "shooting", "fired at", "fired his gun", "fired a gun", "fired the gun",
+        "fired his firearm", "gunned down",
+    ]),
+    "HITTING": ("violence", combine(["hit", "struck", "clubbed", "bludgeoned"], PRONOUNS)
+                + ["hit his head", "hit her head", "struck his head", "struck her head"]),
+    "MAULING": ("violence", [
+        "punched", "punching", "boxed", "mauled", "mauling", "kicked", "kicking", "beat him", "beat her",
+        "beat them", "beaten", "fistfight", "fist fight",
+    ]),
+    "STRANGLING": ("violence", ["strangled", "strangling", "strangulation", "choked", "choking"]),
+    # Sexual acts
+    "UNDRESSING": ("sexual", [
+        "removed her", "took off her", "pulled down her", "removed his pants", "removed his shorts",
+        "removed his underwear", "pulled down his", "undressed", "undress her", "lying naked", "naked",
+    ]),
+    "SEXUAL_ASSAULT": ("sexual", [
+        "inserted his penis", "insert his penis", "inserting his penis", "inserted his finger",
+        "inserted his fingers", "inserting his finger", "inserting his fingers", "had carnal knowledge",
+        "carnal knowledge of", "had sexual intercourse", "sexual intercourse with", "raped", "raped her",
+        "mounted her", "went on top of her", "on top of her",
+    ]),
+    "LASCIVIOUS_ACT": ("sexual", [
+        "kissed", "kissing", "fondled", "fondling", "mashed her breasts", "touched her breast",
+        "touched her breasts", "touched her vagina", "touched her private", "touched my breast",
+        "touched her thighs", "licked",
+    ]),
+    "PREGNANCY": ("sexual", ["pregnant", "gave birth"]),
+    # Property
+    "TAKING_PROPERTY": ("property", combine(["took", "grabbed", "snatched"], POSSESSIVES + [""], PROPERTY_OBJECTS)
+                        + ["snatched", "snatching", "divested", "carted away", "took away", "stole"]),
+    "DECLARING_HOLDUP": ("property", [
+        "declared a hold up", "announced a hold up", "this is a hold up", "hold up", "holdup",
+    ]),
+    "ENTERING_DWELLING": ("property", combine(["entered", "barged into", "broke into"], POSSESSIVES, DWELLINGS)
+                          + ["forcibly entered", "barged into", "broke into", "destroyed the door",
+                             "forced open"]),
+    # Coercion and restraint
+    "THREATENING_WITH_WEAPON": ("coercion", combine(["pointed", "poked", "aimed"], ["a", "his", "the"],
+                                                    ["gun", "knife", "bolo", "firearm", "pistol", "ice pick"])
+                                + ["at gunpoint", "at knifepoint", "holding a knife"]),
+    "THREATENING": ("coercion", [
+        "threatened to kill", "threatened her", "threatened him", "threatened them", "threatened the victim",
+        "threatening her", "threatening him", "threatened",
+    ]),
+    "RESTRAINING": ("coercion", [
+        "tied his hands", "tied her hands", "tied him", "tied her", "hogtied", "blindfolded", "gagged",
+        "covered her mouth", "covered his mouth", "dragged", "dragging", "held her hands", "pinned her",
+        "pulled her hair",
+    ]),
+    "ABDUCTING": ("coercion", [
+        "abducted", "forced her to board", "forced him to board", "forcibly took her", "held captive",
+        "held hostage", "forced her inside", "forced him inside",
+    ]),
+    "DEMANDING_RANSOM": ("coercion", ["demanded ransom", "ransom money", "asked for ransom", "ransom demand"]),
+    # Deception and money
+    "DECEIVING": ("deception", [
+        "misrepresented", "misrepresenting", "falsely represented", "falsely pretended", "represented herself as",
+        "represented himself as", "representing herself as", "representing himself as", "representing that",
+        "pretended to be", "pretending to be", "posing as", "posed as", "false pretenses", "false pretences",
+    ]),
+    "PROMISING": ("deception", [
+        "promised", "assured them", "assured her", "assured him", "offered them jobs", "offered jobs",
+        "offered her a job", "offered him a job", "offered them work", "job offer", "promise of employment",
+    ]),
+    "MONEY_RECEIVED": ("deception", combine(["received", "collected"], ["the"], ["amount", "payment", "payments"])
+                       + ["received payments", "received the sum", "placement fee", "placement fees",
+                          "processing fee", "processing fees"]),
+    # Failing to give back money or property, or to deliver what was promised,
+    # such as the deployment abroad in illegal recruitment.
+    "FAILING_TO_RETURN": ("deception", [
+        "failed to return", "failed to deliver", "refused to return", "failed to remit", "failed to account",
+        "failed to pay", "never deployed", "were not deployed", "was not deployed", "failed to deploy",
+    ]),
+    "DEMANDING_RETURN": ("deception", ["despite demand", "despite demands", "demand letter", "formal demand"]),
+    "CHECK_DISHONORED": ("deception", [
+        "dishonored", "account closed", "insufficiency of funds", "insufficient funds", "drawn against insufficient",
+    ]),
+    # Drugs: the acts of the accused
+    "DRUG_SALE": ("drugs", [
+        "sold shabu", "sold marijuana", "selling shabu", "selling marijuana", "selling drugs",
+        "selling illegal drugs", "sold the sachet", "handed over the sachet", "handed the sachet",
+        "gave the sachet", "handed over a sachet", "handed him a sachet", "gave him a sachet",
+        "handed over a plastic sachet", "gave him the sachet", "handed him the sachet",
+    ]),
+    # After the crime
+    "VICTIM_DIED": ("after the crime", [
+        "died", "pronounced dead", "dead on arrival", "killed", "lifeless", "to death",
+    ]),
+    "VICTIM_UNCONSCIOUS": ("after the crime", ["lost consciousness", "fell unconscious", "passed out"]),
+    "FLEEING": ("after the crime", [
+        "fled", "ran away", "escaped", "left the scene", "sped away", "ran off", "hurriedly left",
+    ]),
+    "VICTIM_TREATED": ("after the crime", combine(["brought", "rushed", "taken"], ["to the", "to a"], ["hospital"])),
+    "REPORTING": ("after the crime", [
+        "reported the incident", "reported the matter", "reported to the police", "went to the police",
+        "went to the barangay", "filed a complaint", "sworn statement", "police blotter",
+        "recorded in the blotter", "entered in the blotter",
+    ]),
+    "SURRENDERING": ("after the crime", ["surrendered", "voluntarily surrendered", "turned himself in"]),
+    # Police procedure, kept apart so the analysis can leave it out
+    "TIP_RECEIVED": ("law enforcement", [
+        "confidential informant", "informant", "received a report", "received information", "received a tip",
+    ]),
+    "BUY_BUST": ("law enforcement", [
+        "buy bust team", "buy bust operation", "poseur buyer", "pre arranged signal", "prearranged signal",
+    ]),
+    "MARKED_MONEY": ("law enforcement", [
+        "marked money", "buy bust money", "handed the marked money", "gave the marked money",
+        "handed over the marked money",
+    ]),
+    "ARREST": ("law enforcement", ["arrested", "arresting", "apprehended", "placed under arrest", "nabbed"]),
+    "BODY_SEARCH": ("law enforcement", [
+        "frisked", "body search", "bodily search", "searched his body", "emptied his pockets",
+        "empty his pockets",
+    ]),
+    "MARKING_EVIDENCE": ("law enforcement", ["marked the", "were marked", "was marked", "placed his initials"]),
+    "INVENTORY": ("law enforcement", ["inventory", "photographed", "took photographs"]),
+    "EVIDENCE_TURNOVER": ("law enforcement", ["turned over", "turnover"]),
+    "LAB_EXAMINATION": ("law enforcement", [
+        "crime laboratory", "laboratory examination", "chemistry report", "tested positive", "forensic chemist",
+        "qualitative examination",
+    ]),
+    "MEDICAL_EXAMINATION": ("law enforcement", [
+        "autopsy", "post mortem", "medico legal", "medical examination", "physical examination",
+        "genital examination",
+    ]),
+    "IDENTIFICATION": ("law enforcement", [
+        "positively identified", "identified the accused", "police line up", "cartographic sketch",
+    ]),
+    # Phrases that contain an act word but describe an injury found later,
+    # usually in an autopsy or medical report. Matching them first, as the
+    # longest match, keeps "hacking" in "hacking wound" from being read as
+    # the act. The analysis leaves this category out.
+    "NOT_AN_ACT": (IGNORED_CATEGORY, [
+        "hacking wound", "hacking wounds", "stabbing wound", "stabbing wounds", "shooting wound",
+        "mauling injuries",
+    ]),
+}
+
+
