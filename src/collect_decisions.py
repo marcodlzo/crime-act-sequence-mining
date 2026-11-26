@@ -111,3 +111,110 @@ def list_criminal_decisions(year: int, month: int) -> list[dict]:
 
 # --------------------------------------------------------------- (b) download
 
+def doc_id(url: str) -> str:
+    match = re.search(r"/showdocs(?:friendly)?/\d+/(\d+)", url)
+    if not match:
+        raise ValueError(f"Not an E-Library decision URL: {url}")
+    return match.group(1)
+
+
+def download_decision(url: str, cache_dir: Path = CACHE_DIR) -> bytes:
+    """Return the raw HTML of one decision, downloading it only once.
+
+    We fetch the printer-friendly page: same decision text, but without the
+    site menus, so it is lighter on the server and easier to parse."""
+    path = Path(cache_dir) / f"elib_{doc_id(url)}.html"
+    if path.exists():
+        return path.read_bytes()
+    html = _polite_get(f"{BASE}/showdocsfriendly/1/{doc_id(url)}")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(html)  # raw bytes, so we can re-parse later without re-downloading
+    return html
+
+
+# -------------------------------------------------------------- (c) plain text
+
+def _clean(text: str) -> str:
+    # Collapse runs of spaces, tabs and non-breaking spaces into one space.
+    return re.sub(r"\s+", " ", text.replace("\xa0", " ")).strip()
+
+
+def _decision_body(soup: BeautifulSoup):
+    """Return the element that holds the decision text.
+
+    The text starts at the first <div align="justify"> after the case title.
+    Some decisions (often En Banc ones) continue in sibling justify divs, so
+    we keep the parent and only cut away the header before that first div
+    (division, docket number, title, ponente)."""
+    first = soup.find("div", align=re.compile(r"^justify$", re.I))
+    if first is None:
+        # Fail loudly: guessing on an unknown layout would quietly mix menus
+        # and footnotes into the text we mine.
+        raise ValueError("No E-Library decision body found in this page")
+    for node in list(first.previous_siblings):
+        node.extract()
+    return first.parent
+
+
+def _drop_footnotes(body) -> None:
+    """Footnotes come after the first <hr> inside the body. Remove the <hr>
+    and everything after it, at every nesting level up to the body.
+
+    Anything after the footnotes goes too: separate (concurring or
+    dissenting) opinions that the site appends to the same page, and the
+    site's own "Source: Supreme Court E-Library" footer. We want only the
+    majority decision, because it is the one that states the facts."""
+    hr = body.find("hr")
+    node = hr
+    while node is not None and node is not body:
+        for sibling in list(node.next_siblings):
+            sibling.extract()
+        node = node.parent
+    if hr is not None:
+        hr.decompose()
+    # The markers like [12] in the text point to those footnotes, so drop
+    # them too. Other <sup> tags are ordinals (24<sup>th</sup>): keep the text.
+    for sup in body.find_all("sup"):
+        if FOOTNOTE_MARK.match(sup.get_text()):
+            sup.decompose()
+        else:
+            sup.unwrap()
+
+
+def extract_paragraphs(html: bytes) -> list[Paragraph]:
+    """Decision body as paragraphs in reading order, footnotes removed.
+
+    Quoted blocks are kept but flagged, because they hold both things we
+    want (the Informations that name the offenses charged) and things we do
+    not (quoted provisions of law and passages from other cases)."""
+    soup = BeautifulSoup(html, "lxml")
+    body = _decision_body(soup)
+    _drop_footnotes(body)
+
+    # Names of victims and places are already hidden by the Court with a
+    # black box. Keep a neutral token so sentences still read correctly.
+    for span in body.find_all("span", style=re.compile(r"background-color:\s*rgb\(0,\s*0,\s*0\)")):
+        span.replace_with("[REDACTED]")
+
+    for quote in body.find_all("blockquote"):
+        quote.insert(0, QUOTE_ON)
+        quote.append(QUOTE_OFF)
+    for br in body.find_all("br"):
+        br.replace_with("\n")
+    for tag in body.find_all(BLOCK_TAGS):
+        tag.insert_before("\n")
+        tag.insert_after("\n")
+
+    paragraphs, depth = [], 0
+    for line in body.get_text().split("\n"):
+        quoted = depth > 0 or QUOTE_ON in line
+        depth = max(0, depth + line.count(QUOTE_ON) - line.count(QUOTE_OFF))
+        text = _clean(line.replace(QUOTE_ON, "").replace(QUOTE_OFF, ""))
+        if text:
+            paragraphs.append(Paragraph(text, quoted))
+    return paragraphs
+
+
+def extract_text(html: bytes, keep_quotes: bool = True) -> str:
+    """Plain text, one paragraph per line, footnotes removed."""
+    return "\n".join(p.text for p in extract_paragraphs(html) if keep_quotes or not p.quoted)
