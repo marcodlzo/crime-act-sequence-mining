@@ -89,3 +89,10 @@ def test_a_real_decision_also_reports_its_actual_verdict(analyzer):
 
     assert result["verdict"]["final_offenses"] == ["MURDER"]
     assert result["verdict"]["final_group"] == "killing"
+
+
+def test_each_act_points_to_the_words_that_matched_it(analyzer):
+    step = analyzer.analyze(paragraphs_from_text(STORY))["sequence"][0]
+    start, end = step["acts"][0]["span"]
+
+    assert step["sentence"][start:end] == "stabbed"

@@ -31,17 +31,23 @@ class DecisionAnalyzer:
         self.offense_matcher, self.act_matcher, self.act_categories = matchers or load_matchers()
 
     def act_steps(self, paragraphs):
-        """Each sentence that adds an act, with the new acts and their categories."""
+        """Each sentence that adds an act, with the new acts, their categories,
+        and the characters of the sentence that matched each one first."""
         sentences = [s for paragraph in narrative_paragraphs(paragraphs) for s in split_sentences(paragraph.text)]
         steps, previous = [], set()
         for index, sentence in enumerate(sentences):
-            acts = [a for a in self.act_matcher.labels(sentence) if self.act_categories.get(a) not in self.excluded]
+            spans = {}
+            for match in self.act_matcher.find(sentence):
+                if self.act_categories.get(match["label"]) not in self.excluded:
+                    spans.setdefault(match["label"], [match["char_start"], match["char_end"]])
+            acts = list(spans)
             new = [act for act in acts if act not in previous]
             if acts:
                 previous = set(acts)
             if new:
                 steps.append({"sentence_index": index, "sentence": sentence,
-                              "acts": [{"label": act, "category": self.act_categories[act]} for act in new]})
+                              "acts": [{"label": act, "category": self.act_categories[act], "span": spans[act]}
+                                       for act in new]})
         return steps, len(sentences)
 
     @staticmethod
