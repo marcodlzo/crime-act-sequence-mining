@@ -472,3 +472,171 @@ def _best_rule_per_offense(observed, rules, already_seen: set[str]) -> dict:
     return best_rule
 
 
+def _fill_from_fallback(predictions: list, fallback: list[str], already_seen: set[str], top_k: int) -> None:
+    taken = set()
+    for prediction in predictions:
+        taken.add(prediction.offense)
+    for offense in fallback:
+        if len(predictions) >= top_k:
+            break
+        if offense in taken or offense in already_seen:
+            continue
+        predictions.append(Prediction(offense, "baseline"))
+        taken.add(offense)
+
+
+def _score(predictions: list[Prediction], hidden: set[str], k: int) -> tuple[float, float]:
+    offenses = []
+    for prediction in predictions:
+        offenses.append(prediction.offense)
+    return hit_at_k(offenses, hidden, k), precision_at_k(offenses, hidden, k)
+
+
+def _average_scores(scores: list[tuple[float, float]]) -> dict[str, float]:
+    if not scores:
+        return {"hit_rate": math.nan, "precision": math.nan}
+    total_hits = 0.0
+    total_precision = 0.0
+    for hit, precision in scores:
+        total_hits += hit
+        total_precision += precision
+    return {"hit_rate": total_hits / len(scores), "precision": total_precision / len(scores)}
+
+
+def _safe_share(part: int, whole: int) -> float:
+    if whole == 0:
+        return math.nan
+    return part / whole
+
+
+def _rule_rank(rule: SequentialRule):
+    # Highest confidence first, then lift, then support. The patterns break
+    # the remaining ties so the order is the same on every run.
+    return (-rule.confidence, -rule.lift, -rule.support, rule.antecedent, rule.consequent)
+
+
+def _check_fraction(value: float, name: str) -> None:
+    if not 0 < value <= 1:
+        raise ValueError(f"{name} must be a fraction in (0, 1], got {value}")
+
+
+def _min_count(min_support: float, number_of_sequences: int) -> int:
+    """Smallest number of sequences that reaches min_support.
+
+    The small tolerance stops 0.3 * 10 = 3.0000000000000004 from asking for 4.
+    """
+    return max(1, math.ceil(min_support * number_of_sequences - EPSILON))
+
+
+def _pattern_length(pattern: Pattern) -> int:
+    total = 0
+    for itemset in pattern:
+        total += len(itemset)
+    return total
+
+
+def _sort_key(pattern: Pattern):
+    return (_pattern_length(pattern), pattern)
+
+
+def _frequent_items(database, min_count: int) -> dict[Pattern, int]:
+    """Frequent 1-item patterns. A sequence counts once per item."""
+    counts = {}
+    for sequence in database:
+        items_in_sequence = set()
+        for itemset in sequence:
+            items_in_sequence.update(itemset)
+        for item in items_in_sequence:
+            counts[item] = counts.get(item, 0) + 1
+    frequent = {}
+    for item, count in counts.items():
+        if count >= min_count:
+            frequent[((item,),)] = count
+    return frequent
+
+
+def _level_two_candidates(frequent_items: set) -> set:
+    items = sorted(pattern[0][0] for pattern in frequent_items)
+    candidates = set()
+    for x in items:
+        for y in items:
+            # x in one sentence, y in a later one (x == y is allowed because
+            # an offense can come back after a different one).
+            candidates.add(((x,), (y,)))
+            if x < y:
+                # x and y in the same sentence.
+                candidates.add(((x, y),))
+    return candidates
+
+
+def _drop_first_item(pattern: Pattern) -> Pattern:
+    first_itemset = pattern[0]
+    if len(first_itemset) == 1:
+        return pattern[1:]
+    return (first_itemset[1:],) + pattern[1:]
+
+
+def _drop_last_item(pattern: Pattern) -> Pattern:
+    last_itemset = pattern[-1]
+    if len(last_itemset) == 1:
+        return pattern[:-1]
+    return pattern[:-1] + (last_itemset[:-1],)
+
+
+def _one_item_removed(pattern: Pattern) -> list[Pattern]:
+    """Every pattern obtained by deleting exactly one item."""
+    smaller_patterns = []
+    for i, itemset in enumerate(pattern):
+        for j in range(len(itemset)):
+            shorter_itemset = itemset[:j] + itemset[j + 1 :]
+            if shorter_itemset:
+                smaller = pattern[:i] + (shorter_itemset,) + pattern[i + 1 :]
+            else:
+                smaller = pattern[:i] + pattern[i + 1 :]
+            smaller_patterns.append(smaller)
+    return smaller_patterns
+
+
+def _all_subsequences_frequent(candidate: Pattern, frequent_previous: set) -> bool:
+    """Apriori pruning: a pattern with an infrequent part cannot be frequent.
+
+    The GSP paper checks only "contiguous" subsequences because it supports a
+    maximum gap between sentences. We use no gap limit, so every subsequence
+    of a frequent pattern is frequent, and checking all one-item deletions is
+    both safe and a stronger filter.
+    """
+    for smaller in _one_item_removed(candidate):
+        if smaller not in frequent_previous:
+            return False
+    return True
+
+
+def _keep_frequent(candidates: set, database, min_count: int) -> dict[Pattern, int]:
+    level = {}
+    for candidate in candidates:
+        count = _count_containing(candidate, database)
+        if count >= min_count:
+            level[candidate] = count
+    return level
+
+
+def _as_sequence_list(sequences) -> list[list[frozenset[str]]]:
+    """Accept a list of sequences or a {doc_id: sequence} dict.
+
+    Iterating a dict gives its keys, so without this check a dict of
+    sequences would silently be mined as a list of doc ids.
+    """
+    if isinstance(sequences, dict):
+        sequences = sequences.values()
+    database = []
+    for sequence in sequences:
+        database.append(_clean_sequence(sequence))
+    return database
+
+
+def _count_containing(pattern, database) -> int:
+    count = 0
+    for sequence in database:
+        if sequence_contains(sequence, pattern):
+            count += 1
+    return count
