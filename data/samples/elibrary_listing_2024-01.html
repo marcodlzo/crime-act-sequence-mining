@@ -1,0 +1,887 @@
+ 
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" dir="ltr" lang="en-US">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <title>Show Document for Decisions / Signed Resolutions - Supreme Court E-Library</title>
+    <link rel="stylesheet" href="https://elibrary.judiciary.gov.ph/assets/css/style.css" type="text/css" media="screen" />
+    <link rel="alternate" type="application/rss+xml" title="RSS Feed" href="feed/" />
+    <link rel="pingback" href="xmlrpc.php" />
+    <link rel="shortcut icon" href="https://elibrary.judiciary.gov.ph/assets/images/favicon.ico"/>
+    <script type="text/javascript" src="https://elibrary.judiciary.gov.ph/assets/js/jquery.js"></script>
+    <script type="text/javascript" src="https://elibrary.judiciary.gov.ph/assets/js/superfish.min.js"></script>
+    <script type="text/javascript" src="https://elibrary.judiciary.gov.ph/assets/js/supersubs.js"></script>
+    <script type="text/javascript" src="https://elibrary.judiciary.gov.ph/assets/js/cookies.js"></script>
+    <script type="text/javascript" src="https://elibrary.judiciary.gov.ph/assets/js/fontResizer.js"></script>
+    <script type="text/javascript" src="https://elibrary.judiciary.gov.ph/assets/js/theme.js"></script>
+    <script type="text/javascript" src="https://elibrary.judiciary.gov.ph/assets/js/section_menu.js"></script>
+
+    <!-- START DataTable -->
+
+        <!-- START LOAD SCRIPTS -->
+        
+        <!-- ✅ load jQuery ✅ -->
+        <!-- <script type="text/javascript" src="https://elibrary.judiciary.gov.ph/assets/js/jquery-3.7.1.min.js"></script> -->
+        <link rel="stylesheet" href="https://elibrary.judiciary.gov.ph/assets/DataTables/datatables.css" type="text/css" media="screen" />
+        <!-- ✅ load DataTables ✅ -->
+        <script type="text/javascript" src="https://elibrary.judiciary.gov.ph/assets/DataTables/datatables.js"></script>
+
+        <!-- END LOAD SCRIPTS -->
+    
+        <!-- START RA -->
+        <script>
+            jQuery( function ($) {
+                $('#ra').DataTable({
+                    // Options go here
+                    "processing": true,
+                    //"stateSave": true,
+                    "serverSide": true,
+                    "order":[],
+                    "pagingType": "full_numbers",
+                    "ajax": {
+                        url: "https://elibrary.judiciary.gov.ph/republic_acts/fetch_ra",
+                        type: "POST",
+                        data:{  'csrf_test_name' : '5e5be6c6fe53d296e44f71ae3e3919d3' },
+                    },
+                    "columnDefs":[{
+                        "targets":[0, 2],
+                        "orderable":false,
+                        /*'targets': [2,],    // this will invoke the below function on all cells
+                        'createdCell': function(td, cellData, rowData, row, col) {
+                            // this will give each cell an ID
+                            $(td).attr('id', 'cms_default_document_title');
+                        },*/
+                    },],
+                });
+            });
+        </script>
+        <!-- END RA -->
+
+             <!-- START PHILREP -->
+        <script>
+            jQuery( function ($) {
+                $('#volumes').DataTable({
+                    "pagingType": "full_numbers",
+                    "order":[[0], "desc"],
+                    "columnDefs":[
+                        {
+							//Targets column 2 (Files column) and prevents from being
+							//orderable
+                            "targets":[2],
+                            "orderable":false,
+                        },
+                        {
+                            // Target column 1 and tells DataTables to order column 1
+							//using data from Column0
+                            "targets": [1],
+                            "orderData": [0],
+                        },
+						
+						{
+							//Hides column 0 and prevents it from being searchable.
+							target: [0],
+							visible: false,
+							searchable: false,
+						},
+                    ],
+                });
+            });
+        </script>
+
+        <!-- START CASE INDEX -->
+        <script>
+            jQuery( function ($) {
+                $('#caseindex').DataTable({
+                    "pagingType": "full_numbers",
+                    "order":[],
+                    "columnDefs":[{
+                        "targets":[0,1],
+                        "orderable":false,
+                    },],
+                });
+            });
+        </script>
+        <!-- END CASEINDEX -->
+
+        <!-- START LAWYERS LIST -->
+        <script>
+            jQuery( function ($) {
+                $('#lawlist').DataTable({
+                    // INITIALIZATION OPTIONS GO HERE.
+                    "processing": true,
+                    //"stateSave": true,
+                    "serverSide": true,
+                    // ORDERING IS ENABLED BUT THERE IS NO DEFAULT ORDER.
+                    "order":[],
+                    "pagingType": "full_numbers",
+                    "ajax": {
+                        url: "https://elibrary.judiciary.gov.ph/lawyers_list/fetch_lawlist",
+                        type: "POST",
+                        data:{  'csrf_test_name' : '5e5be6c6fe53d296e44f71ae3e3919d3' },
+                    },
+                    "columnDefs":[{
+                        // "targets" ARE THE TABLE COLUMNS THAT ARE TO BE INITIALIZED.
+                        // STARTING WITH 0 AS THE FIRST COLUMN. HERE, TARGETED COLUMNS ARE
+                        // 2, 3, 4.
+                        "targets":[2, 3, 4],
+                        // TARGETED COLUMNS ARE NOT ORDERABLE.
+                        "orderable":false,
+                        /*'targets': [2,],    // this will invoke the below function on all cells
+                        'createdCell': function(td, cellData, rowData, row, col) {
+                            // this will give each cell an ID
+                            $(td).attr('id', 'cms_default_document_title');
+                        },*/
+                    },],
+                });
+            });
+        </script>
+        <!-- END LAWYERS LIST -->
+
+        <!-- START DataTables STYLES -->
+    
+        <!-- START REPUBLIC ACTS STYLES-->
+        <style>
+            table#ra {
+                font-family: calibri, candara, segoe, segoe ui, optima, arial;
+                font-size: 1.25em;
+                font-weight: bold;
+            }
+            td#cms_default_document_title {
+                text-align: justify;
+            }
+        
+            td#cms_default_document_title:after {
+                content: "";
+                display: inline-block;
+                width: 100%;
+            }
+        </style>
+        <!-- END REPUBLIC ACTS START STYLES -->
+
+        <!-- START PHILREP STYLES -->
+        <style>
+            table#volumes {
+                font-family: calibri, candara, segoe, segoe ui, optima, arial;
+                font-size: 1.25em;
+                font-weight: bold;
+            }
+        </style>
+        <!-- END PHILREP STYLES -->
+
+        <!-- START CASEINDEX STYLES -->
+        <style>
+            table#caseindex {
+                font-family: calibri, candara, segoe, segoe ui, optima, arial;
+                font-size: 1.25em;
+                font-weight: bold;
+            }
+        </style>
+        <!-- END CASEINDEX STYLES -->
+
+        <!-- START LAWYERS LIST STYLES -->
+        <style>
+            table#lawlist {
+                font-family: calibri, candara, segoe, segoe ui, optima, arial;
+                font-size: 1.2em;
+            }
+            
+        </style>
+        <!-- END LAWYERS LIST STYLES -->
+
+        <!-- END DataTables STYLES -->
+    
+    <!-- END DataTable -->
+
+    <link rel="stylesheet" href="https://elibrary.judiciary.gov.ph/assets/css/mystyle.css" type="text/css" media="screen" />
+
+    
+    <meta name='robots' content='noindex,nofollow'/>
+    <!-- remove 04.29.19 for console search-->
+    <!-- <meta name='robots' content='noindex,nofollow' /> -->
+
+    <link rel='stylesheet' id='wp_sidebarlogin_css_styles-css'  href='https://elibrary.judiciary.gov.ph/assets/css/style_login.css?ver=3.3.1' type='text/css' media='all' />
+
+    <!-- Font Awesome CSS -->
+    <link rel="stylesheet" href="https://elibrary.judiciary.gov.ph/assets/css/all.css">
+    <!-- jquery confirm -->
+    <link rel="stylesheet" href="https://elibrary.judiciary.gov.ph/assets/css/jquery-confirm.min.css">
+    <!-- jconfirm modal custom theme -->
+    <style>
+        .jconfirm.jconfirm-custom .jconfirm-bg{
+            background-color: rgba(13,0,45,0.95);
+        }
+        .jconfirm.jconfirm-custom .jconfirm-box{
+            color: #ccc;
+            text-align: center;
+            background-color: transparent;
+        }
+
+        /* Exclamation animation start */
+        .jconfirm.jconfirm-custom.jconfirm-open .jconfirm-box .jconfirm-title-c .jconfirm-icon-c {
+            -webkit-transform: scale(1);
+            transform: scale(1);
+        }
+        .jconfirm.jconfirm-custom .jconfirm-box div.jconfirm-title-c .jconfirm-icon-c {
+            -webkit-transition: -webkit-transform .5s;
+            transition: -webkit-transform .5s;
+            transition: transform .5s;
+            transition: transform .5s,-webkit-transform .5s;
+            -webkit-transform: scale(0);
+            transform: scale(0);
+            display: block;
+            margin-right: 0;
+            margin-left: 0;
+            margin-bottom: 10px;
+            font-size: 69px;
+            color: #ccc;
+        }
+        /* Exclamation animation end */
+
+        .jconfirm.jconfirm-custom .jconfirm-box .jconfirm-buttons button{
+            font-size: 16px;
+            border-radius: 2px;
+            background: rgb(13,0,45);
+            text-shadow: none;
+            border: none;
+            color: #ccc;
+            padding: 10px;
+            min-width: 100px;
+        }
+        .jconfirm.jconfirm-custom .jconfirm-box .jconfirm-buttons button:hover{
+            background: #ccc;
+            color: rgb(13,0,45);
+        }
+        .jconfirm.jconfirm-custom .jconfirm-box .jconfirm-title-c{
+            font-family: Tahoma, Verdana, serif;
+            font-size: 24px;
+            font-weight: bold;
+        }
+        .jconfirm.jconfirm-custom .jconfirm-box .jconfirm-content{
+            font-family: Tahoma, Verdana, serif;
+            text-align: justify;
+            font-size: 18px;
+        }
+        /* Targets content list item */
+        .jconfirm.jconfirm-custom .jconfirm-box .jconfirm-content li{
+            margin: 20px;
+        }
+        .jconfirm.jconfirm-my-theme .jconfirm-box .jconfirm-content-pane{
+        }
+    </style>
+
+<!-- FOR DTSEARCH -->
+<!-- START -->
+    <META NAME="AddedReference" CONTENT="InsertedForFormBuilder" HREF="https://elibrary.judiciary.gov.ph/assets/searchform/dtSearch_help.html">
+    <META NAME="AddedReference" CONTENT="InsertedForFormBuilder" HREF="https://elibrary.judiciary.gov.ph/assets/searchform/dtSearch_pdfhelp.pdf">
+    <META NAME="AddedReference" CONTENT="InsertedForFormBuilder" HREF="https://elibrary.judiciary.gov.ph/assets/searchform/dtSearch_WebSearchForm.css">
+    <META NAME="AddedReference" CONTENT="InsertedForFormBuilder" HREF="https://elibrary.judiciary.gov.ph/assets/searchform/dtSearch_SearchResults.css">
+    <META NAME="AddedReference" CONTENT="InsertedForFormBuilder" HREF="https://elibrary.judiciary.gov.ph/assets/searchform/dtSearch_Utilities.js">
+    <META NAME="AddedReference" CONTENT="InsertedForFormBuilder" HREF="https://elibrary.judiciary.gov.ph/assets/searchform/dtSearch_SearchResults.js">
+    <META NAME="AddedReference" CONTENT="InsertedForFormBuilder" HREF="https://elibrary.judiciary.gov.ph/assets/searchform/dtSearch_WebSearchForm.js">
+<!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <!-- Bootstrap CSS -->
+    <!-- <link rel="stylesheet" href="https://elibrary.judiciary.gov.ph/searchforms/custom.css"> -->
+
+    <style type='text/css'>
+        body{
+            /*background-image:url(searchforms/images/bg-blue.jpg);*/
+            /*background-size: 100% auto;*/
+            background-position:center top;
+            background-color: #193C74;
+            background-repeat:no-repeat;
+            background-position:fixed;
+            /*font-family: "Trebuchet MS";*/
+            font-size:10px;
+            /*color:#FFFFFF;*/
+            margin:0px 0px 0px 0px;
+        }
+        .forms{
+            font-size:10px;
+            border:1px solid #000000;
+        }
+        #cont_left{
+            width: 250px;
+            height: 400px;
+            background-color: #fff;
+            margin-left: 3%;
+            margin-top: 12%;
+            position: relative;
+        }
+        #cont_main{
+            width: 900px;
+            height: 400px;
+            background-color: #fff;
+            top:153px;
+            left: 300px;
+            position: absolute;
+        }
+        table{
+            position: relative;
+            top: 3px;
+        }
+        #copyright{
+            position: fixed;
+            bottom:-1%;
+            right: 1%;
+            z-index: -10;
+        }
+        #bared{
+            position: fixed;
+            bottom:0px;
+            right: 0px;
+            z-index: -9;
+            background-color: #000;
+            width: 2000px;
+            height: 20px;
+            padding-bottom: 2px;
+            padding-right: 2px;
+        }
+        iframe{
+            display:block;
+        }
+        /*change font size from 60px to 40px*/
+        div#blog-line h1 a {font-family: Georgia, serif; font-size:40px;  color:#fff;} 
+
+        /*change font size from 40px to 14px, letter spacing from -2px to 1px*/
+        div#blog-line h1 {font:14px Arial, serif; padding:20px 0; margin:0; color:#fff; letter-spacing:1px;}
+    </style>
+    <script>
+        // this deletes the cookie when called
+        function Delete_Cookie( name, path, domain ) {
+        if ( Get_Cookie( name ) ) document.cookie = name + "=" +
+        ( ( path ) ? ";path=" + path : "") +
+        ( ( domain ) ? ";domain=" + domain : "" ) +
+        ";expires=Thu, 01-Jan-1970 00:00:01 GMT";
+        }
+    </script>
+<!-- FOR DTSEARCH -->
+<!-- END -->
+<script>
+
+</script>
+
+</head>
+<!-- <body onLoad="Delete_Cookie( name, path, domain )"> -->
+<body>
+
+<div id="outline">
+<div id="blog-line">
+    <!-- blog title and tag line -->
+    <h1><a href="https://elibrary.judiciary.gov.ph/">Supreme Court E-Library</a> <br /> Information At Your Fingertips</h1> 
+</div>
+
+<!-- page navigation -->
+<div id="nav" class="clearfix">
+    <ul class="sf-menu">
+        <!--Comment out to remove Home in the header
+        <li class="page_item "><a href="http://10.10.100.51">Home</a></li>-->
+        <li class="page_item page-item-11 current_page_item"><a href="https://elibrary.judiciary.gov.ph/">HOME</a></li>
+        <!-- <li class=""><a href="https://elibrary.judiciary.gov.ph/assets/images/memorabilia/2023 Bar Passers.pdf">2023 Bar Passers</a></li> -->
+        <!-- <li class="page_item page-item-92"><a href="https://elibrary.judiciary.gov.ph/secquestion/secquestion_main">REGISTER HERE</a></li> -->
+        <li class="page_item page-item-202"><a href="https://elibrary.judiciary.gov.ph/philippinereports">PHILIPPINE REPORTS E-BOOKS</a>
+        <li class="page_item page-item-202"><a href="https://elibrary.judiciary.gov.ph/republic_acts">REPUBLIC ACTS</a>
+        <li class="page_item page-item-202"><a href="https://elibrary.judiciary.gov.ph/supremecourtjustices/chiefjusticelist/">CHIEF JUSTICES</a> 
+   <!-- <li class="page_item page-item-202"><a href="https://elibrary.judiciary.gov.ph/supremecourtjustices/scjmain">JUDICIARY MEMORABILIA HALL</a> -->
+            <ul class="children">
+				 <!--<li class="page_item page-item-202"><a href="https://elibrary.judiciary.gov.ph/supremecourtjustices/incumbentjusticelist/">Incumbent Justices</a></li>-->
+				 <!--<li class="page_item page-item-202"><a href="https://elibrary.judiciary.gov.ph/supremecourtjustices/chiefjusticelist/">Chief Justices</a></li>-->
+                <!-- <li class="page_item page-item-202"><a href="https://elibrary.judiciary.gov.ph/supremecourtjustices/associatejusticelist">Associate Justices</a></li> -->
+            </ul> 
+        </li>
+        <li class="page_item page-item-94"><a href="https://elibrary.judiciary.gov.ph/advisory/newsandadvisories/">NEWS & ADVISORIES</a></li>
+        <!--<li class="page_item page-item-544"><a href="links/">Links</a></li>-->
+        <li class="page_item page-item-546"><a href="https://elibrary.judiciary.gov.ph/sitemap/sitemap_main">SITE MAP</a></li>
+        <!--<li class="page_item page-item-548"><a href="feedback/">Feedback</a></li>-->
+        <li class="page_item page-item-84"><a href="https://elibrary.judiciary.gov.ph/aboutus/aboutus_main">ABOUT US</a>
+            <ul class='children'>
+                <li class="page_item page-item-86"><a href="https://elibrary.judiciary.gov.ph/aboutus/scelibrary">The Supreme Court E-Library</a></li>
+            <!-- <li class="page_item page-item-88"><a href="https://elibrary.judiciary.gov.ph/aboutus/elib_history">History of the E-Library</a></li> -->
+                <li class="page_item page-item-90"><a href="https://elibrary.judiciary.gov.ph/aboutus/elibrary_team">The E-Library Development Team</a></li>
+            </ul>
+        </li>
+        <!-- <li class="page_item page-item-548"><a href="https://elibrary.judiciary.gov.ph/contactus/contactus_main">CONTACT US</a></li> -->
+         
+    </ul>
+    <ul id="mail_rss">
+    <!--<li><a href="feed/">RSS</a></li>-->
+    </ul>           
+    <!-- ending header template -->
+</div>
+
+<div id="content" class="clearfix">
+<div id="right">
+<!-- FOR Toggle posts-->
+<p id="toggle-all"><a href="#" id="toggle" class="hide-all">Toggle posts</a></p>
+<!-- For FONT-SIZE changer  -->
+<p id="font-resize">
+<a id="default" href="#">A </a><a id="larger" href="#">A+ </a><a id="largest" href="#">A++</a>
+</p>
+<!-- widget -->
+
+<!---02/28/2022--->
+<!-- Search button only appears when not in the search page. -->
+<div id="wp_sidebarlogin-3" class="widget">
+    <p>
+        <!-- <STRONG>TO START</STRONG> click <STRONG>E-Library Search</STRONG>. -->
+        <center>
+            <b>CLICK THE IMAGE TO SEARCH</b>
+            <a href="https://elibrary.judiciary.gov.ph/search" target="_self">
+                <img src="https://elibrary.judiciary.gov.ph/assets/images/memorabilia/search_button.png"  alt="Elibrary Search"  title="E-Library Search" />
+            </a>
+        </center>
+  </p>
+</div>
+
+<!-- For Advisory
+<div id="container_faq">
+
+    <table border='0'>
+    <tr valign='center'>
+        <td>ADVISORY:</td>
+    </tr>
+    <tr valign='center'>
+        <td><div align='justify'>The Supreme Court E-Library will undergo a system
+		maintenance on March 28-31, 2024 and will be inaccessible during this period.<br><br>
+		Thank you for your understanding!<br><br></div></td>
+		
+    </tr>   
+</table>
+</div>
+<br>
+-->
+
+
+<div id="container_faq">
+    <center>
+        <!--[<A HREF="https://elibrary.judiciary.gov.ph/secquestion/secquestion_main"><b>REGISTER</b></A>]  | [<A HREF="https://elibrary.judiciary.gov.ph/aboutus/faq"><b>FAQs</b></A>]
+        <b>CONTACT US</b><br>
+        <STRONG>(02)8524-2706</STRONG>-->
+    </center>
+    <table border='0'>
+    <tr valign='center'>
+        <td>CONTACT:</td>
+    </tr>
+    <tr valign='center'>
+        <td>Supreme Court of the Philippines <br>
+		    Library Services,<br> 
+			Padre Faura, Ermita, Manila, Philippines 1000</td>
+    </tr>
+    <tr valign='center'>
+        <td>(632) 8524-2706</td>
+    </tr>
+    <tr valign='center'>
+        <td>libraryservices.sc@judiciary.gov.ph<br></td>
+    </tr>
+</table>
+</div>
+
+<br>
+<div id="container_seal">
+
+<center><a href="https://npcregistration.privacy.gov.ph/certificate/organizationRegistration/64a7c5e47c2074390ec3ccb5" target="_blank"><img src="https://elibrary.judiciary.gov.ph/assets/images/memorabilia/CORSeal.jpg"/></a></center>
+   
+</div>
+
+<div class="widget_quick">
+    
+<img src="https://elibrary.judiciary.gov.ph/assets/images/memorabilia
+/quick_links/header.png"/></a>
+    
+<a href="http://sc.judiciary.gov.ph/" title="Supreme Court of the Philippines" target="_blank"><img src="https://elibrary.judiciary.gov.ph/assets/images/memorabilia
+/quick_links/sc.png"  alt="Supreme Court of the Philippines"  title="Supreme Court of the Philippines" /></a>
+
+<a href="http://ca.judiciary.gov.ph/" title="Cour of Appeals" target="_blank"><img src="https://elibrary.judiciary.gov.ph/assets/images/memorabilia
+/quick_links/ca.png"  alt="Cour of Appeals"  title="Cour of Appeals" /></a>
+
+<a href="http://sb.judiciary.gov.ph/" title="Sandiganbayan" target="_blank"><img src="https://elibrary.judiciary.gov.ph/assets/images/memorabilia
+/quick_links/sb.png"  alt="Sandiganbayan"  title="Sandiganbayan" /></a>
+
+<a href="http://cta.judiciary.gov.ph/" title="Court of Tax Appeals" target="_blank"><img src="https://elibrary.judiciary.gov.ph/assets/images/memorabilia
+/quick_links/cta.png"  alt="Court of Tax Appeals"  title="Court of Tax Appeals" /></a></li>
+
+<a href="http://jbc.judiciary.gov.ph/" title="Judicial and Bar Council" target="_blank"><img src="https://elibrary.judiciary.gov.ph/assets/images/memorabilia
+/quick_links/jbc.png"  alt="Judicial and Bar Council"  title="Judicial and Bar Council" /></a>
+
+<a href="http://oca.judiciary.gov.ph/" title="Office of the Court Administrator" target="_blank"><img src="https://elibrary.judiciary.gov.ph/assets/images/memorabilia
+/quick_links/oca.png"  alt="Office of the Court Administrator"  title="Office of the Court Administrator" /></a>
+
+<a href="http://philja.judiciary.gov.ph/" title="Philippine Judicial Academy" target="_blank"><img src="https://elibrary.judiciary.gov.ph/assets/images/memorabilia
+/quick_links/philja.png"  alt="Philippine Judicial Academy"  title="Philippine Judicial Academy" /></a>
+
+<!--
+<a href="http://pmc.judiciary.gov.ph/" title="Philippine Meditation Center" target="_blank"><img src="https://elibrary.judiciary.gov.ph/assets/images/memorabilia
+/quick_links/pmc.png"  alt="Philippine Meditation Center"  title="Philippine Meditation Center" /></a>
+-->
+
+</div>
+
+<div id="linkcat-5" class="widget"><h4>Foreign Supreme Courts</h4>
+    <ul class='xoxo blogroll'>
+<li><a href="http://www.scourt.go.kr" target="_blank">Korea, South</a></li>
+<li><a href="http://www.kehakiman.gov.my/jugdment/fc/latest.shtml" target="_blank">Malaysia</a></li>
+<li><a href="http://www.supcourt.gov.sg/" target="_blank">Singapore</a></li>
+<li><a href="http://www.supremecourtus.gov/" target="_blank">United States of America</a></li>
+
+    </ul>
+</div>
+</div>
+ <div id="left" >
+ <H3 class="title_headline"></H3>
+ <div class="single_content">
+<div id="container_title">
+   
+    <H3>Jan 2024 |  Decisions / Signed Resolutions</H3><HR>
+    <ul style='list-style:none;margin-top:20px;'>
+      
+                 <li style='text-align:justify;'>
+             <a href='https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/1/69487'><STRONG>G.R. No. 262600</STRONG><br>
+             <small>PEOPLE OF THE PHILIPPINES, PLAINTIFF-APPELLEE, VS. AAA, ACCUSED-APPELLANT.   <br>
+             </small>January 31, 2024 </a>
+             
+            <hr><br>
+          </li>   
+                 <li style='text-align:justify;'>
+             <a href='https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/1/69264'><STRONG>G.R. No. 260434</STRONG><br>
+             <small>NOW TELECOM COMPANY, INC., PETITIONER, VS. NATIONAL TELECOMMUNICATIONS COMMISSION, RESPONDENT.   <br>
+             </small>January 31, 2024 </a>
+             
+            <hr><br>
+          </li>   
+                 <li style='text-align:justify;'>
+             <a href='https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/1/69284'><STRONG>G.R. No. 255180</STRONG><br>
+             <small>CONRADO FERNANDO, JR. <I>PETITIONER</I>, VS. PEOPLE OF THE PHILIPPINES, <i>RESPONDENT</i>.   <br>
+             </small>January 31, 2024 </a>
+             
+            <hr><br>
+          </li>   
+                 <li style='text-align:justify;'>
+             <a href='https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/1/69305'><STRONG>G.R. No. 256194</STRONG><br>
+             <small>REPUBLIC OF THE PHILIPPINES, PETITIONER, VS. HEIRS OF ROGELIO P. LAUDES, NAMELY, VICTORIA ORDIZ VDA. DE LAUDES, ROVI ROVILLE LAUDES-CORNELIO, ROVIN LAUDES, ROVIROSE LAUDES AND ROVICOR LAUDES, REPRESENTED BY VICTORIA ORDIZ VDA. DE LAUDES, RESPONDENTS.   <br>
+             </small>January 31, 2024 </a>
+             
+            <hr><br>
+          </li>   
+                 <li style='text-align:justify;'>
+             <a href='https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/1/69356'><STRONG>G.R. No. 264158</STRONG><br>
+             <small>MELBA ALCANTARA DENUSTA, PETITIONER, VS. MIGRANT WORKERS MANPOWER AGENCY, INC., THERESITA M. CERALDE, AND K&G MANPOWER SERVICES, LTD., RESPONDENTS.  
+
+ <br>
+             </small>January 31, 2024 </a>
+             
+            <hr><br>
+          </li>   
+                 <li style='text-align:justify;'>
+             <a href='https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/1/69387'><STRONG>A.M. No. CA-23-001-P [Formerly JIB FPI No. 22-013-CA-P]</STRONG><br>
+             <small>COURT OF APPEALS, COMPLAINANT, VS. GARRY U. CALIWAN, MESSENGER, OFFICE OF THE DIVISION CLERK OF COURT, EDMUNDO T. MALIT, RECORDS OFFICER I, ARCHIVES  SECTION, JUDICIAL  RECORDS DIVISION, AND FREDERICK C. MAURICIO, UTILITY WORKER II, CIVIL CASES SECTION, JUDICIAL RECORDS DIVISION, ALL OF THE COURT OF APPEALS, MANILA RESPONDENTS.   <br>
+             </small>January 30, 2024 </a>
+             
+            <hr><br>
+          </li>   
+                 <li style='text-align:justify;'>
+             <a href='https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/1/69400'><STRONG>A.M. No. P-23-082 (Formerly OCA IPI No. 19-4991-P)</STRONG><br>
+             <small>RODALYN GUINTO-HANIF, COMPLAINANT, VS. CHRISTOPHER T. PEREZ, SHERIFF IV, BRANCH 74, REGIONAL TRIAL COURT, OLONGAPO CITY, ZAMBALES, RESPONDENT.  
+
+ <br>
+             </small>January 30, 2024 </a>
+             
+            <hr><br>
+          </li>   
+                 <li style='text-align:justify;'>
+             <a href='https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/1/69449'><STRONG>G.R. No. 198425</STRONG><br>
+             <small>SECURITIES AND EXCHANGE COMMISSION, PETITIONER, VS. HON. RODOLFO R. BONIFACIO, IN HIS CAPACITY AS THE PRESIDING JUDGE OF THE REGIONAL TRIAL COURT, BRANCH 159, PASIG CITY, PHILIPPINE ASSOCIATION OF SECURITIES BROKERS AND DEALERS, INC. (PASBDI), MA. VIVIAN YUCHENGCO, ISMAEL G. CRUZ, NESTOR S. AGUILA, AND MARITA A. LIMLINGAN, PHILIPPINE STOCK EXCHANGE (PSE) PSE'S 2009 NOMINATIONS AND ELECTIONS COMMITTEE (NOMELEC), RESPONDENTS.  [G.R. No. 201174]  SECURITIES AND EXCHANGE COMMISSION, PETITIONER, VS. HON. RODOLFO R. BONIFACIO, IN HIS CAPACITY AS THE PRESIDING JUDGE OF THE REGIONAL TRIAL COURT, BRANCH 159, PASNG CITY, PHILIPPINE ASSOCIATION OF SECURITIES BROKERS AND DEALERS, INC. (PASBDI), MA. VIVIAN YUCHENGCO, ISMAEL G. CRUZ, NESTOR S. AGUILA, AND MARITA A. LIMLINGAN, PHILIPPINE STOCK EXCHANGE (PSE) PSE'S 2009 NOMINATIONS AND ELECTIONS COMMITTEE (NOMELEC), RESPONDENTS.  [G.R. No. 244462]  SECURITIES AND EXCHANGE COMMISSION, PETITIONER, VS. PHILIPPINE ASSOCIATION OF SECURITIES BROKERS AND DEALERS, INC. (PASBDI), MA. VIVIAN YUCHENGCO, ISMAEL G. CRUZ, NESTOR S. AGUILA, AND MARITA A. LIMLINGAN, RESPONDENTS.   <br>
+             </small>January 30, 2024 </a>
+             
+            <hr><br>
+          </li>   
+                 <li style='text-align:justify;'>
+             <a href='https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/1/69234'><STRONG>A.C. No. 13955 (Formerly CBD Case No. 19-6114)</STRONG><br>
+             <small>ADRIAN M. KELLEY, COMPLAINANT, VS. ATTY. CIPRIANO D. ROBIELOS III, RESPONDENT.  
+
+ <br>
+             </small>January 30, 2024 </a>
+             
+            <hr><br>
+          </li>   
+                 <li style='text-align:justify;'>
+             <a href='https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/1/69490'><STRONG>G.R. No. 246787</STRONG><br>
+             <small>SPOUSES ENRIQUE LLONILLO AND MARITES LLONILLO, PETITIONERS, VS. PEOPLE OF THE PHILIPPINES, RESPONDENT.  
+
+ <br>
+             </small>January 30, 2024 </a>
+             
+            <hr><br>
+          </li>   
+                 <li style='text-align:justify;'>
+             <a href='https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/1/69335'><STRONG>G.R. No. 261107</STRONG><br>
+             <small>ANA LIZA ARRIOLA PERALTA, PETITIONER, VS. COMMISSION ON ELECTIONS, REPRESENTED BY THE CAMPAIGN FINANCE UNIT, RESPONDENT.   <br>
+             </small>January 30, 2024 </a>
+             
+            <hr><br>
+          </li>   
+                 <li style='text-align:justify;'>
+             <a href='https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/1/69592'><STRONG>Bar Matter No. 4720</STRONG><br>
+             <small>IN RE: PETITION TO RETAIN/REACQUIRE THE PRIVILEGE TO RESUME THE PRACTICE OF LAW IN THE PHILIPPINES, REGINA STELLA P. JACINTO, PETITIONER.   <br>
+             </small>January 30, 2024 </a>
+             
+            <hr><br>
+          </li>   
+                 <li style='text-align:justify;'>
+             <a href='https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/1/69365'><STRONG>A.M. No. P-23-077 (Formerly OCA IPI No. 20-5026-P)</STRONG><br>
+             <small>DANILO D. DIVINAGRACIA, COMPLAINANT, VS. MICHAEL VINCENT L. OZON, CLERK III, BRANCH 1, REGIONAL TRIAL COURT, BUTUAN CITY, AGUSAN DEL NORTE, RESPONDENT.  
+
+ <br>
+             </small>January 30, 2024 </a>
+             
+            <hr><br>
+          </li>   
+                 <li style='text-align:justify;'>
+             <a href='https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/1/69366'><STRONG>A.M. No. P-19-3923</STRONG><br>
+             <small>OFFICE OF THE COURT ADMINISTRATOR [FORMERLY A.M. NO. 18-12-278-RTC - RE: REPORT OF JUDGE MA. THERESA A. CAMANNONG ON THE ALLEGED CORRUPT PRACTICES OF MS. NEMIA ALMA Y. ALMANOCHE, COURT STENOGRAPHER III, BRANCH 10, REGIONAL TRIAL COURT, MALAYBALAY CITY, BUKIDNON], PETITIONER, VS. NEMIA ALMA Y. ALMANOCHE, COURT STENOGRAPHER III, BRANCH 10, REGIONAL TRIAL COURT, MALAYBALAY CITY, BUKIDNON, RESPONDENT.  
+
+ <br>
+             </small>January 30, 2024 </a>
+             
+            <hr><br>
+          </li>   
+                 <li style='text-align:justify;'>
+             <a href='https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/1/69392'><STRONG>G.R. No. 258417</STRONG><br>
+             <small>ROMMEL Z. BORJA, PETITIONER, VS. PEOPLE OF THE PHILIPPINES, RESPONDENT.   <br>
+             </small>January 29, 2024 </a>
+             
+            <hr><br>
+          </li>   
+                 <li style='text-align:justify;'>
+             <a href='https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/1/69395'><STRONG>G.R. No. 266754</STRONG><br>
+             <small>PEOPLE OF THE PHILIPPINES, PLAINTIFF-APPELLEE, VS. MARIVIC SALDIVAR <I>Y</I> REGATCHO, ACCUSED-APPELLANT.   <br>
+             </small>January 29, 2024 </a>
+             
+            <hr><br>
+          </li>   
+                 <li style='text-align:justify;'>
+             <a href='https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/1/69474'><STRONG>G.R. No. 255567</STRONG><br>
+             <small>PEOPLE OF THE PHILIPPINES, PLAINTIFF-APPELLEE, VS. JULIANA ACUIN VILLASIN ACCUSED-APPELLANT.   <br>
+             </small>January 29, 2024 </a>
+             
+            <hr><br>
+          </li>   
+                 <li style='text-align:justify;'>
+             <a href='https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/1/69235'><STRONG>G.R. No. 217860*</STRONG><br>
+             <small>SPOUSES LEONARDO LONTOC AND NANCY LONTOC, PETITIONERS, VS. SPOUSES ROSELIE TIGLAO AND TOMAS TIGLAO, JR., RESPONDENTS.  
+
+ <br>
+             </small>January 29, 2024 </a>
+             
+            <hr><br>
+          </li>   
+                 <li style='text-align:justify;'>
+             <a href='https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/1/69363'><STRONG>G.R. No. 246489</STRONG><br>
+             <small>SPOUSES CHRISTOPHER AND CARMEN NUÑEZ, PETITIONERS, VS. DR. HENRY DAZ, RESPONDENT.  
+
+ <br>
+             </small>January 29, 2024 </a>
+             
+            <hr><br>
+          </li>   
+                 <li style='text-align:justify;'>
+             <a href='https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/1/69388'><STRONG>G.R. No. 246434</STRONG><br>
+             <small>HERNALD BERMILLO <I>Y</I> DE VERA, PETITIONER, VS. PEOPLE OF THE PHILIPPINES, RESPONDENT.   <br>
+             </small>January 24, 2024 </a>
+             
+            <hr><br>
+          </li>   
+                 <li style='text-align:justify;'>
+             <a href='https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/1/69665'><STRONG>G.R. No. 259284</STRONG><br>
+             <small>PEOPLE OF THE PHILIPPINES, PETITIONER, VS. E & D PARTS SUPPLY, INC. AND MARGARET L. UY, RESPONDENTS.  
+
+ <br>
+             </small>January 24, 2024 </a>
+             
+            <hr><br>
+          </li>   
+                 <li style='text-align:justify;'>
+             <a href='https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/1/69723'><STRONG>G.R. No. 257685</STRONG><br>
+             <small>COMMISSION ON HUMAN RIGHTS, REP. BY COMMISSIONER KAREN S. GOMEZ-DUMPIT, PETITIONER, VS. OFFICE OF THE OMBUDSMAN, PSUPT ROBERT C. DOMINGO, PO2 DYLAN VERDAN, PO2 JONATHAN UBARRE, PO1 BERLY APOLONIO, AND OTHER JOHN DOES, RESPONDENTS.  
+
+ <br>
+             </small>January 24, 2024 </a>
+             
+            <hr><br>
+          </li>   
+                 <li style='text-align:justify;'>
+             <a href='https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/1/69309'><STRONG>G.R. No. 261666</STRONG><br>
+             <small>ROMMEL GENIO <I>Y</I> SANTOS, PETITIONER, VS. PEOPLE OF THE PHILIPPINES,  RESPONDENT   <br>
+             </small>January 24, 2024 </a>
+             
+            <hr><br>
+          </li>   
+                 <li style='text-align:justify;'>
+             <a href='https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/1/69334'><STRONG>G.R. No. 253003</STRONG><br>
+             <small>COMMISSIONER OF INTERNAL REVENUE, PETITIONER, VS. MINDANAO II GEOTHERMAL PARTNERSHIP, RESPONDENT.   <br>
+             </small>January 24, 2024 </a>
+             
+            <hr><br>
+          </li>   
+                 <li style='text-align:justify;'>
+             <a href='https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/1/69342'><STRONG>G.R. No. 267265</STRONG><br>
+             <small>PEOPLE OF THE PHILIPPINES, PLAINTIFF-APPELLEE, VS. EDWIN CORDOVA <i>Y</i> MANALASTAS, JAYSON TALADUA <i>Y</i> BARBARRA, MARY ANTONETTE DEL ROSARIO <i>Y</i> TAMONDONG, AND JAIME CORDOVA <i>Y</i> MANALASTAS (ACQUITTED), ACCUSED; EDWIN CORDOVA <i>Y</i> MANALASTAS, AND JAYSON TALADUA <i>Y</i> BARBARRA, ACCUSED-APPELLANTS.  
+
+ <br>
+             </small>January 24, 2024 </a>
+             
+            <hr><br>
+          </li>   
+                 <li style='text-align:justify;'>
+             <a href='https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/1/69348'><STRONG>G.R. No. 268399</STRONG><br>
+             <small>FRANCHESKA ALEEN BALABA BUBAN, PETITIONER, VS. NILO DELA PEÑA,<SUP STYLE="COLOR: RGB(255, 0, 0);">*</SUP> RESPONDENT.    <br>
+             </small>January 24, 2024 </a>
+             
+            <hr><br>
+          </li>   
+                 <li style='text-align:justify;'>
+             <a href='https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/1/70024'><STRONG>A.M. No. P-23-111 (Formerly OCA IPI No. 20-5019-P)</STRONG><br>
+             <small>DR. STELLA MARIE P. MABANAG, COMPLAINANT, VS. MARVIN A. RAMOS, SHERIFF IV, BRANCH 34, REGIONAL TRIAL COURT, BALAOAN, LA UNION, RESPONDENT.   <br>
+             </small>January 23, 2024 </a>
+             
+            <hr><br>
+          </li>   
+                 <li style='text-align:justify;'>
+             <a href='https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/1/69314'><STRONG>G.R. No. 260708</STRONG><br>
+             <small>PEOPLE OF THE PHILIPPINES, PLAINTIFF-APPELLEE, <I>VS.</I> ABC260708,<SUP STYLE="COLOR: RGB(255, 0, 0);">*</SUP> ACCUSED-APPELLANT.   <br>
+             </small>January 23, 2024 </a>
+             
+            <hr><br>
+          </li>   
+                 <li style='text-align:justify;'>
+             <a href='https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/1/69396'><STRONG>G.R. No. 266552</STRONG><br>
+             <small>RICO B. ESCAURIAGA, CRISTINE DELA CRUZ, RENE B. SEVERINO, RALPH ERROL MERCADO, AND GERALDINE GUEVARRA, <I>PETITIONERS</I>, VS. FITNESS FIRST, PHIL., INC., AND LIBERTY CRUZ, <I>RESPONDENTS</I>.   <br>
+             </small>January 22, 2024 </a>
+             
+            <hr><br>
+          </li>   
+                 <li style='text-align:justify;'>
+             <a href='https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/1/69444'><STRONG>G.R. No. 253450</STRONG><br>
+             <small>LANI NAYVE-PUA, PETITIONER, VS. UNION BANK OF THE PHILIPPINES, RESPONDENT.  
+
+ <br>
+             </small>January 22, 2024 </a>
+             
+            <hr><br>
+          </li>   
+                 <li style='text-align:justify;'>
+             <a href='https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/1/69236'><STRONG>G.R. No. 214741</STRONG><br>
+             <small>PRIVATIZATION AND MANAGEMENT OFFICE, PETITIONER, VS. FIRESTONE CERAMIC, INC.,<SUP STYLE="COLOR: RGB(255, 0, 0);">•</SUP> RESPONDENT.  
+
+ <br>
+             </small>January 22, 2024 </a>
+             
+            <hr><br>
+          </li>   
+                 <li style='text-align:justify;'>
+             <a href='https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/1/69504'><STRONG>G.R. No. 253448</STRONG><br>
+             <small>MARK FRANKLIN A. LIM II, PETITIONER, VS. FIELD INVESTIGATION BUREAU, OFFICE OF THE DEPUTY OMBUDSMAN FOR THE MILITARY AND OTHER LAW ENFORCEMENT OFFICES [MOLEO], RESPONDENT.  
+
+ <br>
+             </small>January 22, 2024 </a>
+             
+            <hr><br>
+          </li>   
+                 <li style='text-align:justify;'>
+             <a href='https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/1/69579'><STRONG>G.R. No. 228980</STRONG><br>
+             <small>MARVIN VILLANUEVA <I>Y</I> IRODISTAN, PETITIONER, VS. PEOPLE OF THE PHILIPPINES, RESPONDENT.   <br>
+             </small>January 22, 2024 </a>
+             
+            <hr><br>
+          </li>   
+                 <li style='text-align:justify;'>
+             <a href='https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/1/69337'><STRONG>G.R. Nos. 258182 and 259950</STRONG><br>
+             <small>PEOPLE OF THE PHILIPPINES, PLAINTIFF-APPELLEE, VS. ROMEO CHAN REALES, ACCUSED-APPELLANT.   <br>
+             </small>January 22, 2024 </a>
+             
+            <hr><br>
+          </li>   
+                 <li style='text-align:justify;'>
+             <a href='https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/1/69360'><STRONG>G.R. Nos. 242353 &amp; 253530</STRONG><br>
+             <small>CECILIA QUE YABUT, EUMIR CARLO QUE CAMARA, AND MA. CORAZON QUE GARCIA, PETITIONERS, VS. CAROLINA QUE VILLONGCO, ANA MARIA QUE TAN, ANGELICA QUE GONZALES (NOW DECEASED AND SUBSTITUTED BY HER HEIR ROSA MARIA QUE GONZALES), ELAINE VICTORIA QUE TAN, AND EDISON WILLIAMS QUE TAN, RESPONDENTS.  
+
+ <br>
+             </small>January 22, 2024 </a>
+             
+            <hr><br>
+          </li>   
+                 <li style='text-align:justify;'>
+             <a href='https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/1/69369'><STRONG>G.R. No. 266921</STRONG><br>
+             <small>NATIONAL TRANSMISSION CORPORATION, PETITIONER, VS. SPOUSES LOUIS MARCO S. MANALO AND ROWENA MARIE T. MANALO, REPRESENTED BY FREDDIE M. ARGUELLES, AND NONYLON D. PEDRAJA AND NONNA D. PEDRAJA, REPRESENTED BY JULIANITO B. MONCAYO, RESPONDENTS.  
+
+ <br>
+             </small>January 22, 2024 </a>
+             
+            <hr><br>
+          </li>   
+           </ul>
+    
+    
+</div>  
+</div>
+</div>
+</div>
+<!-- footer template -->
+<div id="appendix" class="clearfix">
+<div class="app_widget">
+<!-- sidebar_bottom_left -->
+</div>
+
+<!-- Comment out to remove Find Widget in sidebar bottom left-->
+<!--
+<div class="widget">
+<h4>Find it!</h4>
+-->
+
+<div id="credits"><center>&copy; Supreme Court E-Library 2019<br />
+This website was designed and developed, and is maintained, by the E-Library Technical Staff in collaboration with the Management Information Systems Office.</center></div>
+</div>
+
+</div>
+
+<!-- <script src="https://elibrary.judiciary.gov.ph/assets/js/jquery-3.3.1.js"></script> -->
+<!-- <script src="https://elibrary.judiciary.gov.ph/assets/js/jquery-confirm.min.js"></script> -->
+
+<!-- <script>
+var jq = jQuery.noConflict();
+    // Checks if first time to visit the site and displays a popup if it is.
+    if(sessionStorage.getItem('firstVisit')){
+        sessionStorage.setItem('firstVisit','1');
+    }else{
+        sessionStorage.setItem('firstVisit','0');
+    }
+    jq(document).ready(function(){
+        if(sessionStorage.getItem('firstVisit') === "0")
+        {
+            jq.alert({
+                icon: 'fas fa-exclamation-triangle',
+                title: 'NOTICE',
+                animation: 'scale',
+                closeAnimation: 'zoom',
+                animationBounce: 2.5,
+                animationSpeed: 500,
+                buttons:{
+                    gotIt: {
+                        text: '<b>Click Here!</b>',
+                    }
+                },
+                boxWidth: '40%',
+                useBootstrap: false,
+                content: ''+
+                '<ol>'+
+                '<li><i>(05-02-2019)</i> Registration for a new E-library account is currently unavailable. However, existing accounts may still be used and accessed. We apologize for any inconvenience.</li>'+						
+                '</ol>',
+                theme: 'custom',
+            });
+        }
+    });
+</script>-->
+
+</body>
+</html>
