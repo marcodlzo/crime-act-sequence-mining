@@ -1,0 +1,6 @@
+doc_id,reason
+63845,ValueError: Cannot replace an element with its contents when that element is not part of a tree.
+66724,ValueError: Cannot replace an element with its contents when that element is not part of a tree.
+66876,ValueError: Cannot replace an element with its contents when that element is not part of a tree.
+67255,ValueError: Cannot replace an element with its contents when that element is not part of a tree.
+67934,ValueError: Cannot replace an element with its contents when that element is not part of a tree.
