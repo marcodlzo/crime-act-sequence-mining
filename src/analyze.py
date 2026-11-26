@@ -82,3 +82,77 @@ def patterns_frame(patterns, number_of_sequences):
     return pd.DataFrame(rows).sort_values(["acts", "support"], ascending=[False, False])
 
 
+def patterns_by_offense(sequences, target, min_decisions, min_support, max_length):
+    """Frequent act patterns within each offense, and how much more common they are there.
+
+    `lift` is the pattern's support among decisions of that offense divided
+    by its support among all other convicted decisions (a small constant
+    keeps it finite when a pattern never appears elsewhere). High lift marks
+    a pattern typical of that offense rather than of crime narratives in general.
+    """
+    from mine_patterns import support as pattern_support
+
+    rows = []
+    convicted = [doc for doc in target.index if doc in sequences]
+    for offense, docs in target[target.index.isin(convicted)].groupby(target).groups.items():
+        if offense == "OTHER" or len(docs) < min_decisions:
+            continue
+        inside = [sequences[d] for d in docs]
+        outside = [sequences[d] for d in convicted if target[d] != offense]
+        for pattern, support in gsp(inside, min_support, max_length).items():
+            elsewhere = pattern_support(pattern, outside) if outside else 0.0
+            rows.append({"offense": offense, "decisions": len(docs), "pattern": format_pattern(pattern),
+                         "acts": sum(len(itemset) for itemset in pattern), "support": support,
+                         "support_elsewhere": elsewhere, "lift": support / max(elsewhere, 0.01)})
+    return pd.DataFrame(rows).sort_values(["offense", "lift"], ascending=[True, False])
+
+
+def holdout_test(sequences, target, cases):
+    """Train on decisions before HOLDOUT_FROM_YEAR and test on the rest.
+
+    Returns the scores and every test prediction.
+    """
+    years = cases.set_index("doc_id")["year"]
+    docs = [doc for doc in target.index if doc in sequences]
+    train = [doc for doc in docs if years[doc] < HOLDOUT_FROM_YEAR]
+    test = [doc for doc in docs if years[doc] >= HOLDOUT_FROM_YEAR]
+    if not train or not test:
+        return pd.DataFrame(), pd.DataFrame()
+    scores, predictions = [], []
+    for name, make in make_models(RULE_SETTINGS).items():
+        model = make().fit([sequences[d] for d in train], target[train])
+        predicted = model.predict([sequences[d] for d in test])
+        scores.append({"model": name, "split": f"train < {HOLDOUT_FROM_YEAR}, test {HOLDOUT_FROM_YEAR}+",
+                       "train_decisions": len(train), "test_decisions": len(test),
+                       **score(list(target[test]), predicted)})
+        predictions += [{"doc_id": d, "model": name, "true": target[d], "predicted": p} for d, p in zip(test, predicted)]
+    return pd.DataFrame(scores), pd.DataFrame(predictions)
+
+
+def evaluate_prediction(acts, cases):
+    """RQ3 for every act set and target level: cross-validation and the hold-out test."""
+    scores, folds, predictions, final = [], [], [], {}
+    for act_set, excluded in ACT_SETS.items():
+        sequences = build_sequences(acts[~acts["category"].isin(excluded)], min_distinct=1)
+        for level in LEVELS:
+            target = prediction_target(cases, MIN_CASES_PER_OFFENSE, docs=sequences.keys(), level=level)
+            docs = list(target.index)
+            setting = {"acts": act_set, "level": level, "classes": target.nunique()}
+
+            fold_scores = cross_validate([sequences[d] for d in docs], list(target), RULE_SETTINGS, folds=FOLDS, seed=SEED)
+            folds.append(fold_scores.assign(**setting))
+            summary = fold_scores.groupby("model")[["accuracy", "macro_f1"]].agg(["mean", "std"])
+            summary.columns = ["_".join(column) for column in summary.columns]
+            scores.append(summary.reset_index().rename(columns={"accuracy_mean": "accuracy", "macro_f1_mean": "macro_f1"})
+                          .assign(split=f"{FOLDS}-fold cross-validation", decisions=len(docs), **setting))
+
+            holdout_scores, holdout_predictions = holdout_test(sequences, target, cases)
+            scores.append(holdout_scores.assign(**setting))
+            predictions.append(holdout_predictions.assign(**setting))
+
+            if act_set == PROTOTYPE_ACT_SET:
+                final[level] = {name: make().fit([sequences[d] for d in docs], list(target))
+                                for name, make in make_models(RULE_SETTINGS).items()}
+    return pd.concat(scores, ignore_index=True), pd.concat(folds, ignore_index=True), pd.concat(predictions, ignore_index=True), final
+
+
