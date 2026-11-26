@@ -79,7 +79,7 @@ def test_hyphenated_text_matches_a_spaced_alias(matcher):
 def test_find_reports_the_alias_and_its_word_position(matcher):
     [match] = matcher.find("accused of estafa")
 
-    assert match == {"start": 2, "end": 3, "alias": "estafa", "label": "ESTAFA"}
+    assert match == {"start": 2, "end": 3, "alias": "estafa", "label": "ESTAFA", "char_start": 11, "char_end": 17}
 
 
 def test_find_offenses_in_sentences_gives_one_row_per_offense(matcher):
@@ -112,3 +112,11 @@ def test_the_real_lexicon_finds_drug_and_rpc_offenses_together():
     labels = matcher.labels("charged with illegal sale of shabu and illegal possession of firearms")
 
     assert labels == ["ILLEGAL_SALE_OF_DRUGS", "ILLEGAL_POSSESSION_OF_FIREARMS"]
+
+
+def test_each_match_gives_the_characters_it_covers_in_the_original_text(matcher):
+    text = "He was convicted of Large-Scale Illegal Recruitment and ESTAFA."
+
+    spans = [text[m["char_start"] : m["char_end"]] for m in matcher.find(text)]
+
+    assert spans == ["Large-Scale Illegal Recruitment", "ESTAFA"]

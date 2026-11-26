@@ -23,10 +23,16 @@ LEXICON_PATH = ROOT / "data" / "lexicon" / "lexicon.csv"
 WORD = re.compile(r"[a-z0-9]+(?:'[a-z0-9]+)*")
 
 
+def _normalize(text):
+    # Every replacement keeps one character for one, so positions in the
+    # result are positions in the original text.
+    text = "".join(c.lower() if len(c.lower()) == 1 else c for c in text)
+    return text.replace("’", "'").replace("‘", "'").replace("-", " ")
+
+
 def tokenize(text):
     """Lowercase words. Hyphens split words, so "large-scale" matches "large scale"."""
-    text = text.lower().replace("’", "'").replace("‘", "'").replace("-", " ")
-    return WORD.findall(text)
+    return WORD.findall(_normalize(text))
 
 
 class OffenseMatcher:
@@ -39,15 +45,18 @@ class OffenseMatcher:
         self.max_words = max(len(words) for words in self.phrases)
 
     def find(self, text):
-        """Every offense named in the text, with the word positions it covers."""
-        words = tokenize(text)
+        """Every offense named in the text, with the word positions it covers
+        and the characters it covers in `text`."""
+        found_words = list(WORD.finditer(_normalize(text)))
+        words = [word.group() for word in found_words]
         matches, i = [], 0
         while i < len(words):
             for n in range(min(self.max_words, len(words) - i), 0, -1):
                 found = self.phrases.get(tuple(words[i : i + n]))
                 if found:
                     alias, label = found
-                    matches.append({"start": i, "end": i + n, "alias": alias, "label": label})
+                    matches.append({"start": i, "end": i + n, "alias": alias, "label": label,
+                                    "char_start": found_words[i].start(), "char_end": found_words[i + n - 1].end()})
                     i += n
                     break
             else:
