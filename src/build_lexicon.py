@@ -389,3 +389,144 @@ SPECIAL_LAWS = [
     ("illegal gambling", "ILLEGAL_GAMBLING", "PD 1602"),
 ]
 
+TITLE_PREFIXES = [
+    "who are guilty of ",
+    "who are liable for ",
+    "who are ",
+    "penalty for ",
+    "when and how ",
+    "how ",
+    "definition of ",
+    "what acts are punishable in ",
+]
+TITLE_SUFFIXES = [" is committed", " how committed"]
+
+
+def normalize_space(text):
+    return re.sub(r"\s+", " ", text.replace("\xa0", " ")).strip()
+
+
+def read_book_two(html):
+    """Every Book Two article: its number, title, category, and whether it is repealed.
+
+    The category is the name of the Title the article falls under, in
+    lowercase. Articles in square brackets are marked repealed.
+    """
+    soup = BeautifulSoup(html, "lxml")
+    # Joining the text of a paragraph without separators puts headings that
+    # the page splits across several tags back together.
+    blocks = [normalize_space(p.get_text("")) for p in soup.find_all("p")]
+    blocks = [b for b in blocks if b]
+    # The table of contents also says "BOOK TWO", so start at the last one.
+    start = max(i for i, b in enumerate(blocks) if b.startswith("BOOK TWO"))
+
+    rows, category, awaiting_category, seen = [], None, False, set()
+    for block in blocks[start:]:
+        if awaiting_category:
+            category, awaiting_category = block.lower(), False
+            continue
+        if TITLE_HEADING.match(block):
+            awaiting_category = True
+            continue
+        match = ARTICLE_HEADING.match(block)
+        if not match:
+            continue
+        bracket, article, title = match.groups()
+        article = NUMBER_FIXES.get((article, title), article)
+        if article in seen:
+            raise ValueError(f"Article {article} appears twice in the source; add it to NUMBER_FIXES.")
+        seen.add(article)
+        rows.append({"article": article, "title": title, "category": category, "repealed": bracket == "["})
+    return pd.DataFrame(rows, columns=["article", "title", "category", "repealed"])
+
+
+def clean_title(title):
+    """Turn an article title into lowercase aliases.
+
+    "Who are guilty of robbery" becomes ["robbery"], and "Swindling (estafa)"
+    becomes ["swindling", "estafa"]. Text after a semicolon, such as
+    "; Penalties", is dropped.
+    """
+    text = title.lower().split(";")[0].strip()
+    for prefix in TITLE_PREFIXES:
+        if text.startswith(prefix):
+            text = text[len(prefix):]
+            break
+    for suffix in TITLE_SUFFIXES:
+        if text.endswith(suffix):
+            text = text[: -len(suffix)]
+    in_brackets = re.findall(r"\(([^)]*)\)", text)
+    text = normalize_space(re.sub(r"\([^)]*\)", "", text))
+    return [text] + [normalize_space(alias) for alias in in_brackets]
+
+
+def usable_title_alias(alias):
+    return "," not in alias and len(alias.split()) <= MAX_TITLE_ALIAS_WORDS
+
+
+def build_lexicon(html):
+    """The lexicon as a table with the columns in COLUMNS, one row per alias."""
+    articles = read_book_two(html).set_index("article")
+    rows = []
+    for article, (label, extras) in RPC_OFFENSES.items():
+        if article not in articles.index:
+            raise ValueError(f"Article {article} is not in the source text.")
+        info = articles.loc[article]
+        if info["repealed"]:
+            raise ValueError(f"Article {article} is repealed and should not be in the lexicon.")
+        moved = MOVED_ARTICLES.get(article, {})
+        category = moved.get("category", info["category"])
+        source = moved.get("source", f"RPC Art. {article}")
+
+        aliases = []
+        if article not in TITLE_NOT_USED:
+            aliases += [(alias, label) for alias in clean_title(info["title"]) if usable_title_alias(alias)]
+        aliases += [extra if isinstance(extra, tuple) else (extra, label) for extra in extras]
+        for alias, alias_label in aliases:
+            rows.append({"alias": alias, "label": alias_label, "category": category, "source": source})
+
+    for alias, label, source in SPECIAL_LAWS:
+        rows.append({"alias": alias, "label": label, "category": SPECIAL_LAWS_CATEGORY, "source": source})
+
+    lexicon = pd.DataFrame(rows)
+    repeated = lexicon.loc[lexicon["alias"].duplicated(), "alias"].tolist()
+    if repeated:
+        raise ValueError(f"These aliases appear more than once: {repeated}")
+    lexicon["ngram_len"] = lexicon["alias"].str.split().str.len()
+    return lexicon[COLUMNS].sort_values(["category", "label", "alias"]).reset_index(drop=True)
+
+
+def article_report(html):
+    """Every Book Two article, and whether it is in the lexicon and why not if it is not."""
+    articles = read_book_two(html)
+
+    def status(row):
+        if row["article"] in RPC_OFFENSES:
+            return pd.Series({"in_lexicon": True, "label": RPC_OFFENSES[row["article"]][0], "reason_left_out": ""})
+        if row["repealed"]:
+            reason = "repealed (shown in square brackets in the source)"
+        else:
+            reason = "sets a penalty, gives a definition or rule, or is covered by another article"
+        return pd.Series({"in_lexicon": False, "label": "", "reason_left_out": reason})
+
+    return pd.concat([articles, articles.apply(status, axis=1)], axis=1)
+
+
+def main():
+    html = RPC_SOURCE_PATH.read_text(encoding="utf-8")
+    lexicon = build_lexicon(html)
+    report = article_report(html)
+
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    lexicon.to_csv(OUT_DIR / "lexicon.csv", index=False)
+    report.to_csv(OUT_DIR / "book_two_articles.csv", index=False)
+
+    print(f"Book Two articles read: {len(report)} ({report['in_lexicon'].sum()} used)")
+    print(f"Lexicon: {len(lexicon)} aliases, {lexicon['label'].nunique()} labels, "
+          f"longest alias {lexicon['ngram_len'].max()} words")
+    print(lexicon.groupby("category")["label"].nunique().to_string())
+    print(f"\nSaved to {OUT_DIR}")
+
+
+if __name__ == "__main__":
+    main()
