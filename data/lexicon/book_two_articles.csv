@@ -1,0 +1,256 @@
+article,title,category,repealed,in_lexicon,label,reason_left_out
+114,Treason,crimes against national security and the law of nations,False,True,TREASON,
+115,Conspiracy and proposal to commit treason; Penalty,crimes against national security and the law of nations,False,True,CONSPIRACY_TO_COMMIT_TREASON,
+116,Misprision of treason,crimes against national security and the law of nations,False,True,MISPRISION_OF_TREASON,
+117,Espionage,crimes against national security and the law of nations,False,True,ESPIONAGE,
+118,Inciting to war or giving motives for reprisals,crimes against national security and the law of nations,False,True,INCITING_TO_WAR,
+119,Violation of neutrality,crimes against national security and the law of nations,False,True,VIOLATION_OF_NEUTRALITY,
+120,Correspondence with hostile country,crimes against national security and the law of nations,False,True,CORRESPONDENCE_WITH_HOSTILE_COUNTRY,
+121,Flight to enemy country,crimes against national security and the law of nations,False,True,FLIGHT_TO_ENEMY_COUNTRY,
+122,Piracy in general and mutiny on the high seas,crimes against national security and the law of nations,False,True,PIRACY,
+123,Qualified piracy,crimes against national security and the law of nations,False,True,QUALIFIED_PIRACY,
+124,Arbitrary detention,crimes against the fundamental laws of the state,False,True,ARBITRARY_DETENTION,
+125,Delay in the delivery of detained persons to the proper judicial authorities,crimes against the fundamental laws of the state,False,False,,"sets a penalty, gives a definition or rule, or is covered by another article"
+126,Delaying release,crimes against the fundamental laws of the state,False,True,DELAYING_RELEASE,
+127,Expulsion,crimes against the fundamental laws of the state,False,False,,"sets a penalty, gives a definition or rule, or is covered by another article"
+128,Violation of domicile,crimes against the fundamental laws of the state,False,True,VIOLATION_OF_DOMICILE,
+129,Search warrants maliciously obtained and abuse in the service of those legally obtained,crimes against the fundamental laws of the state,False,True,SEARCH_WARRANTS_MALICIOUSLY_OBTAINED,
+130,Searching domicile without witnesses,crimes against the fundamental laws of the state,False,True,SEARCHING_DOMICILE_WITHOUT_WITNESSES,
+131,"Prohibition, interruption and dissolution of peaceful meetings",crimes against the fundamental laws of the state,False,True,PROHIBITION_OF_PEACEFUL_MEETINGS,
+132,Interruption of religious worship,crimes against the fundamental laws of the state,False,True,INTERRUPTION_OF_RELIGIOUS_WORSHIP,
+133,Offending the religious feelings,crimes against the fundamental laws of the state,False,True,OFFENDING_RELIGIOUS_FEELINGS,
+134,Rebellion or insurrection; How committed,crimes against public order,False,True,REBELLION,
+134-A,Coup d'etat; How committed,crimes against public order,False,True,COUP_DETAT,
+135,"Penalty for rebellion, insurrection or coup d'etat",crimes against public order,False,False,,"sets a penalty, gives a definition or rule, or is covered by another article"
+136,"Conspiracy and proposal to commit coup d'etat, rebellion or insurrection",crimes against public order,False,True,CONSPIRACY_TO_COMMIT_REBELLION,
+137,Disloyalty of public officers or employees,crimes against public order,False,True,DISLOYALTY_OF_PUBLIC_OFFICERS,
+138,Inciting a rebellion or insurrection,crimes against public order,False,True,INCITING_TO_REBELLION,
+139,Sedition; How committed,crimes against public order,False,True,SEDITION,
+140,Penalty for sedition,crimes against public order,False,False,,"sets a penalty, gives a definition or rule, or is covered by another article"
+141,Conspiracy to commit sedition,crimes against public order,False,True,CONSPIRACY_TO_COMMIT_SEDITION,
+142,Inciting to sedition,crimes against public order,False,True,INCITING_TO_SEDITION,
+143,Act tending to prevent the meeting of the Assembly and similar bodies,crimes against public order,False,False,,"sets a penalty, gives a definition or rule, or is covered by another article"
+144,Disturbance of proceedings,crimes against public order,False,True,DISTURBANCE_OF_PROCEEDINGS,
+145,Violation of parliamentary immunity,crimes against public order,False,True,VIOLATION_OF_PARLIAMENTARY_IMMUNITY,
+146,Illegal assemblies,crimes against public order,False,True,ILLEGAL_ASSEMBLY,
+147,Illegal associations,crimes against public order,False,True,ILLEGAL_ASSOCIATION,
+148,Direct assaults,crimes against public order,False,True,DIRECT_ASSAULT,
+149,Indirect assaults,crimes against public order,False,True,INDIRECT_ASSAULT,
+150,"Disobedience to summons issued by the National Assembly, its committees or subcommittees, by the Constitutional Commissions, its committees, subcommittees or divisions",crimes against public order,False,False,,"sets a penalty, gives a definition or rule, or is covered by another article"
+151,Resistance and disobedience to a person in authority or the agents of such person,crimes against public order,False,True,RESISTANCE_AND_DISOBEDIENCE,
+152,Persons in authority and agents of persons in authority; Who shall be deemed as such,crimes against public order,False,False,,"sets a penalty, gives a definition or rule, or is covered by another article"
+153,Tumults and other disturbance of public orders; Tumultuous disturbance or interruption liable to cause disturbance,crimes against public order,False,True,TUMULTUOUS_DISTURBANCE,
+154,Unlawful use of means of publication and unlawful utterances,crimes against public order,False,True,UNLAWFUL_UTTERANCES,
+155,Alarms and scandals,crimes against public order,False,True,ALARMS_AND_SCANDALS,
+156,Delivery of prisoners from jails,crimes against public order,False,True,DELIVERY_OF_PRISONERS_FROM_JAIL,
+157,Evasion of service of sentence,crimes against public order,False,True,EVASION_OF_SERVICE_OF_SENTENCE,
+158,"Evasion of service of sentence on the occasion of disorder, conflagrations, earthquakes, or other calamities",crimes against public order,False,False,,"sets a penalty, gives a definition or rule, or is covered by another article"
+159,Other cases of evasion of service of sentence,crimes against public order,False,True,VIOLATION_OF_CONDITIONAL_PARDON,
+160,Commission of another crime during service of penalty imposed for another offense; Penalty,crimes against public order,False,False,,"sets a penalty, gives a definition or rule, or is covered by another article"
+161,"Counterfeiting the great seal of the Government of the Philippine Islands, forging the signature or stamp of the Chief Executive",crimes against public interest,False,False,,"sets a penalty, gives a definition or rule, or is covered by another article"
+162,Using forged signature or counterfeit seal or stamp,crimes against public interest,False,True,FORGERY,
+163,Making and importing and uttering false coins,crimes against public interest,False,True,COUNTERFEITING,
+164,Mutilation of coins; Importation and utterance of mutilated coins,crimes against public interest,False,True,COUNTERFEITING,
+165,"Selling of false or mutilated coin, without connivance",crimes against public interest,False,False,,"sets a penalty, gives a definition or rule, or is covered by another article"
+166,"Forging treasury or bank notes on other documents payable to bearer; importing, and uttering such false or forged notes and documents",crimes against public interest,False,True,COUNTERFEITING,
+167,"Counterfeiting, importing and uttering instruments not payable to bearer",crimes against public interest,False,False,,"sets a penalty, gives a definition or rule, or is covered by another article"
+168,Illegal possession and use of false treasury or bank notes and other instruments of credit,crimes against public interest,False,True,COUNTERFEITING,
+169,How forgery is committed,crimes against public interest,False,True,FORGERY,
+170,Falsification of legislative documents,crimes against public interest,False,True,FALSIFICATION,
+171,"Falsification by public officer, employee or notary or ecclesiastic minister",crimes against public interest,False,True,FALSIFICATION,
+172,Falsification by private individual and use of falsified documents,crimes against public interest,False,True,FALSIFICATION,
+173,"Falsification of wireless, cable, telegraph and telephone messages, and use of said falsified messages",crimes against public interest,False,False,,"sets a penalty, gives a definition or rule, or is covered by another article"
+174,"False medical certificates, false certificates of merits or service, etc",crimes against public interest,False,True,FALSE_CERTIFICATES,
+175,Using false certificates,crimes against public interest,False,True,FALSE_CERTIFICATES,
+176,Manufacturing and possession of instruments or implements for falsification,crimes against public interest,False,False,,"sets a penalty, gives a definition or rule, or is covered by another article"
+177,Usurpation of authority or official functions,crimes against public interest,False,True,USURPATION_OF_AUTHORITY,
+178,Using fictitious name and concealing true name,crimes against public interest,False,True,USING_FICTITIOUS_NAME,
+179,Illegal use of uniforms or insignia,crimes against public interest,False,True,ILLEGAL_USE_OF_UNIFORMS,
+180,False testimony against a defendant,crimes against public interest,False,True,FALSE_TESTIMONY,
+181,False testimony favorable to the defendants,crimes against public interest,False,True,FALSE_TESTIMONY,
+182,False testimony in civil cases,crimes against public interest,False,True,FALSE_TESTIMONY,
+183,False testimony in other cases and perjury in solemn affirmation,crimes against public interest,False,True,PERJURY,
+184,Offering false testimony in evidence,crimes against public interest,False,True,FALSE_TESTIMONY,
+185,Machinations in public auctions,crimes against public interest,False,True,MACHINATIONS_IN_PUBLIC_AUCTIONS,
+186,Monopolies and combinations in restraint of trade,crimes against public interest,False,False,,"sets a penalty, gives a definition or rule, or is covered by another article"
+187,"Importation and disposition of falsely marked articles or merchandise made of gold, silver, or other precious metals or their alloys",crimes against public interest,False,False,,"sets a penalty, gives a definition or rule, or is covered by another article"
+188,"Subsisting and altering trade-mark, trade-names, or service marks",crimes against public interest,False,False,,"sets a penalty, gives a definition or rule, or is covered by another article"
+189,"Unfair competition, fraudulent registration of trade-mark, trade-name or service mark, fraudulent designation of origin, and false description",crimes against public interest,False,False,,"sets a penalty, gives a definition or rule, or is covered by another article"
+190,"Possession, preparation and use of prohibited drugs and maintenance of opium dens",crimes relative to opium and other prohibited drugs,True,False,,repealed (shown in square brackets in the source)
+191,"Keeper, watchman and visitor of opium den",crimes relative to opium and other prohibited drugs,True,False,,repealed (shown in square brackets in the source)
+192,Importation and sale of prohibited drugs,crimes relative to opium and other prohibited drugs,True,False,,repealed (shown in square brackets in the source)
+193,Illegal possession of opium pipe or other paraphernalia for the use of any prohibited drug,crimes relative to opium and other prohibited drugs,True,False,,repealed (shown in square brackets in the source)
+194,Prescribing opium unnecessary for a patient,crimes relative to opium and other prohibited drugs,True,False,,repealed (shown in square brackets in the source)
+195,What acts are punishable in gambling,crimes against public morals,False,False,,"sets a penalty, gives a definition or rule, or is covered by another article"
+196,"Importation, sale and possession of lottery tickets or advertisements",crimes against public morals,False,False,,"sets a penalty, gives a definition or rule, or is covered by another article"
+197,Betting in sports contests,crimes against public morals,False,False,,"sets a penalty, gives a definition or rule, or is covered by another article"
+198,Illegal betting on horse race,crimes against public morals,False,False,,"sets a penalty, gives a definition or rule, or is covered by another article"
+199,Illegal cockfighting,crimes against public morals,False,False,,"sets a penalty, gives a definition or rule, or is covered by another article"
+200,Grave scandal,crimes against public morals,False,True,GRAVE_SCANDAL,
+201,"Immoral doctrines, obscene publications and exhibitions and indecent shows",crimes against public morals,False,True,OBSCENITY,
+202,Vagrants and prostitutes; penalty,crimes against public morals,False,True,PROSTITUTION,
+203,Who are public officers,crimes committed by public officers,False,False,,"sets a penalty, gives a definition or rule, or is covered by another article"
+204,Knowingly rendering unjust judgment,crimes committed by public officers,False,True,UNJUST_JUDGMENT,
+205,Judgment rendered through negligence,crimes committed by public officers,False,True,UNJUST_JUDGMENT,
+206,Unjust interlocutory order,crimes committed by public officers,False,True,UNJUST_INTERLOCUTORY_ORDER,
+207,Malicious delay in the administration of justice,crimes committed by public officers,False,True,MALICIOUS_DELAY,
+208,Prosecution of offenses; negligence and tolerance,crimes committed by public officers,False,True,DERELICTION_OF_DUTY,
+209,Betrayal of trust by an attorney or solicitor,crimes committed by public officers,False,True,BETRAYAL_OF_TRUST_BY_ATTORNEY,
+210,Direct bribery,crimes committed by public officers,False,True,BRIBERY,
+211,Indirect bribery,crimes committed by public officers,False,True,BRIBERY,
+212,Corruption of public officials,crimes committed by public officers,False,True,CORRUPTION_OF_PUBLIC_OFFICIALS,
+213,Frauds against the public treasury and similar offenses,crimes committed by public officers,False,True,FRAUD_AGAINST_PUBLIC_TREASURY,
+214,Other frauds,crimes committed by public officers,False,False,,"sets a penalty, gives a definition or rule, or is covered by another article"
+215,Prohibited transactions,crimes committed by public officers,False,True,PROHIBITED_TRANSACTIONS,
+216,Possession of prohibited interest by a public officer,crimes committed by public officers,False,True,PROHIBITED_INTEREST,
+217,Malversation of public funds or property; Presumption of malversation,crimes committed by public officers,False,True,MALVERSATION,
+218,Failure of accountable officer to render accounts,crimes committed by public officers,False,True,FAILURE_TO_RENDER_ACCOUNTS,
+219,Failure of a responsible public officer to render accounts before leaving the country,crimes committed by public officers,False,False,,"sets a penalty, gives a definition or rule, or is covered by another article"
+220,Illegal use of public funds or property,crimes committed by public officers,False,True,TECHNICAL_MALVERSATION,
+221,Failure to make delivery of public funds or property,crimes committed by public officers,False,False,,"sets a penalty, gives a definition or rule, or is covered by another article"
+222,Officers included in the preceding provisions,crimes committed by public officers,False,False,,"sets a penalty, gives a definition or rule, or is covered by another article"
+223,Conniving with or consenting to evasion,crimes committed by public officers,False,True,INFIDELITY_IN_CUSTODY_OF_PRISONERS,
+224,Evasion through negligence,crimes committed by public officers,False,True,INFIDELITY_IN_CUSTODY_OF_PRISONERS,
+225,Escape of prisoner under the custody of a person not a public officer,crimes committed by public officers,False,True,INFIDELITY_IN_CUSTODY_OF_PRISONERS,
+226,"Removal, concealment or destruction of documents",crimes committed by public officers,False,True,INFIDELITY_IN_CUSTODY_OF_DOCUMENTS,
+227,Officer breaking seal,crimes committed by public officers,False,True,INFIDELITY_IN_CUSTODY_OF_DOCUMENTS,
+228,Opening of closed documents,crimes committed by public officers,False,True,INFIDELITY_IN_CUSTODY_OF_DOCUMENTS,
+229,Revelation of secrets by an officer,crimes committed by public officers,False,True,REVELATION_OF_SECRETS,
+230,Public officer revealing secrets of private individual,crimes committed by public officers,False,False,,"sets a penalty, gives a definition or rule, or is covered by another article"
+231,Open disobedience,crimes committed by public officers,False,True,OPEN_DISOBEDIENCE,
+232,"Disobedience to order of superior officers, when said order was suspended by inferior officer",crimes committed by public officers,False,False,,"sets a penalty, gives a definition or rule, or is covered by another article"
+233,Refusal of assistance,crimes committed by public officers,False,True,REFUSAL_OF_ASSISTANCE,
+234,Refusal to discharge elective office,crimes committed by public officers,False,True,REFUSAL_TO_DISCHARGE_ELECTIVE_OFFICE,
+235,Maltreatment of prisoners,crimes committed by public officers,False,True,MALTREATMENT_OF_PRISONERS,
+236,Anticipation of duties of a public office,crimes committed by public officers,False,False,,"sets a penalty, gives a definition or rule, or is covered by another article"
+237,Prolonging performance of duties and powers,crimes committed by public officers,False,False,,"sets a penalty, gives a definition or rule, or is covered by another article"
+238,Abandonment of office or position,crimes committed by public officers,False,True,ABANDONMENT_OF_OFFICE,
+239,Usurpation of legislative powers,crimes committed by public officers,False,True,USURPATION_OF_POWERS,
+240,Usurpation of executive functions,crimes committed by public officers,False,True,USURPATION_OF_POWERS,
+241,Usurpation of judicial functions,crimes committed by public officers,False,True,USURPATION_OF_POWERS,
+242,Disobeying request for disqualification,crimes committed by public officers,False,False,,"sets a penalty, gives a definition or rule, or is covered by another article"
+243,Orders or requests by executive officers to any judicial authority,crimes committed by public officers,False,False,,"sets a penalty, gives a definition or rule, or is covered by another article"
+244,Unlawful appointments,crimes committed by public officers,False,True,UNLAWFUL_APPOINTMENTS,
+245,Abuses against chastity; Penalties,crimes committed by public officers,False,True,ABUSES_AGAINST_CHASTITY,
+246,Parricide,crimes against persons,False,True,PARRICIDE,
+247,Death or physical injuries inflicted under exceptional circumstances,crimes against persons,False,False,,"sets a penalty, gives a definition or rule, or is covered by another article"
+248,Murder,crimes against persons,False,True,MURDER,
+249,Homicide,crimes against persons,False,True,HOMICIDE,
+250,"Penalty for frustrated parricide, murder or homicide",crimes against persons,False,False,,"sets a penalty, gives a definition or rule, or is covered by another article"
+251,Death caused in a tumultuous affray,crimes against persons,False,True,TUMULTUOUS_AFFRAY,
+252,Physical injuries inflicted in a tumultuous affray,crimes against persons,False,False,,"sets a penalty, gives a definition or rule, or is covered by another article"
+253,Giving assistance to suicide,crimes against persons,False,True,ASSISTANCE_TO_SUICIDE,
+254,Discharge of firearms,crimes against persons,False,True,DISCHARGE_OF_FIREARMS,
+255,Infanticide,crimes against persons,False,True,INFANTICIDE,
+256,Intentional abortion,crimes against persons,False,True,ABORTION,
+257,Unintentional abortion,crimes against persons,False,True,ABORTION,
+258,Abortion practiced by the woman herself of by her parents,crimes against persons,False,False,,"sets a penalty, gives a definition or rule, or is covered by another article"
+259,Abortion practiced by a physician or midwife and dispensing of abortives,crimes against persons,False,False,,"sets a penalty, gives a definition or rule, or is covered by another article"
+260,Responsibility of participants in a duel,crimes against persons,False,True,DUEL,
+261,Challenging to a duel,crimes against persons,False,True,DUEL,
+262,Mutilation,crimes against persons,False,True,MUTILATION,
+263,Serious physical injuries,crimes against persons,False,True,SERIOUS_PHYSICAL_INJURIES,
+264,Administering injurious substances or beverages,crimes against persons,False,True,ADMINISTERING_INJURIOUS_SUBSTANCES,
+265,Less serious physical injuries,crimes against persons,False,True,LESS_SERIOUS_PHYSICAL_INJURIES,
+266,Slight physical injuries and maltreatment,crimes against persons,False,True,SLIGHT_PHYSICAL_INJURIES,
+267,Kidnapping and serious illegal detention,crimes against personal liberty and security,False,True,KIDNAPPING,
+268,Slight illegal detention,crimes against personal liberty and security,False,True,SLIGHT_ILLEGAL_DETENTION,
+269,Unlawful arrest,crimes against personal liberty and security,False,True,UNLAWFUL_ARREST,
+270,Kidnapping and failure to return a minor,crimes against personal liberty and security,False,True,FAILURE_TO_RETURN_A_MINOR,
+271,Inducing a minor to abandon his home,crimes against personal liberty and security,False,True,INDUCING_A_MINOR_TO_ABANDON_HOME,
+272,Slavery,crimes against personal liberty and security,False,True,SLAVERY,
+273,Exploitation of child labor,crimes against personal liberty and security,False,True,EXPLOITATION_OF_CHILD_LABOR,
+274,Services rendered under compulsion in payment of debt,crimes against personal liberty and security,False,True,INVOLUNTARY_SERVITUDE,
+275,Abandonment of person in danger and abandonment of one's own victim,crimes against personal liberty and security,False,True,ABANDONMENT_OF_PERSONS_IN_DANGER,
+276,Abandoning a minor,crimes against personal liberty and security,False,True,ABANDONMENT_OF_MINOR,
+277,Abandonment of minor by person entrusted with his custody; indifference of parents,crimes against personal liberty and security,False,True,ABANDONMENT_OF_MINOR,
+278,Exploitation of minors,crimes against personal liberty and security,False,True,EXPLOITATION_OF_MINORS,
+279,Additional penalties for other offenses,crimes against personal liberty and security,False,False,,"sets a penalty, gives a definition or rule, or is covered by another article"
+280,Qualified trespass to dwelling,crimes against personal liberty and security,False,True,TRESPASS_TO_DWELLING,
+281,Other forms of trespass,crimes against personal liberty and security,False,True,TRESPASS_TO_PROPERTY,
+282,Grave threats,crimes against personal liberty and security,False,True,GRAVE_THREATS,
+283,Light threats,crimes against personal liberty and security,False,True,LIGHT_THREATS,
+284,Bond for good behavior,crimes against personal liberty and security,False,False,,"sets a penalty, gives a definition or rule, or is covered by another article"
+285,Other light threats,crimes against personal liberty and security,False,True,LIGHT_THREATS,
+286,Grave coercions,crimes against personal liberty and security,False,True,GRAVE_COERCION,
+287,Light coercions,crimes against personal liberty and security,False,True,LIGHT_COERCION,
+288,Other similar coercions; (Compulsory purchase of merchandise and payment of wages by means of tokens.),crimes against personal liberty and security,False,False,,"sets a penalty, gives a definition or rule, or is covered by another article"
+289,"Formation, maintenance and prohibition of combination of capital or labor through violence or threats",crimes against personal liberty and security,False,False,,"sets a penalty, gives a definition or rule, or is covered by another article"
+290,Discovering secrets through seizure of correspondence,crimes against personal liberty and security,False,True,DISCOVERING_SECRETS,
+291,Revealing secrets with abuse of office,crimes against personal liberty and security,False,False,,"sets a penalty, gives a definition or rule, or is covered by another article"
+292,Revelation of industrial secrets,crimes against personal liberty and security,False,True,REVELATION_OF_INDUSTRIAL_SECRETS,
+293,Who are guilty of robbery,crimes against property,False,True,ROBBERY,
+294,Robbery with violence against or intimidation of persons; Penalties,crimes against property,False,True,ROBBERY,
+295,"Robbery with physical injuries, committed in an uninhabited place and by a band, or with the use of firearm on a street, road or alley",crimes against property,False,False,,"sets a penalty, gives a definition or rule, or is covered by another article"
+296,Definition of a band and penalty incurred by the members thereof,crimes against property,False,False,,"sets a penalty, gives a definition or rule, or is covered by another article"
+297,Attempted and frustrated robbery committed under certain circumstances,crimes against property,False,False,,"sets a penalty, gives a definition or rule, or is covered by another article"
+298,Execution of deeds by means of violence or intimidation,crimes against property,False,False,,"sets a penalty, gives a definition or rule, or is covered by another article"
+299,Robbery in an inhabited house or public building or edifice devoted to worship,crimes against property,False,True,ROBBERY,
+300,Robbery in an uninhabited place and by a band,crimes against property,False,True,ROBBERY,
+301,"What is an inhabited house, public building or building dedicated to religious worship and their dependencies",crimes against property,False,False,,"sets a penalty, gives a definition or rule, or is covered by another article"
+302,Robbery is an uninhabited place or in a private building,crimes against property,False,False,,"sets a penalty, gives a definition or rule, or is covered by another article"
+303,"Robbery of cereals, fruits, or firewood in an uninhabited place or private building",crimes against property,False,False,,"sets a penalty, gives a definition or rule, or is covered by another article"
+304,Possession of picklocks or similar tools,crimes against property,False,True,POSSESSION_OF_PICKLOCKS,
+305,False keys,crimes against property,False,False,,"sets a penalty, gives a definition or rule, or is covered by another article"
+306,Who are brigands; Penalty,crimes against property,False,True,BRIGANDAGE,
+307,Aiding and abetting a band of brigands,crimes against property,False,False,,"sets a penalty, gives a definition or rule, or is covered by another article"
+308,Who are liable for theft,crimes against property,False,True,THEFT,
+309,Penalties,crimes against property,False,False,,"sets a penalty, gives a definition or rule, or is covered by another article"
+310,Qualified theft,crimes against property,False,True,QUALIFIED_THEFT,
+311,Theft of the property of the National Library and National Museum,crimes against property,False,False,,"sets a penalty, gives a definition or rule, or is covered by another article"
+312,Occupation of real property or usurpation of real rights in property,crimes against property,False,True,USURPATION_OF_REAL_PROPERTY,
+313,Altering boundaries or landmarks,crimes against property,False,True,ALTERING_BOUNDARIES,
+314,Fraudulent insolvency,crimes against property,False,True,FRAUDULENT_INSOLVENCY,
+315,Swindling (estafa),crimes against property,False,True,ESTAFA,
+316,Other forms of swindling,crimes against property,False,False,,"sets a penalty, gives a definition or rule, or is covered by another article"
+317,Swindling a minor,crimes against property,False,False,,"sets a penalty, gives a definition or rule, or is covered by another article"
+318,Other deceits,crimes against property,False,True,OTHER_DECEITS,
+319,"Removal, sale or pledge of mortgaged property",crimes against property,False,True,REMOVAL_OF_MORTGAGED_PROPERTY,
+320,Destructive arson,crimes against property,False,True,ARSON,
+321,Other forms of arson,crimes against property,False,False,,"sets a penalty, gives a definition or rule, or is covered by another article"
+322,Cases of arson not included in the preceding articles,crimes against property,False,False,,"sets a penalty, gives a definition or rule, or is covered by another article"
+323,Arson of property of small value,crimes against property,False,False,,"sets a penalty, gives a definition or rule, or is covered by another article"
+324,Crimes involving destruction,crimes against property,False,False,,"sets a penalty, gives a definition or rule, or is covered by another article"
+325,Burning one's own property as means to commit arson,crimes against property,False,False,,"sets a penalty, gives a definition or rule, or is covered by another article"
+326,Setting fire to property exclusively owned by the offender,crimes against property,False,False,,"sets a penalty, gives a definition or rule, or is covered by another article"
+326-A,In cases where death resulted as a consequence of arson,crimes against property,False,False,,"sets a penalty, gives a definition or rule, or is covered by another article"
+326-B,Prima facie evidence of arson,crimes against property,False,False,,"sets a penalty, gives a definition or rule, or is covered by another article"
+327,Who are liable for malicious mischief,crimes against property,False,True,MALICIOUS_MISCHIEF,
+328,Special cases of malicious mischief,crimes against property,False,True,MALICIOUS_MISCHIEF,
+329,Other mischiefs,crimes against property,False,False,,"sets a penalty, gives a definition or rule, or is covered by another article"
+330,Damage and obstruction to means of communication,crimes against property,False,False,,"sets a penalty, gives a definition or rule, or is covered by another article"
+331,"Destroying or damaging statues, public monuments or paintings",crimes against property,False,False,,"sets a penalty, gives a definition or rule, or is covered by another article"
+332,Persons exempt from criminal liability,crimes against property,False,False,,"sets a penalty, gives a definition or rule, or is covered by another article"
+333,Who are guilty of adultery,crimes against chastity,False,True,ADULTERY,
+334,Concubinage,crimes against chastity,False,True,CONCUBINAGE,
+335,When and how rape is committed,crimes against chastity,False,True,RAPE,
+336,Acts of lasciviousness,crimes against chastity,False,True,ACTS_OF_LASCIVIOUSNESS,
+337,Qualified seduction,crimes against chastity,False,True,SEDUCTION,
+338,Simple seduction,crimes against chastity,False,True,SEDUCTION,
+339,Acts of lasciviousness with the consent of the offended party,crimes against chastity,False,False,,"sets a penalty, gives a definition or rule, or is covered by another article"
+340,Corruption of minors,crimes against chastity,False,True,CORRUPTION_OF_MINORS,
+341,White slave trade,crimes against chastity,False,True,WHITE_SLAVE_TRADE,
+342,Forcible abduction,crimes against chastity,False,True,FORCIBLE_ABDUCTION,
+343,Consented abduction,crimes against chastity,False,True,CONSENTED_ABDUCTION,
+344,"Prosecution of the crimes of adultery, concubinage, seduction, abduction, rape and acts of lasciviousness",crimes against chastity,False,False,,"sets a penalty, gives a definition or rule, or is covered by another article"
+345,Civil liability of persons guilty of crimes against chastity,crimes against chastity,False,False,,"sets a penalty, gives a definition or rule, or is covered by another article"
+346,"Liability of ascendants, guardians, teachers, or other persons entrusted with the custody of the offended party",crimes against chastity,False,False,,"sets a penalty, gives a definition or rule, or is covered by another article"
+347,"Simulation of births, substitution of one child for another and concealment or abandonment of a legitimate child",crimes against the civil status of persons,False,True,SIMULATION_OF_BIRTH,
+348,Usurpation of civil status,crimes against the civil status of persons,False,True,USURPATION_OF_CIVIL_STATUS,
+349,Bigamy,crimes against the civil status of persons,False,True,BIGAMY,
+350,Marriage contracted against provisions of laws,crimes against the civil status of persons,False,True,ILLEGAL_MARRIAGE,
+351,Premature marriages,crimes against the civil status of persons,False,True,PREMATURE_MARRIAGE,
+352,Performance of illegal marriage ceremony,crimes against the civil status of persons,False,True,ILLEGAL_MARRIAGE_CEREMONY,
+353,Definition of libel,crimes against honor,False,True,LIBEL,
+354,Requirement for publicity,crimes against honor,False,False,,"sets a penalty, gives a definition or rule, or is covered by another article"
+355,Libel means by writings or similar means,crimes against honor,False,False,,"sets a penalty, gives a definition or rule, or is covered by another article"
+356,Threatening to publish and offer to present such publication for a compensation,crimes against honor,False,True,THREATENING_TO_PUBLISH,
+357,Prohibited publication of acts referred to in the course of official proceedings,crimes against honor,False,False,,"sets a penalty, gives a definition or rule, or is covered by another article"
+358,Slander,crimes against honor,False,True,SLANDER,
+359,Slander by deed,crimes against honor,False,True,SLANDER_BY_DEED,
+360,Persons responsible,crimes against honor,False,False,,"sets a penalty, gives a definition or rule, or is covered by another article"
+361,Proof of the truth,crimes against honor,False,False,,"sets a penalty, gives a definition or rule, or is covered by another article"
+362,Libelous remarks,crimes against honor,False,False,,"sets a penalty, gives a definition or rule, or is covered by another article"
+363,Incriminating innocent person,crimes against honor,False,True,INCRIMINATING_INNOCENT_PERSON,
+364,Intriguing against honor,crimes against honor,False,True,INTRIGUING_AGAINST_HONOR,
+365,Imprudence and negligence,quasi-offenses,False,True,RECKLESS_IMPRUDENCE,
