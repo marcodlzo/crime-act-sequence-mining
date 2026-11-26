@@ -81,3 +81,102 @@ BOUNCING_CHECKS = re.compile(r"\b(b\.?\s*p\.?|batas pambansa)\s*(blg\.?\s*)?22\b
 ACQUITTAL = re.compile(r"\bacquitted\b|\bacquits\b|\bacquit\s+(the\s+)?accused", re.I)
 # Ways a ruling refers back to the charge instead of naming the offense.
 AS_CHARGED = re.compile(r"\b(as charged|(crimes?|offenses?) charged)\b", re.I)
+CHARGE_SENTENCE = re.compile(
+    r"\bcharged\s+(\w+\s+){0,3}?with\b|\binformations?\s+(for|charging)\b|\bindicted for\b", re.I
+)
+
+# Words that end the part of a dispositive sentence that names the offense.
+OFFENSE_PHRASE_END = re.compile(r"\bsentenc|\bimpos|\bto suffer|\bpenalty|;|\bso ordered", re.I)
+
+# Abbreviations whose final period does not end a sentence.
+ABBREVIATIONS = re.compile(
+    r"\b(No|Nos|Art|Arts|Sec|Secs|Par|Pars|vs|v|Inc|Corp|Co|Jr|Sr|Mr|Mrs|Ms|Dr|Atty|Hon|Engr|Brgy|St|Gen|Col"
+    r"|Lt|Sgt|Capt|Insp|Supt|Blg|Php|Rep|Prov|al|cf|Exh|Exhs|Id|JJ|SAJ|CJ)\."
+)
+# Legal citations such as "R.A." and "G.R.": none of their periods ends a sentence.
+LEGAL_ACRONYMS = re.compile(r"\b(R\.A|P\.D|B\.P|G\.R|A\.M|S\.C|C\.A|E\.O)\.")
+DOTTED_ACRONYM = re.compile(r"\b(?:[A-Za-z]\.){2,}")
+INITIAL = re.compile(r"\b([A-Z])\.(?=\s)")
+SENTENCE_END = re.compile(r"([.!?][\"”’)\]]*)\s+(?=[\"“(\[]?[A-Z])")
+HIDDEN_PERIOD = ""
+
+
+def is_heading(paragraph):
+    text = paragraph.text.strip()
+    return (
+        not paragraph.quoted
+        and 0 < len(text.split()) <= HEADING_MAX_WORDS
+        and not text.endswith((".", ":", ";", ","))
+    )
+
+
+def _first_index(paragraphs, start, test):
+    return next((i for i in range(start, len(paragraphs)) if test(paragraphs[i])), None)
+
+
+def _narrative_end(paragraphs, start):
+    """Where the narrative stops.
+
+    An ending heading if there is one. Otherwise the first sign that the
+    lower courts' rulings or the Supreme Court's own analysis has begun: a
+    quoted dispositive portion, or an opening such as "The appeal lacks merit".
+    """
+    by_heading = _first_index(paragraphs, start, lambda p: is_heading(p) and END_HEADING.search(p.text))
+    if by_heading is not None:
+        return by_heading
+    ends = [
+        _first_index(paragraphs, start, lambda p: p.quoted and DISPOSITIVE_START.match(p.text)),
+        _first_index(paragraphs, start, lambda p: not p.quoted and ANALYSIS_START.match(p.text)),
+    ]
+    ends = [end for end in ends if end is not None]
+    return min(ends) if ends else len(paragraphs)
+
+
+def narrative_range(paragraphs):
+    """(start, end) indexes of the part of the decision that tells what happened."""
+    prosecution = _first_index(paragraphs, 0, lambda p: is_heading(p) and PROSECUTION_HEADING.search(p.text))
+    if prosecution is not None:
+        start = prosecution + 1
+    else:
+        facts = _first_index(paragraphs, 0, lambda p: is_heading(p) and FACTS_HEADING.search(p.text))
+        start = facts + 1 if facts is not None else 0
+    return start, _narrative_end(paragraphs, start)
+
+
+def narrative_paragraphs(paragraphs):
+    """The paragraphs in which the court tells what happened, without charges, testimony Q&A, laws or rulings."""
+    start, end = narrative_range(paragraphs)
+    return [
+        paragraph
+        for paragraph in paragraphs[start:end]
+        if not (paragraph.quoted and NOT_NARRATIVE.search(paragraph.text))
+    ]
+
+
+def charged_offenses(paragraphs, matcher):
+    """Offenses the accused was charged with.
+
+    Read from the paragraphs before the narrative starts, the case captions
+    such as "(For Violation of Section 11 of Republic Act No. 9165)", and the
+    quoted Informations, wherever they are.
+    """
+    start, end = narrative_range(paragraphs)
+    charge_texts = [paragraph.text for paragraph in paragraphs[:start]]
+    charge_texts += [
+        paragraph.text
+        for paragraph in paragraphs[start:]
+        if re.match(r"\(?\s*for\s+(violation|the crime)", paragraph.text, re.I)
+        or re.search(r"contrary to law", paragraph.text, re.I)
+    ]
+    # Older decisions often have no captions and say it in the narrative:
+    # "Appellant was charged with violation of Section 5 ...".
+    charge_texts += [
+        sentence
+        for paragraph in paragraphs[start:end]
+        for sentence in split_sentences(paragraph.text)
+        if CHARGE_SENTENCE.search(sentence)
+    ]
+    text = " ".join(charge_texts)
+    return list(dict.fromkeys(matcher.labels(text) + statute_offenses(text)))
+
+
