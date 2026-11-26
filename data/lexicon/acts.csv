@@ -1,0 +1,759 @@
+alias,label,category,source,ngram_len
+drinking session,DRINKING,before the crime,hand-curated from SC decisions,2
+drinking spree,DRINKING,before the crime,hand-curated from SC decisions,2
+had a drinking,DRINKING,before the crime,hand-curated from SC decisions,3
+were drinking,DRINKING,before the crime,hand-curated from SC decisions,2
+was drinking,DRINKING,before the crime,hand-curated from SC decisions,2
+drinking liquor,DRINKING,before the crime,hand-curated from SC decisions,2
+drinking gin,DRINKING,before the crime,hand-curated from SC decisions,2
+drinking beer,DRINKING,before the crime,hand-curated from SC decisions,2
+drinking tuba,DRINKING,before the crime,hand-curated from SC decisions,2
+drank,DRINKING,before the crime,hand-curated from SC decisions,1
+was drunk,DRINKING,before the crime,hand-curated from SC decisions,2
+were drunk,DRINKING,before the crime,hand-curated from SC decisions,2
+intoxicated,DRINKING,before the crime,hand-curated from SC decisions,1
+an argument ensued,ARGUMENT,before the crime,hand-curated from SC decisions,3
+argument ensued,ARGUMENT,before the crime,hand-curated from SC decisions,2
+heated argument,ARGUMENT,before the crime,hand-curated from SC decisions,2
+had an argument,ARGUMENT,before the crime,hand-curated from SC decisions,3
+had a heated argument,ARGUMENT,before the crime,hand-curated from SC decisions,4
+quarrel,ARGUMENT,before the crime,hand-curated from SC decisions,1
+quarreled,ARGUMENT,before the crime,hand-curated from SC decisions,1
+quarrelled,ARGUMENT,before the crime,hand-curated from SC decisions,1
+quarreling,ARGUMENT,before the crime,hand-curated from SC decisions,1
+altercation,ARGUMENT,before the crime,hand-curated from SC decisions,1
+had a fight,ARGUMENT,before the crime,hand-curated from SC decisions,3
+a fight ensued,ARGUMENT,before the crime,hand-curated from SC decisions,3
+commotion,ARGUMENT,before the crime,hand-curated from SC decisions,1
+heated exchange,ARGUMENT,before the crime,hand-curated from SC decisions,2
+armed with a gun,ARMED,before the crime,hand-curated from SC decisions,4
+armed with a knife,ARMED,before the crime,hand-curated from SC decisions,4
+armed with a bolo,ARMED,before the crime,hand-curated from SC decisions,4
+armed with a pistol,ARMED,before the crime,hand-curated from SC decisions,4
+armed with a firearm,ARMED,before the crime,hand-curated from SC decisions,4
+armed with a handgun,ARMED,before the crime,hand-curated from SC decisions,4
+armed with a ice pick,ARMED,before the crime,hand-curated from SC decisions,5
+armed with a kitchen knife,ARMED,before the crime,hand-curated from SC decisions,5
+armed with a revolver,ARMED,before the crime,hand-curated from SC decisions,4
+armed with an gun,ARMED,before the crime,hand-curated from SC decisions,4
+armed with an knife,ARMED,before the crime,hand-curated from SC decisions,4
+armed with an bolo,ARMED,before the crime,hand-curated from SC decisions,4
+armed with an pistol,ARMED,before the crime,hand-curated from SC decisions,4
+armed with an firearm,ARMED,before the crime,hand-curated from SC decisions,4
+armed with an handgun,ARMED,before the crime,hand-curated from SC decisions,4
+armed with an ice pick,ARMED,before the crime,hand-curated from SC decisions,5
+armed with an kitchen knife,ARMED,before the crime,hand-curated from SC decisions,5
+armed with an revolver,ARMED,before the crime,hand-curated from SC decisions,4
+carrying a gun,ARMED,before the crime,hand-curated from SC decisions,3
+carrying a knife,ARMED,before the crime,hand-curated from SC decisions,3
+carrying a bolo,ARMED,before the crime,hand-curated from SC decisions,3
+carrying a pistol,ARMED,before the crime,hand-curated from SC decisions,3
+carrying a firearm,ARMED,before the crime,hand-curated from SC decisions,3
+carrying a handgun,ARMED,before the crime,hand-curated from SC decisions,3
+carrying a ice pick,ARMED,before the crime,hand-curated from SC decisions,4
+carrying a kitchen knife,ARMED,before the crime,hand-curated from SC decisions,4
+carrying a revolver,ARMED,before the crime,hand-curated from SC decisions,3
+stabbed,STABBING,violence,hand-curated from SC decisions,1
+stabbing,STABBING,violence,hand-curated from SC decisions,1
+hacked,HACKING,violence,hand-curated from SC decisions,1
+hacking,HACKING,violence,hand-curated from SC decisions,1
+shot,SHOOTING,violence,hand-curated from SC decisions,1
+shoot,SHOOTING,violence,hand-curated from SC decisions,1
+shoots,SHOOTING,violence,hand-curated from SC decisions,1
+shooting,SHOOTING,violence,hand-curated from SC decisions,1
+fired at,SHOOTING,violence,hand-curated from SC decisions,2
+fired his gun,SHOOTING,violence,hand-curated from SC decisions,3
+fired a gun,SHOOTING,violence,hand-curated from SC decisions,3
+fired the gun,SHOOTING,violence,hand-curated from SC decisions,3
+fired his firearm,SHOOTING,violence,hand-curated from SC decisions,3
+gunned down,SHOOTING,violence,hand-curated from SC decisions,2
+hit him,HITTING,violence,hand-curated from SC decisions,2
+hit her,HITTING,violence,hand-curated from SC decisions,2
+hit them,HITTING,violence,hand-curated from SC decisions,2
+hit the victim,HITTING,violence,hand-curated from SC decisions,3
+struck him,HITTING,violence,hand-curated from SC decisions,2
+struck her,HITTING,violence,hand-curated from SC decisions,2
+struck them,HITTING,violence,hand-curated from SC decisions,2
+struck the victim,HITTING,violence,hand-curated from SC decisions,3
+clubbed him,HITTING,violence,hand-curated from SC decisions,2
+clubbed her,HITTING,violence,hand-curated from SC decisions,2
+clubbed them,HITTING,violence,hand-curated from SC decisions,2
+clubbed the victim,HITTING,violence,hand-curated from SC decisions,3
+bludgeoned him,HITTING,violence,hand-curated from SC decisions,2
+bludgeoned her,HITTING,violence,hand-curated from SC decisions,2
+bludgeoned them,HITTING,violence,hand-curated from SC decisions,2
+bludgeoned the victim,HITTING,violence,hand-curated from SC decisions,3
+hit his head,HITTING,violence,hand-curated from SC decisions,3
+hit her head,HITTING,violence,hand-curated from SC decisions,3
+struck his head,HITTING,violence,hand-curated from SC decisions,3
+struck her head,HITTING,violence,hand-curated from SC decisions,3
+punched,MAULING,violence,hand-curated from SC decisions,1
+punching,MAULING,violence,hand-curated from SC decisions,1
+boxed,MAULING,violence,hand-curated from SC decisions,1
+mauled,MAULING,violence,hand-curated from SC decisions,1
+mauling,MAULING,violence,hand-curated from SC decisions,1
+kicked,MAULING,violence,hand-curated from SC decisions,1
+kicking,MAULING,violence,hand-curated from SC decisions,1
+beat him,MAULING,violence,hand-curated from SC decisions,2
+beat her,MAULING,violence,hand-curated from SC decisions,2
+beat them,MAULING,violence,hand-curated from SC decisions,2
+beaten,MAULING,violence,hand-curated from SC decisions,1
+fistfight,MAULING,violence,hand-curated from SC decisions,1
+fist fight,MAULING,violence,hand-curated from SC decisions,2
+strangled,STRANGLING,violence,hand-curated from SC decisions,1
+strangling,STRANGLING,violence,hand-curated from SC decisions,1
+strangulation,STRANGLING,violence,hand-curated from SC decisions,1
+choked,STRANGLING,violence,hand-curated from SC decisions,1
+choking,STRANGLING,violence,hand-curated from SC decisions,1
+removed her,UNDRESSING,sexual,hand-curated from SC decisions,2
+took off her,UNDRESSING,sexual,hand-curated from SC decisions,3
+pulled down her,UNDRESSING,sexual,hand-curated from SC decisions,3
+removed his pants,UNDRESSING,sexual,hand-curated from SC decisions,3
+removed his shorts,UNDRESSING,sexual,hand-curated from SC decisions,3
+removed his underwear,UNDRESSING,sexual,hand-curated from SC decisions,3
+pulled down his,UNDRESSING,sexual,hand-curated from SC decisions,3
+undressed,UNDRESSING,sexual,hand-curated from SC decisions,1
+undress her,UNDRESSING,sexual,hand-curated from SC decisions,2
+lying naked,UNDRESSING,sexual,hand-curated from SC decisions,2
+naked,UNDRESSING,sexual,hand-curated from SC decisions,1
+inserted his penis,SEXUAL_ASSAULT,sexual,hand-curated from SC decisions,3
+insert his penis,SEXUAL_ASSAULT,sexual,hand-curated from SC decisions,3
+inserting his penis,SEXUAL_ASSAULT,sexual,hand-curated from SC decisions,3
+inserted his finger,SEXUAL_ASSAULT,sexual,hand-curated from SC decisions,3
+inserted his fingers,SEXUAL_ASSAULT,sexual,hand-curated from SC decisions,3
+inserting his finger,SEXUAL_ASSAULT,sexual,hand-curated from SC decisions,3
+inserting his fingers,SEXUAL_ASSAULT,sexual,hand-curated from SC decisions,3
+had carnal knowledge,SEXUAL_ASSAULT,sexual,hand-curated from SC decisions,3
+carnal knowledge of,SEXUAL_ASSAULT,sexual,hand-curated from SC decisions,3
+had sexual intercourse,SEXUAL_ASSAULT,sexual,hand-curated from SC decisions,3
+sexual intercourse with,SEXUAL_ASSAULT,sexual,hand-curated from SC decisions,3
+raped,SEXUAL_ASSAULT,sexual,hand-curated from SC decisions,1
+raped her,SEXUAL_ASSAULT,sexual,hand-curated from SC decisions,2
+mounted her,SEXUAL_ASSAULT,sexual,hand-curated from SC decisions,2
+went on top of her,SEXUAL_ASSAULT,sexual,hand-curated from SC decisions,5
+on top of her,SEXUAL_ASSAULT,sexual,hand-curated from SC decisions,4
+kissed,LASCIVIOUS_ACT,sexual,hand-curated from SC decisions,1
+kissing,LASCIVIOUS_ACT,sexual,hand-curated from SC decisions,1
+fondled,LASCIVIOUS_ACT,sexual,hand-curated from SC decisions,1
+fondling,LASCIVIOUS_ACT,sexual,hand-curated from SC decisions,1
+mashed her breasts,LASCIVIOUS_ACT,sexual,hand-curated from SC decisions,3
+touched her breast,LASCIVIOUS_ACT,sexual,hand-curated from SC decisions,3
+touched her breasts,LASCIVIOUS_ACT,sexual,hand-curated from SC decisions,3
+touched her vagina,LASCIVIOUS_ACT,sexual,hand-curated from SC decisions,3
+touched her private,LASCIVIOUS_ACT,sexual,hand-curated from SC decisions,3
+touched my breast,LASCIVIOUS_ACT,sexual,hand-curated from SC decisions,3
+touched her thighs,LASCIVIOUS_ACT,sexual,hand-curated from SC decisions,3
+licked,LASCIVIOUS_ACT,sexual,hand-curated from SC decisions,1
+pregnant,PREGNANCY,sexual,hand-curated from SC decisions,1
+gave birth,PREGNANCY,sexual,hand-curated from SC decisions,2
+took his bag,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+took his wallet,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+took his cellphone,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+took his cell phone,TAKING_PROPERTY,property,hand-curated from SC decisions,4
+took his mobile phone,TAKING_PROPERTY,property,hand-curated from SC decisions,4
+took his money,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+took his cash,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+took his necklace,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+took his jewelry,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+took his bracelet,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+took his ring,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+took his watch,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+took his purse,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+took his motorcycle,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+took his belongings,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+took his valuables,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+took his earrings,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+took her bag,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+took her wallet,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+took her cellphone,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+took her cell phone,TAKING_PROPERTY,property,hand-curated from SC decisions,4
+took her mobile phone,TAKING_PROPERTY,property,hand-curated from SC decisions,4
+took her money,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+took her cash,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+took her necklace,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+took her jewelry,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+took her bracelet,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+took her ring,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+took her watch,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+took her purse,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+took her motorcycle,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+took her belongings,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+took her valuables,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+took her earrings,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+took their bag,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+took their wallet,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+took their cellphone,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+took their cell phone,TAKING_PROPERTY,property,hand-curated from SC decisions,4
+took their mobile phone,TAKING_PROPERTY,property,hand-curated from SC decisions,4
+took their money,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+took their cash,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+took their necklace,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+took their jewelry,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+took their bracelet,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+took their ring,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+took their watch,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+took their purse,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+took their motorcycle,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+took their belongings,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+took their valuables,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+took their earrings,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+took the bag,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+took the wallet,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+took the cellphone,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+took the cell phone,TAKING_PROPERTY,property,hand-curated from SC decisions,4
+took the mobile phone,TAKING_PROPERTY,property,hand-curated from SC decisions,4
+took the money,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+took the cash,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+took the necklace,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+took the jewelry,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+took the bracelet,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+took the ring,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+took the watch,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+took the purse,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+took the motorcycle,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+took the belongings,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+took the valuables,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+took the earrings,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+took bag,TAKING_PROPERTY,property,hand-curated from SC decisions,2
+took wallet,TAKING_PROPERTY,property,hand-curated from SC decisions,2
+took cellphone,TAKING_PROPERTY,property,hand-curated from SC decisions,2
+took cell phone,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+took mobile phone,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+took money,TAKING_PROPERTY,property,hand-curated from SC decisions,2
+took cash,TAKING_PROPERTY,property,hand-curated from SC decisions,2
+took necklace,TAKING_PROPERTY,property,hand-curated from SC decisions,2
+took jewelry,TAKING_PROPERTY,property,hand-curated from SC decisions,2
+took bracelet,TAKING_PROPERTY,property,hand-curated from SC decisions,2
+took ring,TAKING_PROPERTY,property,hand-curated from SC decisions,2
+took watch,TAKING_PROPERTY,property,hand-curated from SC decisions,2
+took purse,TAKING_PROPERTY,property,hand-curated from SC decisions,2
+took motorcycle,TAKING_PROPERTY,property,hand-curated from SC decisions,2
+took belongings,TAKING_PROPERTY,property,hand-curated from SC decisions,2
+took valuables,TAKING_PROPERTY,property,hand-curated from SC decisions,2
+took earrings,TAKING_PROPERTY,property,hand-curated from SC decisions,2
+grabbed his bag,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+grabbed his wallet,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+grabbed his cellphone,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+grabbed his cell phone,TAKING_PROPERTY,property,hand-curated from SC decisions,4
+grabbed his mobile phone,TAKING_PROPERTY,property,hand-curated from SC decisions,4
+grabbed his money,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+grabbed his cash,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+grabbed his necklace,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+grabbed his jewelry,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+grabbed his bracelet,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+grabbed his ring,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+grabbed his watch,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+grabbed his purse,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+grabbed his motorcycle,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+grabbed his belongings,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+grabbed his valuables,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+grabbed his earrings,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+grabbed her bag,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+grabbed her wallet,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+grabbed her cellphone,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+grabbed her cell phone,TAKING_PROPERTY,property,hand-curated from SC decisions,4
+grabbed her mobile phone,TAKING_PROPERTY,property,hand-curated from SC decisions,4
+grabbed her money,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+grabbed her cash,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+grabbed her necklace,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+grabbed her jewelry,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+grabbed her bracelet,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+grabbed her ring,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+grabbed her watch,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+grabbed her purse,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+grabbed her motorcycle,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+grabbed her belongings,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+grabbed her valuables,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+grabbed her earrings,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+grabbed their bag,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+grabbed their wallet,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+grabbed their cellphone,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+grabbed their cell phone,TAKING_PROPERTY,property,hand-curated from SC decisions,4
+grabbed their mobile phone,TAKING_PROPERTY,property,hand-curated from SC decisions,4
+grabbed their money,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+grabbed their cash,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+grabbed their necklace,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+grabbed their jewelry,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+grabbed their bracelet,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+grabbed their ring,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+grabbed their watch,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+grabbed their purse,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+grabbed their motorcycle,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+grabbed their belongings,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+grabbed their valuables,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+grabbed their earrings,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+grabbed the bag,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+grabbed the wallet,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+grabbed the cellphone,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+grabbed the cell phone,TAKING_PROPERTY,property,hand-curated from SC decisions,4
+grabbed the mobile phone,TAKING_PROPERTY,property,hand-curated from SC decisions,4
+grabbed the money,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+grabbed the cash,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+grabbed the necklace,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+grabbed the jewelry,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+grabbed the bracelet,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+grabbed the ring,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+grabbed the watch,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+grabbed the purse,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+grabbed the motorcycle,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+grabbed the belongings,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+grabbed the valuables,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+grabbed the earrings,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+grabbed bag,TAKING_PROPERTY,property,hand-curated from SC decisions,2
+grabbed wallet,TAKING_PROPERTY,property,hand-curated from SC decisions,2
+grabbed cellphone,TAKING_PROPERTY,property,hand-curated from SC decisions,2
+grabbed cell phone,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+grabbed mobile phone,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+grabbed money,TAKING_PROPERTY,property,hand-curated from SC decisions,2
+grabbed cash,TAKING_PROPERTY,property,hand-curated from SC decisions,2
+grabbed necklace,TAKING_PROPERTY,property,hand-curated from SC decisions,2
+grabbed jewelry,TAKING_PROPERTY,property,hand-curated from SC decisions,2
+grabbed bracelet,TAKING_PROPERTY,property,hand-curated from SC decisions,2
+grabbed ring,TAKING_PROPERTY,property,hand-curated from SC decisions,2
+grabbed watch,TAKING_PROPERTY,property,hand-curated from SC decisions,2
+grabbed purse,TAKING_PROPERTY,property,hand-curated from SC decisions,2
+grabbed motorcycle,TAKING_PROPERTY,property,hand-curated from SC decisions,2
+grabbed belongings,TAKING_PROPERTY,property,hand-curated from SC decisions,2
+grabbed valuables,TAKING_PROPERTY,property,hand-curated from SC decisions,2
+grabbed earrings,TAKING_PROPERTY,property,hand-curated from SC decisions,2
+snatched his bag,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+snatched his wallet,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+snatched his cellphone,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+snatched his cell phone,TAKING_PROPERTY,property,hand-curated from SC decisions,4
+snatched his mobile phone,TAKING_PROPERTY,property,hand-curated from SC decisions,4
+snatched his money,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+snatched his cash,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+snatched his necklace,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+snatched his jewelry,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+snatched his bracelet,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+snatched his ring,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+snatched his watch,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+snatched his purse,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+snatched his motorcycle,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+snatched his belongings,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+snatched his valuables,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+snatched his earrings,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+snatched her bag,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+snatched her wallet,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+snatched her cellphone,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+snatched her cell phone,TAKING_PROPERTY,property,hand-curated from SC decisions,4
+snatched her mobile phone,TAKING_PROPERTY,property,hand-curated from SC decisions,4
+snatched her money,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+snatched her cash,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+snatched her necklace,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+snatched her jewelry,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+snatched her bracelet,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+snatched her ring,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+snatched her watch,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+snatched her purse,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+snatched her motorcycle,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+snatched her belongings,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+snatched her valuables,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+snatched her earrings,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+snatched their bag,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+snatched their wallet,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+snatched their cellphone,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+snatched their cell phone,TAKING_PROPERTY,property,hand-curated from SC decisions,4
+snatched their mobile phone,TAKING_PROPERTY,property,hand-curated from SC decisions,4
+snatched their money,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+snatched their cash,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+snatched their necklace,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+snatched their jewelry,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+snatched their bracelet,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+snatched their ring,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+snatched their watch,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+snatched their purse,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+snatched their motorcycle,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+snatched their belongings,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+snatched their valuables,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+snatched their earrings,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+snatched the bag,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+snatched the wallet,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+snatched the cellphone,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+snatched the cell phone,TAKING_PROPERTY,property,hand-curated from SC decisions,4
+snatched the mobile phone,TAKING_PROPERTY,property,hand-curated from SC decisions,4
+snatched the money,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+snatched the cash,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+snatched the necklace,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+snatched the jewelry,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+snatched the bracelet,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+snatched the ring,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+snatched the watch,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+snatched the purse,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+snatched the motorcycle,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+snatched the belongings,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+snatched the valuables,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+snatched the earrings,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+snatched bag,TAKING_PROPERTY,property,hand-curated from SC decisions,2
+snatched wallet,TAKING_PROPERTY,property,hand-curated from SC decisions,2
+snatched cellphone,TAKING_PROPERTY,property,hand-curated from SC decisions,2
+snatched cell phone,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+snatched mobile phone,TAKING_PROPERTY,property,hand-curated from SC decisions,3
+snatched money,TAKING_PROPERTY,property,hand-curated from SC decisions,2
+snatched cash,TAKING_PROPERTY,property,hand-curated from SC decisions,2
+snatched necklace,TAKING_PROPERTY,property,hand-curated from SC decisions,2
+snatched jewelry,TAKING_PROPERTY,property,hand-curated from SC decisions,2
+snatched bracelet,TAKING_PROPERTY,property,hand-curated from SC decisions,2
+snatched ring,TAKING_PROPERTY,property,hand-curated from SC decisions,2
+snatched watch,TAKING_PROPERTY,property,hand-curated from SC decisions,2
+snatched purse,TAKING_PROPERTY,property,hand-curated from SC decisions,2
+snatched motorcycle,TAKING_PROPERTY,property,hand-curated from SC decisions,2
+snatched belongings,TAKING_PROPERTY,property,hand-curated from SC decisions,2
+snatched valuables,TAKING_PROPERTY,property,hand-curated from SC decisions,2
+snatched earrings,TAKING_PROPERTY,property,hand-curated from SC decisions,2
+snatched,TAKING_PROPERTY,property,hand-curated from SC decisions,1
+snatching,TAKING_PROPERTY,property,hand-curated from SC decisions,1
+divested,TAKING_PROPERTY,property,hand-curated from SC decisions,1
+carted away,TAKING_PROPERTY,property,hand-curated from SC decisions,2
+took away,TAKING_PROPERTY,property,hand-curated from SC decisions,2
+stole,TAKING_PROPERTY,property,hand-curated from SC decisions,1
+declared a hold up,DECLARING_HOLDUP,property,hand-curated from SC decisions,4
+announced a hold up,DECLARING_HOLDUP,property,hand-curated from SC decisions,4
+this is a hold up,DECLARING_HOLDUP,property,hand-curated from SC decisions,5
+hold up,DECLARING_HOLDUP,property,hand-curated from SC decisions,2
+holdup,DECLARING_HOLDUP,property,hand-curated from SC decisions,1
+entered his house,ENTERING_DWELLING,property,hand-curated from SC decisions,3
+entered his room,ENTERING_DWELLING,property,hand-curated from SC decisions,3
+entered his home,ENTERING_DWELLING,property,hand-curated from SC decisions,3
+entered his store,ENTERING_DWELLING,property,hand-curated from SC decisions,3
+entered his residence,ENTERING_DWELLING,property,hand-curated from SC decisions,3
+entered his compound,ENTERING_DWELLING,property,hand-curated from SC decisions,3
+entered his yard,ENTERING_DWELLING,property,hand-curated from SC decisions,3
+entered her house,ENTERING_DWELLING,property,hand-curated from SC decisions,3
+entered her room,ENTERING_DWELLING,property,hand-curated from SC decisions,3
+entered her home,ENTERING_DWELLING,property,hand-curated from SC decisions,3
+entered her store,ENTERING_DWELLING,property,hand-curated from SC decisions,3
+entered her residence,ENTERING_DWELLING,property,hand-curated from SC decisions,3
+entered her compound,ENTERING_DWELLING,property,hand-curated from SC decisions,3
+entered her yard,ENTERING_DWELLING,property,hand-curated from SC decisions,3
+entered their house,ENTERING_DWELLING,property,hand-curated from SC decisions,3
+entered their room,ENTERING_DWELLING,property,hand-curated from SC decisions,3
+entered their home,ENTERING_DWELLING,property,hand-curated from SC decisions,3
+entered their store,ENTERING_DWELLING,property,hand-curated from SC decisions,3
+entered their residence,ENTERING_DWELLING,property,hand-curated from SC decisions,3
+entered their compound,ENTERING_DWELLING,property,hand-curated from SC decisions,3
+entered their yard,ENTERING_DWELLING,property,hand-curated from SC decisions,3
+entered the house,ENTERING_DWELLING,property,hand-curated from SC decisions,3
+entered the room,ENTERING_DWELLING,property,hand-curated from SC decisions,3
+entered the home,ENTERING_DWELLING,property,hand-curated from SC decisions,3
+entered the store,ENTERING_DWELLING,property,hand-curated from SC decisions,3
+entered the residence,ENTERING_DWELLING,property,hand-curated from SC decisions,3
+entered the compound,ENTERING_DWELLING,property,hand-curated from SC decisions,3
+entered the yard,ENTERING_DWELLING,property,hand-curated from SC decisions,3
+barged into his house,ENTERING_DWELLING,property,hand-curated from SC decisions,4
+barged into his room,ENTERING_DWELLING,property,hand-curated from SC decisions,4
+barged into his home,ENTERING_DWELLING,property,hand-curated from SC decisions,4
+barged into his store,ENTERING_DWELLING,property,hand-curated from SC decisions,4
+barged into his residence,ENTERING_DWELLING,property,hand-curated from SC decisions,4
+barged into his compound,ENTERING_DWELLING,property,hand-curated from SC decisions,4
+barged into his yard,ENTERING_DWELLING,property,hand-curated from SC decisions,4
+barged into her house,ENTERING_DWELLING,property,hand-curated from SC decisions,4
+barged into her room,ENTERING_DWELLING,property,hand-curated from SC decisions,4
+barged into her home,ENTERING_DWELLING,property,hand-curated from SC decisions,4
+barged into her store,ENTERING_DWELLING,property,hand-curated from SC decisions,4
+barged into her residence,ENTERING_DWELLING,property,hand-curated from SC decisions,4
+barged into her compound,ENTERING_DWELLING,property,hand-curated from SC decisions,4
+barged into her yard,ENTERING_DWELLING,property,hand-curated from SC decisions,4
+barged into their house,ENTERING_DWELLING,property,hand-curated from SC decisions,4
+barged into their room,ENTERING_DWELLING,property,hand-curated from SC decisions,4
+barged into their home,ENTERING_DWELLING,property,hand-curated from SC decisions,4
+barged into their store,ENTERING_DWELLING,property,hand-curated from SC decisions,4
+barged into their residence,ENTERING_DWELLING,property,hand-curated from SC decisions,4
+barged into their compound,ENTERING_DWELLING,property,hand-curated from SC decisions,4
+barged into their yard,ENTERING_DWELLING,property,hand-curated from SC decisions,4
+barged into the house,ENTERING_DWELLING,property,hand-curated from SC decisions,4
+barged into the room,ENTERING_DWELLING,property,hand-curated from SC decisions,4
+barged into the home,ENTERING_DWELLING,property,hand-curated from SC decisions,4
+barged into the store,ENTERING_DWELLING,property,hand-curated from SC decisions,4
+barged into the residence,ENTERING_DWELLING,property,hand-curated from SC decisions,4
+barged into the compound,ENTERING_DWELLING,property,hand-curated from SC decisions,4
+barged into the yard,ENTERING_DWELLING,property,hand-curated from SC decisions,4
+broke into his house,ENTERING_DWELLING,property,hand-curated from SC decisions,4
+broke into his room,ENTERING_DWELLING,property,hand-curated from SC decisions,4
+broke into his home,ENTERING_DWELLING,property,hand-curated from SC decisions,4
+broke into his store,ENTERING_DWELLING,property,hand-curated from SC decisions,4
+broke into his residence,ENTERING_DWELLING,property,hand-curated from SC decisions,4
+broke into his compound,ENTERING_DWELLING,property,hand-curated from SC decisions,4
+broke into his yard,ENTERING_DWELLING,property,hand-curated from SC decisions,4
+broke into her house,ENTERING_DWELLING,property,hand-curated from SC decisions,4
+broke into her room,ENTERING_DWELLING,property,hand-curated from SC decisions,4
+broke into her home,ENTERING_DWELLING,property,hand-curated from SC decisions,4
+broke into her store,ENTERING_DWELLING,property,hand-curated from SC decisions,4
+broke into her residence,ENTERING_DWELLING,property,hand-curated from SC decisions,4
+broke into her compound,ENTERING_DWELLING,property,hand-curated from SC decisions,4
+broke into her yard,ENTERING_DWELLING,property,hand-curated from SC decisions,4
+broke into their house,ENTERING_DWELLING,property,hand-curated from SC decisions,4
+broke into their room,ENTERING_DWELLING,property,hand-curated from SC decisions,4
+broke into their home,ENTERING_DWELLING,property,hand-curated from SC decisions,4
+broke into their store,ENTERING_DWELLING,property,hand-curated from SC decisions,4
+broke into their residence,ENTERING_DWELLING,property,hand-curated from SC decisions,4
+broke into their compound,ENTERING_DWELLING,property,hand-curated from SC decisions,4
+broke into their yard,ENTERING_DWELLING,property,hand-curated from SC decisions,4
+broke into the house,ENTERING_DWELLING,property,hand-curated from SC decisions,4
+broke into the room,ENTERING_DWELLING,property,hand-curated from SC decisions,4
+broke into the home,ENTERING_DWELLING,property,hand-curated from SC decisions,4
+broke into the store,ENTERING_DWELLING,property,hand-curated from SC decisions,4
+broke into the residence,ENTERING_DWELLING,property,hand-curated from SC decisions,4
+broke into the compound,ENTERING_DWELLING,property,hand-curated from SC decisions,4
+broke into the yard,ENTERING_DWELLING,property,hand-curated from SC decisions,4
+forcibly entered,ENTERING_DWELLING,property,hand-curated from SC decisions,2
+barged into,ENTERING_DWELLING,property,hand-curated from SC decisions,2
+broke into,ENTERING_DWELLING,property,hand-curated from SC decisions,2
+destroyed the door,ENTERING_DWELLING,property,hand-curated from SC decisions,3
+forced open,ENTERING_DWELLING,property,hand-curated from SC decisions,2
+pointed a gun,THREATENING_WITH_WEAPON,coercion,hand-curated from SC decisions,3
+pointed a knife,THREATENING_WITH_WEAPON,coercion,hand-curated from SC decisions,3
+pointed a bolo,THREATENING_WITH_WEAPON,coercion,hand-curated from SC decisions,3
+pointed a firearm,THREATENING_WITH_WEAPON,coercion,hand-curated from SC decisions,3
+pointed a pistol,THREATENING_WITH_WEAPON,coercion,hand-curated from SC decisions,3
+pointed a ice pick,THREATENING_WITH_WEAPON,coercion,hand-curated from SC decisions,4
+pointed his gun,THREATENING_WITH_WEAPON,coercion,hand-curated from SC decisions,3
+pointed his knife,THREATENING_WITH_WEAPON,coercion,hand-curated from SC decisions,3
+pointed his bolo,THREATENING_WITH_WEAPON,coercion,hand-curated from SC decisions,3
+pointed his firearm,THREATENING_WITH_WEAPON,coercion,hand-curated from SC decisions,3
+pointed his pistol,THREATENING_WITH_WEAPON,coercion,hand-curated from SC decisions,3
+pointed his ice pick,THREATENING_WITH_WEAPON,coercion,hand-curated from SC decisions,4
+pointed the gun,THREATENING_WITH_WEAPON,coercion,hand-curated from SC decisions,3
+pointed the knife,THREATENING_WITH_WEAPON,coercion,hand-curated from SC decisions,3
+pointed the bolo,THREATENING_WITH_WEAPON,coercion,hand-curated from SC decisions,3
+pointed the firearm,THREATENING_WITH_WEAPON,coercion,hand-curated from SC decisions,3
+pointed the pistol,THREATENING_WITH_WEAPON,coercion,hand-curated from SC decisions,3
+pointed the ice pick,THREATENING_WITH_WEAPON,coercion,hand-curated from SC decisions,4
+poked a gun,THREATENING_WITH_WEAPON,coercion,hand-curated from SC decisions,3
+poked a knife,THREATENING_WITH_WEAPON,coercion,hand-curated from SC decisions,3
+poked a bolo,THREATENING_WITH_WEAPON,coercion,hand-curated from SC decisions,3
+poked a firearm,THREATENING_WITH_WEAPON,coercion,hand-curated from SC decisions,3
+poked a pistol,THREATENING_WITH_WEAPON,coercion,hand-curated from SC decisions,3
+poked a ice pick,THREATENING_WITH_WEAPON,coercion,hand-curated from SC decisions,4
+poked his gun,THREATENING_WITH_WEAPON,coercion,hand-curated from SC decisions,3
+poked his knife,THREATENING_WITH_WEAPON,coercion,hand-curated from SC decisions,3
+poked his bolo,THREATENING_WITH_WEAPON,coercion,hand-curated from SC decisions,3
+poked his firearm,THREATENING_WITH_WEAPON,coercion,hand-curated from SC decisions,3
+poked his pistol,THREATENING_WITH_WEAPON,coercion,hand-curated from SC decisions,3
+poked his ice pick,THREATENING_WITH_WEAPON,coercion,hand-curated from SC decisions,4
+poked the gun,THREATENING_WITH_WEAPON,coercion,hand-curated from SC decisions,3
+poked the knife,THREATENING_WITH_WEAPON,coercion,hand-curated from SC decisions,3
+poked the bolo,THREATENING_WITH_WEAPON,coercion,hand-curated from SC decisions,3
+poked the firearm,THREATENING_WITH_WEAPON,coercion,hand-curated from SC decisions,3
+poked the pistol,THREATENING_WITH_WEAPON,coercion,hand-curated from SC decisions,3
+poked the ice pick,THREATENING_WITH_WEAPON,coercion,hand-curated from SC decisions,4
+aimed a gun,THREATENING_WITH_WEAPON,coercion,hand-curated from SC decisions,3
+aimed a knife,THREATENING_WITH_WEAPON,coercion,hand-curated from SC decisions,3
+aimed a bolo,THREATENING_WITH_WEAPON,coercion,hand-curated from SC decisions,3
+aimed a firearm,THREATENING_WITH_WEAPON,coercion,hand-curated from SC decisions,3
+aimed a pistol,THREATENING_WITH_WEAPON,coercion,hand-curated from SC decisions,3
+aimed a ice pick,THREATENING_WITH_WEAPON,coercion,hand-curated from SC decisions,4
+aimed his gun,THREATENING_WITH_WEAPON,coercion,hand-curated from SC decisions,3
+aimed his knife,THREATENING_WITH_WEAPON,coercion,hand-curated from SC decisions,3
+aimed his bolo,THREATENING_WITH_WEAPON,coercion,hand-curated from SC decisions,3
+aimed his firearm,THREATENING_WITH_WEAPON,coercion,hand-curated from SC decisions,3
+aimed his pistol,THREATENING_WITH_WEAPON,coercion,hand-curated from SC decisions,3
+aimed his ice pick,THREATENING_WITH_WEAPON,coercion,hand-curated from SC decisions,4
+aimed the gun,THREATENING_WITH_WEAPON,coercion,hand-curated from SC decisions,3
+aimed the knife,THREATENING_WITH_WEAPON,coercion,hand-curated from SC decisions,3
+aimed the bolo,THREATENING_WITH_WEAPON,coercion,hand-curated from SC decisions,3
+aimed the firearm,THREATENING_WITH_WEAPON,coercion,hand-curated from SC decisions,3
+aimed the pistol,THREATENING_WITH_WEAPON,coercion,hand-curated from SC decisions,3
+aimed the ice pick,THREATENING_WITH_WEAPON,coercion,hand-curated from SC decisions,4
+at gunpoint,THREATENING_WITH_WEAPON,coercion,hand-curated from SC decisions,2
+at knifepoint,THREATENING_WITH_WEAPON,coercion,hand-curated from SC decisions,2
+holding a knife,THREATENING_WITH_WEAPON,coercion,hand-curated from SC decisions,3
+threatened to kill,THREATENING,coercion,hand-curated from SC decisions,3
+threatened her,THREATENING,coercion,hand-curated from SC decisions,2
+threatened him,THREATENING,coercion,hand-curated from SC decisions,2
+threatened them,THREATENING,coercion,hand-curated from SC decisions,2
+threatened the victim,THREATENING,coercion,hand-curated from SC decisions,3
+threatening her,THREATENING,coercion,hand-curated from SC decisions,2
+threatening him,THREATENING,coercion,hand-curated from SC decisions,2
+threatened,THREATENING,coercion,hand-curated from SC decisions,1
+tied his hands,RESTRAINING,coercion,hand-curated from SC decisions,3
+tied her hands,RESTRAINING,coercion,hand-curated from SC decisions,3
+tied him,RESTRAINING,coercion,hand-curated from SC decisions,2
+tied her,RESTRAINING,coercion,hand-curated from SC decisions,2
+hogtied,RESTRAINING,coercion,hand-curated from SC decisions,1
+blindfolded,RESTRAINING,coercion,hand-curated from SC decisions,1
+gagged,RESTRAINING,coercion,hand-curated from SC decisions,1
+covered her mouth,RESTRAINING,coercion,hand-curated from SC decisions,3
+covered his mouth,RESTRAINING,coercion,hand-curated from SC decisions,3
+dragged,RESTRAINING,coercion,hand-curated from SC decisions,1
+dragging,RESTRAINING,coercion,hand-curated from SC decisions,1
+held her hands,RESTRAINING,coercion,hand-curated from SC decisions,3
+pinned her,RESTRAINING,coercion,hand-curated from SC decisions,2
+pulled her hair,RESTRAINING,coercion,hand-curated from SC decisions,3
+abducted,ABDUCTING,coercion,hand-curated from SC decisions,1
+forced her to board,ABDUCTING,coercion,hand-curated from SC decisions,4
+forced him to board,ABDUCTING,coercion,hand-curated from SC decisions,4
+forcibly took her,ABDUCTING,coercion,hand-curated from SC decisions,3
+held captive,ABDUCTING,coercion,hand-curated from SC decisions,2
+held hostage,ABDUCTING,coercion,hand-curated from SC decisions,2
+forced her inside,ABDUCTING,coercion,hand-curated from SC decisions,3
+forced him inside,ABDUCTING,coercion,hand-curated from SC decisions,3
+demanded ransom,DEMANDING_RANSOM,coercion,hand-curated from SC decisions,2
+ransom money,DEMANDING_RANSOM,coercion,hand-curated from SC decisions,2
+asked for ransom,DEMANDING_RANSOM,coercion,hand-curated from SC decisions,3
+ransom demand,DEMANDING_RANSOM,coercion,hand-curated from SC decisions,2
+misrepresented,DECEIVING,deception,hand-curated from SC decisions,1
+misrepresenting,DECEIVING,deception,hand-curated from SC decisions,1
+falsely represented,DECEIVING,deception,hand-curated from SC decisions,2
+falsely pretended,DECEIVING,deception,hand-curated from SC decisions,2
+represented herself as,DECEIVING,deception,hand-curated from SC decisions,3
+represented himself as,DECEIVING,deception,hand-curated from SC decisions,3
+representing herself as,DECEIVING,deception,hand-curated from SC decisions,3
+representing himself as,DECEIVING,deception,hand-curated from SC decisions,3
+representing that,DECEIVING,deception,hand-curated from SC decisions,2
+pretended to be,DECEIVING,deception,hand-curated from SC decisions,3
+pretending to be,DECEIVING,deception,hand-curated from SC decisions,3
+posing as,DECEIVING,deception,hand-curated from SC decisions,2
+posed as,DECEIVING,deception,hand-curated from SC decisions,2
+false pretenses,DECEIVING,deception,hand-curated from SC decisions,2
+false pretences,DECEIVING,deception,hand-curated from SC decisions,2
+promised,PROMISING,deception,hand-curated from SC decisions,1
+assured them,PROMISING,deception,hand-curated from SC decisions,2
+assured her,PROMISING,deception,hand-curated from SC decisions,2
+assured him,PROMISING,deception,hand-curated from SC decisions,2
+offered them jobs,PROMISING,deception,hand-curated from SC decisions,3
+offered jobs,PROMISING,deception,hand-curated from SC decisions,2
+offered her a job,PROMISING,deception,hand-curated from SC decisions,4
+offered him a job,PROMISING,deception,hand-curated from SC decisions,4
+offered them work,PROMISING,deception,hand-curated from SC decisions,3
+job offer,PROMISING,deception,hand-curated from SC decisions,2
+promise of employment,PROMISING,deception,hand-curated from SC decisions,3
+received the amount,MONEY_RECEIVED,deception,hand-curated from SC decisions,3
+received the payment,MONEY_RECEIVED,deception,hand-curated from SC decisions,3
+received the payments,MONEY_RECEIVED,deception,hand-curated from SC decisions,3
+collected the amount,MONEY_RECEIVED,deception,hand-curated from SC decisions,3
+collected the payment,MONEY_RECEIVED,deception,hand-curated from SC decisions,3
+collected the payments,MONEY_RECEIVED,deception,hand-curated from SC decisions,3
+received payments,MONEY_RECEIVED,deception,hand-curated from SC decisions,2
+received the sum,MONEY_RECEIVED,deception,hand-curated from SC decisions,3
+placement fee,MONEY_RECEIVED,deception,hand-curated from SC decisions,2
+placement fees,MONEY_RECEIVED,deception,hand-curated from SC decisions,2
+processing fee,MONEY_RECEIVED,deception,hand-curated from SC decisions,2
+processing fees,MONEY_RECEIVED,deception,hand-curated from SC decisions,2
+failed to return,FAILING_TO_RETURN,deception,hand-curated from SC decisions,3
+failed to deliver,FAILING_TO_RETURN,deception,hand-curated from SC decisions,3
+refused to return,FAILING_TO_RETURN,deception,hand-curated from SC decisions,3
+failed to remit,FAILING_TO_RETURN,deception,hand-curated from SC decisions,3
+failed to account,FAILING_TO_RETURN,deception,hand-curated from SC decisions,3
+failed to pay,FAILING_TO_RETURN,deception,hand-curated from SC decisions,3
+never deployed,FAILING_TO_RETURN,deception,hand-curated from SC decisions,2
+were not deployed,FAILING_TO_RETURN,deception,hand-curated from SC decisions,3
+was not deployed,FAILING_TO_RETURN,deception,hand-curated from SC decisions,3
+failed to deploy,FAILING_TO_RETURN,deception,hand-curated from SC decisions,3
+despite demand,DEMANDING_RETURN,deception,hand-curated from SC decisions,2
+despite demands,DEMANDING_RETURN,deception,hand-curated from SC decisions,2
+demand letter,DEMANDING_RETURN,deception,hand-curated from SC decisions,2
+formal demand,DEMANDING_RETURN,deception,hand-curated from SC decisions,2
+dishonored,CHECK_DISHONORED,deception,hand-curated from SC decisions,1
+account closed,CHECK_DISHONORED,deception,hand-curated from SC decisions,2
+insufficiency of funds,CHECK_DISHONORED,deception,hand-curated from SC decisions,3
+insufficient funds,CHECK_DISHONORED,deception,hand-curated from SC decisions,2
+drawn against insufficient,CHECK_DISHONORED,deception,hand-curated from SC decisions,3
+sold shabu,DRUG_SALE,drugs,hand-curated from SC decisions,2
+sold marijuana,DRUG_SALE,drugs,hand-curated from SC decisions,2
+selling shabu,DRUG_SALE,drugs,hand-curated from SC decisions,2
+selling marijuana,DRUG_SALE,drugs,hand-curated from SC decisions,2
+selling drugs,DRUG_SALE,drugs,hand-curated from SC decisions,2
+selling illegal drugs,DRUG_SALE,drugs,hand-curated from SC decisions,3
+sold the sachet,DRUG_SALE,drugs,hand-curated from SC decisions,3
+handed over the sachet,DRUG_SALE,drugs,hand-curated from SC decisions,4
+handed the sachet,DRUG_SALE,drugs,hand-curated from SC decisions,3
+gave the sachet,DRUG_SALE,drugs,hand-curated from SC decisions,3
+handed over a sachet,DRUG_SALE,drugs,hand-curated from SC decisions,4
+handed him a sachet,DRUG_SALE,drugs,hand-curated from SC decisions,4
+gave him a sachet,DRUG_SALE,drugs,hand-curated from SC decisions,4
+handed over a plastic sachet,DRUG_SALE,drugs,hand-curated from SC decisions,5
+gave him the sachet,DRUG_SALE,drugs,hand-curated from SC decisions,4
+handed him the sachet,DRUG_SALE,drugs,hand-curated from SC decisions,4
+died,VICTIM_DIED,after the crime,hand-curated from SC decisions,1
+pronounced dead,VICTIM_DIED,after the crime,hand-curated from SC decisions,2
+dead on arrival,VICTIM_DIED,after the crime,hand-curated from SC decisions,3
+killed,VICTIM_DIED,after the crime,hand-curated from SC decisions,1
+lifeless,VICTIM_DIED,after the crime,hand-curated from SC decisions,1
+to death,VICTIM_DIED,after the crime,hand-curated from SC decisions,2
+lost consciousness,VICTIM_UNCONSCIOUS,after the crime,hand-curated from SC decisions,2
+fell unconscious,VICTIM_UNCONSCIOUS,after the crime,hand-curated from SC decisions,2
+passed out,VICTIM_UNCONSCIOUS,after the crime,hand-curated from SC decisions,2
+fled,FLEEING,after the crime,hand-curated from SC decisions,1
+ran away,FLEEING,after the crime,hand-curated from SC decisions,2
+escaped,FLEEING,after the crime,hand-curated from SC decisions,1
+left the scene,FLEEING,after the crime,hand-curated from SC decisions,3
+sped away,FLEEING,after the crime,hand-curated from SC decisions,2
+ran off,FLEEING,after the crime,hand-curated from SC decisions,2
+hurriedly left,FLEEING,after the crime,hand-curated from SC decisions,2
+brought to the hospital,VICTIM_TREATED,after the crime,hand-curated from SC decisions,4
+brought to a hospital,VICTIM_TREATED,after the crime,hand-curated from SC decisions,4
+rushed to the hospital,VICTIM_TREATED,after the crime,hand-curated from SC decisions,4
+rushed to a hospital,VICTIM_TREATED,after the crime,hand-curated from SC decisions,4
+taken to the hospital,VICTIM_TREATED,after the crime,hand-curated from SC decisions,4
+taken to a hospital,VICTIM_TREATED,after the crime,hand-curated from SC decisions,4
+reported the incident,REPORTING,after the crime,hand-curated from SC decisions,3
+reported the matter,REPORTING,after the crime,hand-curated from SC decisions,3
+reported to the police,REPORTING,after the crime,hand-curated from SC decisions,4
+went to the police,REPORTING,after the crime,hand-curated from SC decisions,4
+went to the barangay,REPORTING,after the crime,hand-curated from SC decisions,4
+filed a complaint,REPORTING,after the crime,hand-curated from SC decisions,3
+sworn statement,REPORTING,after the crime,hand-curated from SC decisions,2
+police blotter,REPORTING,after the crime,hand-curated from SC decisions,2
+recorded in the blotter,REPORTING,after the crime,hand-curated from SC decisions,4
+entered in the blotter,REPORTING,after the crime,hand-curated from SC decisions,4
+surrendered,SURRENDERING,after the crime,hand-curated from SC decisions,1
+voluntarily surrendered,SURRENDERING,after the crime,hand-curated from SC decisions,2
+turned himself in,SURRENDERING,after the crime,hand-curated from SC decisions,3
+confidential informant,TIP_RECEIVED,law enforcement,hand-curated from SC decisions,2
+informant,TIP_RECEIVED,law enforcement,hand-curated from SC decisions,1
+received a report,TIP_RECEIVED,law enforcement,hand-curated from SC decisions,3
+received information,TIP_RECEIVED,law enforcement,hand-curated from SC decisions,2
+received a tip,TIP_RECEIVED,law enforcement,hand-curated from SC decisions,3
+buy bust team,BUY_BUST,law enforcement,hand-curated from SC decisions,3
+buy bust operation,BUY_BUST,law enforcement,hand-curated from SC decisions,3
+poseur buyer,BUY_BUST,law enforcement,hand-curated from SC decisions,2
+pre arranged signal,BUY_BUST,law enforcement,hand-curated from SC decisions,3
+prearranged signal,BUY_BUST,law enforcement,hand-curated from SC decisions,2
+marked money,MARKED_MONEY,law enforcement,hand-curated from SC decisions,2
+buy bust money,MARKED_MONEY,law enforcement,hand-curated from SC decisions,3
+handed the marked money,MARKED_MONEY,law enforcement,hand-curated from SC decisions,4
+gave the marked money,MARKED_MONEY,law enforcement,hand-curated from SC decisions,4
+handed over the marked money,MARKED_MONEY,law enforcement,hand-curated from SC decisions,5
+arrested,ARREST,law enforcement,hand-curated from SC decisions,1
+arresting,ARREST,law enforcement,hand-curated from SC decisions,1
+apprehended,ARREST,law enforcement,hand-curated from SC decisions,1
+placed under arrest,ARREST,law enforcement,hand-curated from SC decisions,3
+nabbed,ARREST,law enforcement,hand-curated from SC decisions,1
+frisked,BODY_SEARCH,law enforcement,hand-curated from SC decisions,1
+body search,BODY_SEARCH,law enforcement,hand-curated from SC decisions,2
+bodily search,BODY_SEARCH,law enforcement,hand-curated from SC decisions,2
+searched his body,BODY_SEARCH,law enforcement,hand-curated from SC decisions,3
+emptied his pockets,BODY_SEARCH,law enforcement,hand-curated from SC decisions,3
+empty his pockets,BODY_SEARCH,law enforcement,hand-curated from SC decisions,3
+marked the,MARKING_EVIDENCE,law enforcement,hand-curated from SC decisions,2
+were marked,MARKING_EVIDENCE,law enforcement,hand-curated from SC decisions,2
+was marked,MARKING_EVIDENCE,law enforcement,hand-curated from SC decisions,2
+placed his initials,MARKING_EVIDENCE,law enforcement,hand-curated from SC decisions,3
+inventory,INVENTORY,law enforcement,hand-curated from SC decisions,1
+photographed,INVENTORY,law enforcement,hand-curated from SC decisions,1
+took photographs,INVENTORY,law enforcement,hand-curated from SC decisions,2
+turned over,EVIDENCE_TURNOVER,law enforcement,hand-curated from SC decisions,2
+turnover,EVIDENCE_TURNOVER,law enforcement,hand-curated from SC decisions,1
+crime laboratory,LAB_EXAMINATION,law enforcement,hand-curated from SC decisions,2
+laboratory examination,LAB_EXAMINATION,law enforcement,hand-curated from SC decisions,2
+chemistry report,LAB_EXAMINATION,law enforcement,hand-curated from SC decisions,2
+tested positive,LAB_EXAMINATION,law enforcement,hand-curated from SC decisions,2
+forensic chemist,LAB_EXAMINATION,law enforcement,hand-curated from SC decisions,2
+qualitative examination,LAB_EXAMINATION,law enforcement,hand-curated from SC decisions,2
+autopsy,MEDICAL_EXAMINATION,law enforcement,hand-curated from SC decisions,1
+post mortem,MEDICAL_EXAMINATION,law enforcement,hand-curated from SC decisions,2
+medico legal,MEDICAL_EXAMINATION,law enforcement,hand-curated from SC decisions,2
+medical examination,MEDICAL_EXAMINATION,law enforcement,hand-curated from SC decisions,2
+physical examination,MEDICAL_EXAMINATION,law enforcement,hand-curated from SC decisions,2
+genital examination,MEDICAL_EXAMINATION,law enforcement,hand-curated from SC decisions,2
+positively identified,IDENTIFICATION,law enforcement,hand-curated from SC decisions,2
+identified the accused,IDENTIFICATION,law enforcement,hand-curated from SC decisions,3
+police line up,IDENTIFICATION,law enforcement,hand-curated from SC decisions,3
+cartographic sketch,IDENTIFICATION,law enforcement,hand-curated from SC decisions,2
+hacking wound,NOT_AN_ACT,not an act,hand-curated from SC decisions,2
+hacking wounds,NOT_AN_ACT,not an act,hand-curated from SC decisions,2
+stabbing wound,NOT_AN_ACT,not an act,hand-curated from SC decisions,2
+stabbing wounds,NOT_AN_ACT,not an act,hand-curated from SC decisions,2
+shooting wound,NOT_AN_ACT,not an act,hand-curated from SC decisions,2
+mauling injuries,NOT_AN_ACT,not an act,hand-curated from SC decisions,2
