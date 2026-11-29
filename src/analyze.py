@@ -16,25 +16,25 @@ Reads data/processed/acts.csv and cases.csv. Writes to results/:
   offense_holdout_predictions.csv  RQ3: every hold-out prediction, for confusion tables
   offense_rules_group.csv, offense_rules_offense.csv
                                 RQ3: the <acts> => <offense> rules, trained on all decisions
-and saves the trained models (all acts, both levels) to models/offense_models.joblib
-for the prototype.
+and, through train_models.py, trains the models on all decisions (all acts, both
+levels) and saves them to models/offense_models.joblib for the prototype.
 
 Police procedure (buy-bust, arrest, inventory) is left out of the act sequences,
 so the patterns describe what the accused and the victim did.
 """
 from pathlib import Path
 
-import joblib
 import pandas as pd
 
 from build_sequences import build_sequences
 from mine_patterns import evaluate, format_pattern, generate_rules, gsp, rules_to_frame
 from predict_offense import cross_validate, make_models, prediction_target, score
+from train_models import (LEVELS, MIN_CASES_PER_OFFENSE, MODEL_PATH, PROTOTYPE_ACT_SET, PROTOTYPE_EXCLUDED,
+                          RULE_SETTINGS, describe, save_models, train_models, training_data)
 
 ROOT = Path(__file__).resolve().parents[1]
 PROCESSED = ROOT / "data" / "processed"
 RESULTS = ROOT / "results"
-MODEL_PATH = ROOT / "models" / "offense_models.joblib"
 
 EXCLUDED_CATEGORIES = {"law enforcement", "not an act"}
 # RQ1 and RQ2: a pattern must appear in at least 5% of the decisions that have
@@ -42,15 +42,10 @@ EXCLUDED_CATEGORIES = {"law enforcement", "not an act"}
 MIN_SUPPORT = 0.05
 MAX_LENGTH = 4
 MIN_CONFIDENCE = 0.5
-# RQ3. A support of 0.5% lets offenses seen in only 1-2% of decisions have
-# rules of their own; at 2% the rule model could only predict common offenses.
-MIN_CASES_PER_OFFENSE = 15
-RULE_SETTINGS = {"min_support": 0.005, "min_confidence": 0.3, "max_length": 3}
+# RQ3 model settings (MIN_CASES_PER_OFFENSE, RULE_SETTINGS, LEVELS) live in train_models.py.
 # Prediction is tested with two sets of acts: the criminal acts only, and all
 # acts including police procedure, which carries most of the story in drug cases.
-ACT_SETS = {"criminal acts": EXCLUDED_CATEGORIES, "all acts": {"not an act"}}
-PROTOTYPE_ACT_SET = "all acts"
-LEVELS = ["group", "offense"]
+ACT_SETS = {"criminal acts": EXCLUDED_CATEGORIES, PROTOTYPE_ACT_SET: PROTOTYPE_EXCLUDED}
 FOLDS = 5
 HOLDOUT_FROM_YEAR = 2024  # decisions from this year on are the "unseen" test set
 SEED = 42
@@ -131,15 +126,15 @@ def holdout_test(sequences, target, cases):
 
 def evaluate_prediction(acts, cases):
     """RQ3 for every act set and target level: cross-validation and the hold-out test."""
-    scores, folds, predictions, final = [], [], [], {}
+    scores, folds, predictions = [], [], []
     for act_set, excluded in ACT_SETS.items():
-        sequences = build_sequences(acts[~acts["category"].isin(excluded)], min_distinct=1)
         for level in LEVELS:
-            target = prediction_target(cases, MIN_CASES_PER_OFFENSE, docs=sequences.keys(), level=level)
-            docs = list(target.index)
+            docs, doc_sequences, labels = training_data(acts, cases, excluded, level)
+            sequences = dict(zip(docs, doc_sequences))
+            target = pd.Series(labels, index=docs)
             setting = {"acts": act_set, "level": level, "classes": target.nunique()}
 
-            fold_scores = cross_validate([sequences[d] for d in docs], list(target), RULE_SETTINGS, folds=FOLDS, seed=SEED)
+            fold_scores = cross_validate(doc_sequences, labels, RULE_SETTINGS, folds=FOLDS, seed=SEED)
             folds.append(fold_scores.assign(**setting))
             summary = fold_scores.groupby("model")[["accuracy", "macro_f1"]].agg(["mean", "std"])
             summary.columns = ["_".join(column) for column in summary.columns]
@@ -149,11 +144,7 @@ def evaluate_prediction(acts, cases):
             holdout_scores, holdout_predictions = holdout_test(sequences, target, cases)
             scores.append(holdout_scores.assign(**setting))
             predictions.append(holdout_predictions.assign(**setting))
-
-            if act_set == PROTOTYPE_ACT_SET:
-                final[level] = {name: make().fit([sequences[d] for d in docs], list(target))
-                                for name, make in make_models(RULE_SETTINGS).items()}
-    return pd.concat(scores, ignore_index=True), pd.concat(folds, ignore_index=True), pd.concat(predictions, ignore_index=True), final
+    return pd.concat(scores, ignore_index=True), pd.concat(folds, ignore_index=True), pd.concat(predictions, ignore_index=True)
 
 
 def main():
@@ -182,14 +173,14 @@ def main():
     by_offense.to_csv(RESULTS / "act_patterns_by_offense.csv", index=False)
 
     # RQ3: every convicted decision with at least one act.
-    scores, folds, predictions, final_models = evaluate_prediction(acts, cases)
+    scores, folds, predictions = evaluate_prediction(acts, cases)
     scores.to_csv(RESULTS / "offense_prediction.csv", index=False)
     folds.to_csv(RESULTS / "offense_prediction_folds.csv", index=False)
     predictions.to_csv(RESULTS / "offense_holdout_predictions.csv", index=False)
-    for level, models in final_models.items():
-        rules_to_frame(models["sequential rules"].rules).to_csv(RESULTS / f"offense_rules_{level}.csv", index=False)
-    MODEL_PATH.parent.mkdir(exist_ok=True)
-    joblib.dump({"levels": final_models, "act_set": PROTOTYPE_ACT_SET, "excluded": ACT_SETS[PROTOTYPE_ACT_SET]}, MODEL_PATH)
+
+    # The prototype's models, trained on all decisions.
+    bundle = train_models(acts, cases)
+    save_models(bundle, model_path=MODEL_PATH, results=RESULTS)
 
     print(f"{len(cases):,} decisions; {len(sequences):,} with 2+ distinct criminal acts")
     print(f"\nRQ1: {len(patterns):,} frequent patterns (support >= {MIN_SUPPORT})")
@@ -202,6 +193,7 @@ def main():
     print("\nRQ3: offense prediction")
     columns = ["acts", "level", "classes", "split", "model", "accuracy", "macro_f1"]
     print(scores[columns].round(3).to_string(index=False))
+    print(f"\n{describe(bundle)}")
 
 
 if __name__ == "__main__":
