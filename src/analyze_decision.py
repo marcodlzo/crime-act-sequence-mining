@@ -7,7 +7,7 @@ trained on (all acts, police procedure included); each act keeps its
 category, so the page can show police procedure apart from what the accused
 did. The offense group and the exact offense are each predicted by the
 logistic regression (with probabilities) and by the sequential rules (with
-the rule that fired), as trained by analyze.py.
+the rule that fired), as trained by train_models.py.
 """
 from build_dataset import load_matchers
 from collect_decisions import Paragraph

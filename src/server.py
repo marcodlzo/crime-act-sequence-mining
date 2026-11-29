@@ -1,6 +1,6 @@
 """Web prototype: give it a decision and it shows the acts, the predicted offense, and the actual verdict.
 
-Run from the project root, after analyze.py:
+Run from the project root, after analyze.py (or train_models.py):
     .venv/Scripts/python src/server.py
 Then open http://127.0.0.1:8001 in a browser. Use --port to pick another port.
 
@@ -22,9 +22,10 @@ from fastapi import FastAPI, HTTPException
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from analyze import MODEL_PATH, RESULTS
+from analyze import RESULTS
 from analyze_decision import DecisionAnalyzer, paragraphs_from_text
 from collect_decisions import download_decision, extract_paragraphs
+from train_models import MODEL_PATH
 
 ROOT = Path(__file__).resolve().parents[1]
 WEB_DIR = ROOT / "web"
