@@ -1,0 +1,3 @@
+check,sentences,precision,recall,f1,decisions,offense_accuracy,acquittal_accuracy
+acts,200.0,0.8120805369127517,0.7469135802469136,0.7781350482315113,,,
+verdicts,,,,,60.0,0.8333333333333334,0.95
