@@ -24,3 +24,6 @@ results/offense_rules.csv
 
 # A teammate's own lexicon, kept locally for comparison.
 wilian/
+
+# The link between this folder and the Vercel project.
+.vercel/

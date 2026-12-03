@@ -1,0 +1,18 @@
+# Upload only what the web app needs.
+/*
+!/app.py
+!/requirements.txt
+!/vercel.json
+!/.python-version
+!/src
+!/web
+!/models
+!/results
+!/data
+/data/*
+!/data/lexicon
+!/data/demo
+!/data/raw
+/data/raw/*
+!/data/raw/decision_index.csv
+__pycache__
