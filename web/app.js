@@ -1,7 +1,9 @@
 "use strict";
 
-const predictionSlot = document.getElementById("prediction-slot");
-const sequenceSlot = document.getElementById("sequence-slot");
+const $ = (id) => document.getElementById(id);
+const predictionSlot = $("prediction-slot");
+const sequenceSlot = $("sequence-slot");
+const calm = matchMedia("(prefers-reduced-motion: reduce)");
 
 /** Build an element. Text children are added as text, never as HTML. */
 function el(tag, props, ...children) {
@@ -9,7 +11,8 @@ function el(tag, props, ...children) {
   for (const [key, value] of Object.entries(props || {})) {
     if (value == null || value === false) continue;
     if (key === "class") node.className = value;
-    else if (key === "style") Object.assign(node.style, value);
+    else if (key === "style") for (const [name, v] of Object.entries(value)) node.style.setProperty(name, v);
+    else if (key.startsWith("on")) node.addEventListener(key.slice(2), value);
     else node.setAttribute(key, value);
   }
   for (const child of children.flat()) {
@@ -20,7 +23,21 @@ function el(tag, props, ...children) {
 }
 
 const pretty = (label) => label.replaceAll("_", " ").toLowerCase().replace(/^\w/, (c) => c.toUpperCase());
-const percent = (x) => `${Math.round(x * 100)}%`;
+const percent = (x) => (x > 0 && x < 0.01 ? "<1%" : `${Math.round(x * 100)}%`);
+const count = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
+
+/** A small sign beside the words that say the same thing. */
+function icon(name) {
+  const paths = { check: "M4 10.5l4 4 8-9", cross: "M5 5l10 10M15 5L5 15", question: "M7 7.2a3 3 0 1 1 4.4 2.7c-.9.5-1.4 1-1.4 2.1M10 15.4v.1",
+                  play: "M6.5 4.5l9 5.5-9 5.5z", stop: "M5.5 5.5h9v9h-9z" };
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("viewBox", "0 0 20 20");
+  svg.setAttribute("aria-hidden", "true");
+  const path = document.createElementNS(svg.namespaceURI, "path");
+  for (const [key, value] of Object.entries({ d: paths[name], fill: "none", stroke: "currentColor", "stroke-width": 2.2 })) path.setAttribute(key, value);
+  svg.append(path);
+  return svg;
+}
 
 async function post(url, body) {
   let response;
@@ -42,130 +59,321 @@ function selectTab(tab) {
     const selected = other === tab;
     other.setAttribute("aria-selected", selected);
     other.tabIndex = selected ? 0 : -1;
-    document.getElementById(other.getAttribute("aria-controls")).hidden = !selected;
+    $(other.getAttribute("aria-controls")).hidden = !selected;
   }
 }
-for (const tab of tabs) tab.addEventListener("click", () => selectTab(tab));
-
-document.getElementById("panel-url").addEventListener("submit", (event) => {
-  event.preventDefault();
-  const url = document.getElementById("url").value.trim();
-  if (!url) return showError("Paste a decision link first.");
-  run(document.getElementById("url-button"), () => post("/api/analyze-url", { url }));
+tabs.forEach((tab, i) => {
+  tab.addEventListener("click", () => selectTab(tab));
+  tab.addEventListener("keydown", (event) => {
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+    const next = tabs[(i + 1) % tabs.length];
+    selectTab(next);
+    next.focus();
+  });
 });
 
-const textBox = document.getElementById("text");
-const exampleNote = document.getElementById("example-note");
-document.getElementById("panel-text").addEventListener("submit", (event) => {
+const urlBox = $("url");
+$("form-url").addEventListener("submit", (event) => {
+  event.preventDefault();
+  readLink();
+});
+urlBox.addEventListener("input", markDemoCase);
+
+function readLink() {
+  const url = urlBox.value.trim();
+  markDemoCase();
+  if (!url) return showError("Paste a decision link first.");
+  run($("url-button"), () => post("/api/analyze-url", { url }));
+}
+
+function markDemoCase() {
+  for (const button of $("demo-cases").querySelectorAll("button")) button.setAttribute("aria-pressed", button.dataset.url === urlBox.value.trim());
+}
+
+async function loadDemoCases() {
+  const cases = await (await fetch("/api/demo-cases")).json();
+  $("demo-cases").replaceChildren(...cases.map((c) => el("li", {},
+    el("button", { type: "button", "data-url": c.url, title: c.date, "aria-pressed": "false", onclick: () => { urlBox.value = c.url; readLink(); } }, c.name))));
+  $("demo").hidden = !cases.length;
+}
+
+const textBox = $("text");
+$("panel-text").addEventListener("submit", (event) => {
   event.preventDefault();
   if (!textBox.value.trim()) return showError("Paste the facts of a decision first.");
-  run(document.getElementById("text-button"), () => post("/api/analyze-text", { text: textBox.value }));
+  run($("text-button"), () => post("/api/analyze-text", { text: textBox.value }));
 });
 textBox.addEventListener("keydown", (event) => {
-  if (event.key === "Enter" && (event.ctrlKey || event.metaKey)) document.getElementById("panel-text").requestSubmit();
+  if (event.key === "Enter" && (event.ctrlKey || event.metaKey)) $("panel-text").requestSubmit();
 });
-textBox.addEventListener("input", () => { exampleNote.hidden = true; });
+textBox.addEventListener("input", () => { $("example-note").hidden = true; });
 
+let latest = 0; // Only the newest request may show its result.
 async function run(button, request) {
+  const mine = ++latest;
   button.disabled = true;
   predictionSlot.setAttribute("aria-busy", "true");
-  predictionSlot.replaceChildren(el("p", { class: "loading" }, "Reading the decision…"));
-  sequenceSlot.replaceChildren();
+  predictionSlot.replaceChildren(el("p", { class: "note" }, el("b", {}, "Reading the decision…")));
+  showActs(emptyActs(true));
   try {
-    render(await request());
+    const result = await request();
+    if (mine === latest) render(result);
   } catch (error) {
-    showError(error.message);
+    if (mine === latest) showError(error.message);
   } finally {
     button.disabled = false;
-    predictionSlot.setAttribute("aria-busy", "false");
+    if (mine === latest) {
+      predictionSlot.setAttribute("aria-busy", "false");
+      // With one column the result is below the form, out of sight.
+      if (matchMedia("(max-width: 860px)").matches) predictionSlot.scrollIntoView({ block: "start" });
+    }
   }
 }
 
 function showError(message) {
-  sequenceSlot.replaceChildren();
-  predictionSlot.replaceChildren(el("div", { class: "card error", role: "alert" },
-    el("h3", { class: "card-title" }, "Could not read it"), el("p", {}, message)));
+  showActs(emptyActs());
+  predictionSlot.replaceChildren(el("p", { class: "note", role: "alert" }, el("b", {}, "Could not read it"), message));
 }
 
-// ---------- Result ----------
+// The answer stays in view while a long decision scrolls, even when it is taller than the window.
+const answerInner = $("answer-inner");
+const keepAnswerInView = () => { answerInner.style.top = `${Math.min(0, innerHeight - answerInner.offsetHeight)}px`; };
+new ResizeObserver(keepAnswerInView).observe(answerInner);
+addEventListener("resize", keepAnswerInView);
+
+// ---------- The answer ----------
+
+const bar = (value) => el("span", { class: "track" }, el("span", { class: "fill", style: { width: `${value * 100}%` } }));
+
+function verdictLine(verdict, level, predicted) {
+  if (!verdict.final_offenses.length) return el("p", { class: "court" }, "Court’s verdict: ", el("b", {}, verdict.acquitted ? "Acquitted" : "not in the text"));
+  const names = level === "group" ? [verdict.final_group] : verdict.final_offenses;
+  const match = names[0] === predicted;
+  return el("p", { class: "court" }, icon(match ? "check" : "cross"),
+    el("span", {}, "Court’s verdict: ", el("b", {}, names.map(pretty).join(", ")), match ? ", a match" : ", not a match"));
+}
+
+/** Acts of a rule that share a sentence have no order between them. */
+const evidenceText = (evidence, then) => evidence.map(({ acts }) => acts.map(pretty).join(" and ")).join(then);
+
+/** One level of the prediction: the kind of crime, or the exact offense. */
+function answer(title, prediction, verdict, level) {
+  const [first, ...others] = prediction.probabilities;
+  const name = pretty(first.offense), rule = prediction.rule;
+  return el("section", { class: "answer" },
+    el("p", { class: "small" }, title),
+    el("p", { class: name.length > 12 ? "big long" : "big" }, el("span", {}, name), el("span", { class: "num" }, percent(first.probability))),
+    verdictLine(verdict, level, first.offense),
+    !prediction.sure && el("p", { class: "court" }, icon("question"), "Not sure, since no option reaches 50%"),
+    el("div", { class: "bars" }, others.map((p) =>
+      el("div", { class: "bar-row" }, el("span", {}, pretty(p.offense)), bar(p.probability), el("span", { class: "num" }, percent(p.probability))))),
+    rule
+      ? el("button", { type: "button", class: "rule", "aria-pressed": "false", title: "Show these acts in the facts", onclick: (event) => showEvidence(rule.evidence, event.currentTarget) },
+        "Mined rule: ", el("b", { class: "evidence" }, evidenceText(rule.evidence, " → ")), " gives ", el("b", {}, pretty(rule.offense)), `, ${percent(rule.confidence)} confidence`)
+      : el("p", { class: "rule" }, "No mined rule covers this sequence"));
+}
+
+function render(result) {
+  predictionSlot.replaceChildren(...(result.prediction
+    ? [answer("Predicted kind of crime", result.prediction.group, result.verdict, "group"),
+       answer("Predicted offense", result.prediction.offense, result.verdict, "offense")]
+    : [el("p", { class: "note" }, el("b", {}, "Nothing to predict from"), "No acts were found in the facts."), verdictLine(result.verdict, "offense")]));
+  showActs(actsPanel(result));
+}
+
+// ---------- The acts, in order ----------
 
 const POLICE = "law enforcement";
+let file = null, playing = 0;
+let showEvidence = () => {}; // Set by the acts on the page.
 
-function verdictText(verdict, level) {
-  if (verdict.acquitted && !verdict.final_offenses.length) return "Acquitted";
-  if (!verdict.final_offenses.length) return "Not in the text";
-  return level === "group" ? pretty(verdict.final_group) : verdict.final_offenses.map(pretty).join(", ");
+function showActs(nodes) {
+  clearInterval(playing);
+  if (file) file.destroy();
+  file = null;
+  sequenceSlot.replaceChildren(...nodes);
 }
 
-/** One level of the prediction (kind of crime, or exact offense) beside the Court's verdict. */
-function predictionBlock(title, prediction, verdict, level) {
-  const predicted = prediction.probabilities[0].offense;
-  const actual = level === "group" ? verdict.final_group : verdict.final_offenses[0];
-  const block = el("div", { class: "level" },
-    el("div", { class: "verdict-row" },
-      el("div", {}, el("p", { class: "label" }, `Predicted ${title}`), el("p", { class: "figure" }, pretty(predicted))),
-      el("div", {}, el("p", { class: "label" }, "Court's verdict"), el("p", { class: "figure" }, verdictText(verdict, level)))),
-    el("div", { class: "bars" }, prediction.probabilities.map((p, i) =>
-      el("div", { class: i === 0 ? "bar-row lead" : "bar-row" },
-        el("span", { class: "bar-name" }, pretty(p.offense)),
-        el("span", { class: "bar-track" }, el("span", { class: "bar-fill", style: { width: percent(p.probability) } })),
-        el("span", { class: "bar-value" }, percent(p.probability))))));
-  if (actual) {
-    const same = predicted === actual;
-    block.append(el("p", { class: "status" }, el("span", { class: same ? "dot match" : "dot" }),
-      same ? "Matches the verdict" : "Differs from the verdict"));
-  }
-  const rule = prediction.rule;
-  block.append(rule
-    ? el("p", { class: "rule" }, "Mined rule: ", el("b", {}, rule.acts.map(pretty).join(" → ")), " ⇒ ", el("b", {}, pretty(rule.offense)),
-        ` · confidence ${percent(rule.confidence)} · in ${(rule.support * 100).toFixed(1)}% of past convictions`)
-    : el("p", { class: "rule" }, "No mined rule covers this sequence, so the logistic regression alone decides"));
-  return block;
+/** Before there are acts. While a decision is being read, the cards are leafed through. */
+function emptyActs(reading) {
+  const stage = el("div", { class: "file" });
+  if (reading) queueMicrotask(() => {
+    const cards = 7;
+    let card = 0;
+    file = CaseFile.mount(stage, cards, () => {});
+    if (!calm.matches) playing = setInterval(() => file.choose(card++ % cards), 260);
+  });
+  return [el("div", { class: "acts-head" },
+    el("div", {}, el("h2", {}, "Acts in the order narrated"), el("p", { class: "summary" }, "The acts of the decision will appear here.")),
+    reading && el("div", {}, stage, el("p", { class: "caption small" })))];
 }
 
-/** The sentence with the words that matched each act underlined. */
-function markedSentence(step) {
-  const spans = step.acts.filter((act) => act.span)
-    .map((act) => ({ start: act.span[0], end: act.span[1], police: act.category === POLICE }))
-    .sort((a, b) => a.start - b.start);
+/** Scroll to these rows, but only if they are not in view already. */
+function reveal(first, last = first) {
+  if (first.getBoundingClientRect().top < 40 || last.getBoundingClientRect().bottom > innerHeight - 40) first.scrollIntoView({ block: first === last ? "center" : "start" });
+}
+
+/** The sentence with the words that matched each act marked. */
+function markedSentence(step, index) {
+  const spans = step.acts.filter((act) => act.span).sort((a, b) => a.span[0] - b.span[0]);
   const nodes = [];
   let position = 0;
-  for (const span of spans) {
-    if (span.start < position) continue;
-    nodes.push(step.sentence.slice(position, span.start),
-               el("mark", { class: span.police ? "police" : null }, step.sentence.slice(span.start, span.end)));
-    position = span.end;
+  for (const { span: [start, end], category } of spans) {
+    if (start < position) continue;
+    nodes.push(step.sentence.slice(position, start),
+               el("mark", { class: category === POLICE ? "police" : null, style: { "--i": index } }, step.sentence.slice(start, end)));
+    position = end;
   }
   nodes.push(step.sentence.slice(position));
   return el("p", {}, nodes);
 }
 
-function render(result) {
-  const acts = result.sequence.reduce((n, step) => n + step.acts.length, 0);
-  const card = el("section", { class: "card", "aria-label": "Prediction and verdict" },
-    el("h3", { class: "card-title" }, "Prediction"),
-    el("p", { class: "meta" }, `${acts} acts in ${result.narrative_sentences} sentences of the facts`));
-  if (result.prediction) {
-    const levels = el("div", { style: { marginTop: "20px" } },
-      predictionBlock("kind of crime", result.prediction.group, result.verdict, "group"),
-      predictionBlock("offense", result.prediction.offense, result.verdict, "offense"));
-    card.append(levels);
-  } else {
-    card.append(el("p", { class: "rule" }, "No acts were found in the facts, so there is nothing to predict from. The Court's verdict: ",
-      el("b", {}, verdictText(result.verdict, "offense"))));
-  }
-  predictionSlot.replaceChildren(card);
+/** "PEOPLE OF THE PHILIPPINES, PLAINTIFF-APPELLEE, VS. ..." as a normal title. Withheld names such as AAA or XXX stay as they are. */
+const titleCase = (text) => text.replace(/[\p{L}\d]+/gu, (word, at) =>
+  /^([A-Z])\1+\d*$/.test(word) || /^[IVX]{2,}$/.test(word) ? word
+    : at && /^(of|the|and|vs|y|alias|in)$/i.test(word) ? word.toLowerCase()
+    : word[0] + word.slice(1).toLowerCase());
 
-  sequenceSlot.replaceChildren(result.sequence.length
-    ? el("section", { class: "card", "aria-label": "Act sequence" },
-        el("h3", { class: "card-title" }, "Acts in the order narrated"),
-        el("p", { class: "card-sub" }, "One step per sentence that names a new act. The underlined words are what the act lexicon matched, and outlined tags are police procedure."),
-        el("ol", { class: "steps" }, result.sequence.map((step) =>
-          el("li", {}, el("div", {},
-            el("div", { class: "tags" }, step.acts.map((act) =>
-              el("span", { class: act.category === POLICE ? "tag police" : "tag" }, pretty(act.label)))),
-            markedSentence(step))))))
-    : null);
+function caseLines(info) {
+  return [
+    el("p", { class: "case" }, el("a", { href: info.url, target: "_blank", rel: "noopener" }, info.docket || "This decision"), info.date && `, ${info.date}. `,
+      el("b", {}, info.in_study ? "Part of the study’s data." : "New to the models.")),
+    el("p", { class: "case-title", title: titleCase(info.title) }, titleCase(info.title)),
+  ];
+}
+
+function actsPanel(result) {
+  const steps = result.sequence;
+  const policeOnly = (step) => step.acts.every((act) => act.category === POLICE);
+  const mixed = steps.some(policeOnly) && !steps.every(policeOnly);
+  const total = steps.reduce((n, step) => n + step.acts.length, 0);
+
+  const items = steps.map((step, i) => el("li", { class: policeOnly(step) ? "police-only" : null },
+    el("div", {}, step.acts.map((act, n) => el("div", { class: act.category === POLICE ? "act police" : "act" },
+      pretty(act.label), step.acts[n + 1]?.category !== act.category &&
+        el("small", {}, act.category === POLICE ? "Police procedure" : pretty(act.category))))),
+    markedSentence(step, i)));
+  const list = el("ol", { class: "steps" }, items);
+  const stage = el("div", { class: "file" });
+  const caption = el("p", { class: "caption small" });
+  const visible = () => items.filter((item) => !(list.classList.contains("no-police") && item.classList.contains("police-only")));
+
+  let traced = null; // The rule whose evidence is shown.
+  let touring = false; // Going through the steps slowly, with the page scrolling along.
+
+  /** Show which step is chosen, in the list and in the caption under the cards. */
+  function choose(row, jump) {
+    const rows = visible();
+    if (traced) {
+      traced.setAttribute("aria-pressed", "false");
+      traced = null;
+      list.classList.remove("traced");
+      items.forEach((item) => item.removeAttribute("data-thread"));
+    }
+    items.forEach((item) => item.classList.toggle("on", item === rows[row]));
+    caption.textContent = row < 0 ? "Point at a card to find its sentence" : `${row + 1}. ${steps[items.indexOf(rows[row])].acts.map((act) => pretty(act.label)).join(", ")}`;
+    if (jump && rows[row]) reveal(rows[row]);
+  }
+  function fillFile() {
+    if (file) file.destroy();
+    file = CaseFile.mount(stage, visible().length, (row, jump) => { stop(); choose(row, jump); });
+    choose(-1);
+  }
+  function showPolice(shown) {
+    stop();
+    list.classList.toggle("no-police", !shown);
+    fillFile();
+  }
+  const policeBox = el("input", { type: "checkbox", checked: "", onchange: () => showPolice(policeBox.checked) });
+
+  const tourButton = el("button", { type: "button", class: "quiet", onclick: () => (touring ? stop() : play(1500, true)) });
+  function setTouring(on) {
+    touring = on;
+    tourButton.replaceChildren(icon(on ? "stop" : "play"), on ? "Stop" : "Play in order");
+  }
+  setTouring(false);
+  function stop() {
+    clearInterval(playing);
+    setTouring(false);
+  }
+  /** Go through the steps once. */
+  function play(pace, tour) {
+    stop();
+    setTouring(tour);
+    let next = 0;
+    const turn = () => {
+      const row = next < visible().length ? next++ : -1;
+      if (row < 0) stop();
+      choose(row, tour);
+      file.choose(row);
+    };
+    playing = setInterval(turn, pace);
+    if (!tour) return;
+    turn();
+    for (const scrolling of ["wheel", "touchmove"]) addEventListener(scrolling, stop, { once: true, passive: true });
+  }
+
+  /** Show the steps a mined rule rests on, with a line from the first to the last. A second click puts them away. */
+  showEvidence = (evidence, button) => {
+    const again = traced === button;
+    const steps = evidence.map(({ step }) => items[step]);
+    stop();
+    if (!policeBox.checked && steps.some((item) => !visible().includes(item))) {
+      policeBox.checked = true;
+      showPolice(true);
+    }
+    choose(-1);
+    file.choose(-1);
+    if (again) return;
+
+    const rows = visible(), places = steps.map((item) => rows.indexOf(item));
+    const first = places[0], last = places[places.length - 1];
+    list.style.setProperty("--pace", `${Math.min(110, 600 / (last - first + 1))}ms`);
+    rows.forEach((item, i) => {
+      item.classList.toggle("on", places.includes(i));
+      item.style.setProperty("--turn", i - first);
+      if (first < last && i >= first && i <= last) item.dataset.thread = i === first ? "first" : i === last ? "last" : "through";
+    });
+    list.classList.add("traced");
+    file.raise(places);
+    caption.textContent = evidenceText(evidence, ", then ");
+    traced = button;
+    button.setAttribute("aria-pressed", "true");
+    reveal(steps[0], steps[steps.length - 1]);
+  };
+
+  // While the steps are played or a rule is shown, the pointer only passes over the rows.
+  const chooseByHand = (row) => {
+    if (touring || traced) return;
+    clearInterval(playing);
+    choose(row);
+    file.choose(row);
+  };
+  items.forEach((item) => {
+    item.addEventListener("pointerenter", () => chooseByHand(visible().indexOf(item)));
+    item.addEventListener("pointerleave", () => chooseByHand(-1));
+  });
+
+  if (steps.length) queueMicrotask(() => {
+    fillFile();
+    // Once, go through the cards in order while the words are being marked.
+    if (!calm.matches && steps.length <= 10) play(420, false);
+  });
+
+  return [
+    el("div", { class: "acts-head" },
+      el("div", {},
+        el("h2", {}, "Acts in the order narrated"),
+        result.case && caseLines(result.case),
+        el("p", { class: "summary" }, steps.length
+          ? `${count(total, "act")} in ${count(steps.length, "step")}, from ${count(result.narrative_sentences, "sentence")} of facts`
+          : "No acts from the lexicon were found in the facts"),
+        el("div", { class: "controls" },
+          steps.length > 1 && tourButton,
+          mixed && el("label", { class: "toggle" }, policeBox, "Show police procedure"))),
+      steps.length > 0 && el("div", {}, stage, caption)),
+    list,
+  ];
 }
 
 // ---------- Example on first load ----------
@@ -179,89 +387,68 @@ const EXAMPLE = [
 ].join("\n\n");
 
 function showExample() {
+  const mine = ++latest;
   textBox.value = EXAMPLE;
-  exampleNote.hidden = false;
-  post("/api/analyze-text", { text: EXAMPLE }).then(render).catch(() => {});
+  $("example-note").hidden = false;
+  showActs(emptyActs(true));
+  post("/api/analyze-text", { text: EXAMPLE }).then((result) => { if (mine === latest) render(result); })
+    .catch((error) => { if (mine === latest) showError(error.message); });
 }
 
-// ---------- Findings ----------
+// ---------- The study's results ----------
 
-const MODEL_NAMES = { majority: "Majority (baseline)", "sequential rules": "Sequential rules", logistic: "Logistic regression" };
-const MODEL_ORDER = ["majority", "sequential rules", "logistic"];
-const splitName = (split) => (split.includes("cross") ? "Cross-validation" : "Hold-out, 2024–2025");
+const MODELS = { logistic: "Logistic regression", "sequential rules": "Sequential rules", majority: "Most common guess" };
+
+const heads = (...names) => el("thead", {}, el("tr", {}, names.map((name) => el("th", { scope: "col", class: name === "Lift" ? "lift" : null }, name))));
+const figure = (value, quiet, note) => el("td", {}, el("div", { class: quiet ? "figure other" : "figure" }, percent(value), bar(value), note && el("small", {}, note)));
 
 async function loadFindings() {
-  let findings;
-  try {
-    findings = await (await fetch("/api/findings")).json();
-  } catch {
-    return;
-  }
+  const findings = await (await fetch("/api/findings")).json();
   renderPatterns(findings.patterns);
   renderScores(findings.prediction);
 }
 
 function renderPatterns(patterns) {
   const byOffense = new Map();
-  for (const row of patterns) {
-    if (!byOffense.has(row.offense)) byOffense.set(row.offense, []);
-    byOffense.get(row.offense).push(row);
-  }
-  const groups = [...byOffense.entries()]
-    .map(([offense, rows]) => [offense, rows.sort((a, b) => b.lift - a.lift)])
-    .sort((a, b) => b[1][0].lift - a[1][0].lift);
+  for (const row of patterns) byOffense.set(row.offense, [...(byOffense.get(row.offense) || []), row]);
+  for (const rows of byOffense.values()) rows.sort((a, b) => b.lift - a.lift);
+  const offenses = [...byOffense.keys()].sort((a, b) => byOffense.get(b)[0].lift - byOffense.get(a)[0].lift);
+  const buttons = offenses.map((offense) => el("button", { type: "button", "aria-pressed": "false", onclick: () => show(offense) },
+    pretty(offense), el("span", {}, byOffense.get(offense)[0].decisions)));
 
-  document.getElementById("patterns").replaceChildren(
-    el("div", { class: "ledger-head", "aria-hidden": "true" },
-      el("span", {}, "Offense"), el("span", {}, "Act sequence"),
-      el("span", { class: "num" }, "In offense"), el("span", { class: "num" }, "In others"), el("span", { class: "num" }, "Lift")),
-    ...groups.map(([offense, rows]) => el("section", { class: "ledger-group" },
-      el("div", { class: "ledger-offense" }, el("h3", {}, pretty(offense)), el("p", { class: "meta" }, `${rows[0].decisions} convictions`)),
-      el("ol", { class: "ledger-rows" }, rows.map((row) => el("li", { class: "ledger-row" },
-        el("div", { class: "tags" }, patternTags(row.pattern)),
-        el("span", { class: "num", "data-label": "In offense" }, percent(row.support)),
-        el("span", { class: "num", "data-label": "In others" }, percent(row.support_elsewhere)),
-        el("span", { class: "num lift", "data-label": "Lift" }, `${row.lift.toFixed(1)}×`)))))));
+  function show(offense) {
+    buttons.forEach((button, i) => button.setAttribute("aria-pressed", offenses[i] === offense));
+    const rows = byOffense.get(offense);
+    $("patterns").replaceChildren(el("table", {},
+      el("caption", {}, `${pretty(offense)}, ${count(rows[0].decisions, "conviction")}`),
+      heads("Acts in order", "In this offense", "In all others", "Lift"),
+      el("tbody", {}, rows.map((row) => el("tr", {},
+        el("td", { class: "sequence" }, patternText(row.pattern)),
+        figure(row.support, false), figure(row.support_elsewhere, true),
+        el("td", { class: "lift" }, `${row.lift < 10 ? row.lift.toFixed(1) : Math.round(row.lift)}×`))))));
+  }
+  $("offenses").replaceChildren(...buttons);
+  if (offenses.length) show(offenses[0]);
+}
+
+/** "<{A}, {B, C}>" as "A → B and C". */
+function patternText(pattern) {
+  const steps = pattern.replace(/^<|>$/g, "").split(/\},\s*\{/).map((s) => s.replace(/[{}]/g, "").split(/,\s*/).map(pretty).join(" and "));
+  return steps.flatMap((acts, i) => (i ? [" ", el("i", { "aria-label": "then" }, "→"), " ", acts] : [acts]));
 }
 
 function renderScores(rows) {
-  const splitOrder = (split) => (split.includes("cross") ? 0 : 1);
-  const sorted = [...rows].sort((a, b) =>
-    a.level.localeCompare(b.level) || splitOrder(a.split) - splitOrder(b.split)
-    || MODEL_ORDER.indexOf(a.model) - MODEL_ORDER.indexOf(b.model));
-  const best = new Map();
-  for (const row of sorted) {
-    const key = `${row.level}|${row.split}`;
-    if (!best.has(key) || row.accuracy > best.get(key)) best.set(key, row.accuracy);
-  }
-  const header = ["Predicting", "Test", "Model", "Accuracy", "Macro-F1"];
-  document.getElementById("scores").replaceChildren(
-    el("thead", {}, el("tr", {}, header.map((h, i) => el("th", { class: i > 2 ? "num" : null }, h)))),
-    el("tbody", {}, sorted.map((row, i) => {
-      const previous = sorted[i - 1];
-      const newLevel = !previous || previous.level !== row.level;
-      const newSplit = newLevel || previous.split !== row.split;
-      const classes = [row.model === "majority" ? "baseline" : "", row.accuracy === best.get(`${row.level}|${row.split}`) ? "best" : "",
-                       newLevel && i ? "level-start" : ""].filter(Boolean).join(" ");
-      return el("tr", { class: classes || null },
-        el("td", { class: "span" }, newLevel ? (row.level === "group" ? "Kind of crime" : "Exact offense") : ""),
-        el("td", { class: "span" }, newSplit ? splitName(row.split) : ""),
-        el("td", {}, MODEL_NAMES[row.model] || pretty(row.model)),
-        el("td", { class: "num" }, row.accuracy.toFixed(2)),
-        el("td", { class: "num" }, row.macro_f1.toFixed(2)));
-    })));
-}
-
-/** "<{A}, {B, C}>" as tags with arrows between the steps. */
-function patternTags(pattern) {
-  const steps = pattern.replace(/^<|>$/g, "").split(/\},\s*\{/).map((s) => s.replace(/[{}]/g, "").split(/,\s*/));
-  const nodes = [];
-  steps.forEach((acts, i) => {
-    if (i) nodes.push(el("span", { class: "arrow", "aria-label": "then" }, "→"));
-    for (const act of acts) nodes.push(el("span", { class: "tag" }, pretty(act)));
-  });
-  return nodes;
+  $("scores").replaceChildren(...[["group", "Kind of crime"], ["offense", "Exact offense"]].map(([level, title]) => {
+    const score = (model, crossValidated) => rows.find((row) => row.level === level && row.model === model && row.split.includes("cross") === crossValidated);
+    return el("table", {}, el("caption", {}, title), heads("Model", "All years, cross-validated", "Tested on 2024 and 2025"),
+      el("tbody", {}, Object.entries(MODELS).map(([model, name]) => el("tr", {}, el("th", { scope: "row" }, name),
+        [true, false].map((crossValidated) => {
+          const row = score(model, crossValidated);
+          return row ? figure(row.accuracy, model === "majority", `F1 ${row.macro_f1.toFixed(2)}`) : el("td", {});
+        })))));
+  }));
 }
 
 showExample();
-loadFindings();
+loadDemoCases().catch(() => {});
+loadFindings().catch(() => {});

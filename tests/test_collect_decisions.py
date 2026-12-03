@@ -143,3 +143,32 @@ def test_extract_text_can_drop_quotes():
     assert "Contrary to law." in with_quotes
     assert "Contrary to law." not in without_quotes
     assert len(without_quotes) < len(with_quotes)
+
+
+def test_the_case_heading_is_read_from_the_page():
+    from collect_decisions import decision_heading
+
+    html = b"""<H2>SECOND DIVISION</H2><H2 style='x'>[ G.R. No. 271191, June 02, 2026 ]</H2>
+    <H3>PEOPLE OF THE PHILIPPINES, PLAINTIFF-APPELLEE, VS. JUAN DELA CRUZ <i>Y</i> REYES, ACCUSED-APPELLANT.<br><br>D E C I S I O N</H3>
+    <div align="justify">Text.</div>"""
+
+    assert decision_heading(html) == {
+        "docket": "G.R. No. 271191", "date": "June 02, 2026",
+        "title": "PEOPLE OF THE PHILIPPINES, PLAINTIFF-APPELLEE, VS. JUAN DELA CRUZ Y REYES, ACCUSED-APPELLANT.",
+    }
+
+
+def test_a_page_without_a_case_heading_gives_empty_fields():
+    from collect_decisions import decision_heading
+
+    assert decision_heading(b"<p>Nothing here</p>") == {"docket": "", "date": "", "title": ""}
+
+
+def test_a_decision_is_returned_even_when_it_cannot_be_cached(tmp_path, monkeypatch):
+    monkeypatch.setattr(cd, "_polite_get", lambda url: b"<html></html>")
+    not_a_folder = tmp_path / "file"
+    not_a_folder.write_text("")
+
+    url = "https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/1/98765"
+
+    assert cd.download_decision(url, cache_dir=not_a_folder) == b"<html></html>"

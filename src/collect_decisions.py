@@ -127,8 +127,11 @@ def download_decision(url: str, cache_dir: Path = CACHE_DIR) -> bytes:
     if path.exists():
         return path.read_bytes()
     html = _polite_get(f"{BASE}/showdocsfriendly/1/{doc_id(url)}")
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_bytes(html)  # raw bytes, so we can re-parse later without re-downloading
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(html)  # raw bytes, so we can re-parse later without re-downloading
+    except OSError:
+        pass  # The online version of the prototype cannot write files.
     return html
 
 
@@ -154,6 +157,26 @@ def _decision_body(soup: BeautifulSoup):
     for node in list(first.previous_siblings):
         node.extract()
     return first.parent
+
+
+def decision_heading(html: bytes) -> dict:
+    """Docket number, date and title from the top of the page, e.g.
+    "[ G.R. No. 271191, June 02, 2026 ]". Empty strings when there is none."""
+    soup = BeautifulSoup(html, "lxml")
+    heading = {"docket": "", "date": "", "title": ""}
+    for h2 in soup.find_all("h2"):
+        match = re.match(r"\[\s*(.+),\s*([A-Z][a-z]+ \d{1,2}, \d{4})\s*\]$", _clean(h2.get_text(" ")))
+        if match:
+            heading["docket"], heading["date"] = match.groups()
+    h3 = soup.find("h3")
+    if h3:
+        # The title ends at the first line break; "D E C I S I O N" follows it.
+        line_break = h3.find("br")
+        if line_break:
+            for node in [line_break, *line_break.next_siblings]:
+                node.extract()
+        heading["title"] = _clean(h3.get_text(" "))
+    return heading
 
 
 def _drop_footnotes(body) -> None:

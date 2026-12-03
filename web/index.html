@@ -3,82 +3,93 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>What happened, in order · Supreme Court act sequences</title>
-  <meta name="description" content="Act sequences mined from the facts of Philippine Supreme Court criminal decisions, and the offense they predict.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 8h20M6 16h14M6 24h8' stroke='%231f1b16' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='26' cy='24' r='3' fill='%23a3361f'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=3">
+  <title>What happened, in order</title>
+  <meta name="description" content="Finds the acts in a Philippine Supreme Court criminal decision, in the order narrated, and predicts the crime.">
+  <link rel="icon" type="image/svg+xml" href="logo.svg?v=11">
+  <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=11">
 </head>
 <body>
   <a class="skip" href="#analyze">Skip to the analyzer</a>
 
-  <header class="masthead reveal">
-    <p class="kicker">CSE 15 Data Mining &middot; Philippine Supreme Court criminal decisions, 2015&ndash;2025</p>
-    <h1>What happened, in order</h1>
-    <p class="lede">
-      Give it a criminal decision of the Supreme Court. It reads the Court's account of the facts,
-      lists the acts in the order they are narrated, and predicts the offense the case ends in,
-      using patterns mined from the Court's decisions of 2015 to 2025.
-    </p>
+  <header class="bar">
+    <h1><img src="logo.svg?v=11" alt="" width="32" height="32">What happened, in order</h1>
+    <p>Finds the acts in a Supreme Court criminal decision and predicts the crime</p>
+    <nav aria-label="Page sections">
+      <a href="#patterns-title">Patterns</a>
+      <a href="#accuracy-title">Accuracy</a>
+    </nav>
   </header>
 
   <main>
-    <section id="analyze" class="workbench reveal" aria-labelledby="analyze-title">
-      <div class="column">
-        <div class="card input-card">
-          <div class="card-head">
-            <h2 id="analyze-title" class="card-title">Read a decision</h2>
-            <div class="tabs" role="tablist" aria-label="Input">
-              <button type="button" role="tab" id="tab-url" aria-selected="false" aria-controls="panel-url" tabindex="-1">E-Library link</button>
-              <button type="button" role="tab" id="tab-text" aria-selected="true" aria-controls="panel-text">Paste text</button>
+    <section id="analyze" class="desk" aria-label="Read a decision">
+      <div class="answer-side">
+        <div class="answer-inner" id="answer-inner">
+          <div class="tabs" role="tablist" aria-label="Where the decision comes from">
+            <button type="button" role="tab" id="tab-url" aria-selected="false" aria-controls="panel-url" tabindex="-1">E-Library link</button>
+            <button type="button" role="tab" id="tab-text" aria-selected="true" aria-controls="panel-text">Paste text</button>
+          </div>
+
+          <div id="panel-url" role="tabpanel" aria-labelledby="tab-url" hidden>
+            <form id="form-url" class="link-row" novalidate>
+              <label for="url" class="unseen">Decision link from the SC E-Library</label>
+              <input id="url" name="url" type="url" inputmode="url" autocomplete="off" spellcheck="false"
+                     placeholder="https://elibrary.judiciary.gov.ph/…">
+              <button type="submit" class="primary" id="url-button">Read decision</button>
+            </form>
+            <div id="demo" hidden>
+              <p class="small">Or open a 2026 decision. The models have never seen these.</p>
+              <ul id="demo-cases" class="demo-cases"></ul>
             </div>
           </div>
 
-          <form id="panel-url" role="tabpanel" aria-labelledby="tab-url" class="panel" hidden>
-            <label for="url" class="field-label">Decision link from the SC E-Library</label>
-            <input id="url" type="url" inputmode="url" autocomplete="off" spellcheck="false"
-                   placeholder="https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/1/…">
-            <p class="hint">Decisions from 2026 are new to the models, which learned from 2015&ndash;2025</p>
+          <form id="panel-text" role="tabpanel" aria-labelledby="tab-text">
+            <label for="text" class="unseen">The facts of the case</label>
+            <textarea id="text" name="text" rows="4" placeholder="Paste the facts, and the ruling that starts with WHEREFORE if you have it"></textarea>
             <div class="actions">
-              <button type="submit" class="press" id="url-button">Read decision</button>
+              <button type="submit" class="primary" id="text-button">Read text</button>
+              <p class="small" id="example-note" hidden>An example written for the demo</p>
             </div>
           </form>
 
-          <form id="panel-text" role="tabpanel" aria-labelledby="tab-text" class="panel">
-            <label for="text" class="field-label">The facts of the case</label>
-            <textarea id="text" rows="10" placeholder="Paste the facts, and the ruling that starts with WHEREFORE if you have it"></textarea>
-            <p class="hint" id="example-note" hidden>Example facts written for this demo. Replace them with the facts of a real decision</p>
-            <div class="actions">
-              <button type="submit" class="press" id="text-button">Read text <kbd>Ctrl</kbd><kbd>Enter</kbd></button>
-            </div>
-          </form>
+          <div id="prediction-slot" aria-live="polite" aria-busy="false"></div>
         </div>
-
-        <div id="prediction-slot" aria-live="polite" aria-busy="false"></div>
       </div>
 
-      <div class="column" id="sequence-slot"></div>
+      <div class="acts-side" id="sequence-slot"></div>
     </section>
 
-    <section class="findings reveal" aria-labelledby="findings-title">
-      <p class="kicker">Research questions 1 and 3</p>
-      <h2 id="findings-title">Acts that set each offense apart</h2>
-      <p class="sub">
-        For each offense, the act sequences found in at least a quarter of its decisions, ranked by lift:
-        how many times more often the sequence appears in that offense than in all other convictions.
-      </p>
-      <div id="patterns" class="ledger"></div>
+    <section class="study" aria-labelledby="patterns-title">
+      <header>
+        <h2 id="patterns-title">Acts that set each offense apart</h2>
+        <p>Each sequence appears in at least a quarter of the offense’s decisions. Lift is how many times more common it is
+          there than in all other convictions, where anything under 1% is counted as 1%.</p>
+      </header>
+      <div class="split">
+        <div id="offenses" class="offenses" role="group" aria-label="Offense"></div>
+        <div id="patterns" aria-live="polite"></div>
+      </div>
+    </section>
 
-      <h3 class="block-title">How well the act sequence predicts the offense</h3>
-      <div class="card table-card"><table id="scores"></table></div>
+    <section class="study" aria-labelledby="accuracy-title">
+      <header>
+        <h2 id="accuracy-title">How well the acts predict the crime</h2>
+        <p>Share of decisions predicted correctly. The models did not learn from the 2024 and 2025 decisions. F1 is the
+          macro-F1 score, which counts rare crimes as much as common ones.</p>
+      </header>
+      <div id="scores" class="scores"></div>
     </section>
   </main>
 
-  <footer class="colophon">
-    <p>Decisions from the Supreme Court E-Library. Acts found with a lexicon written from the decisions; offenses with a
-      lexicon built from Book Two of the Revised Penal Code and common special penal laws. Victims' names are withheld in the
-      source, as the Court requires.</p>
+  <footer class="foot">
+    <p>CSE 15 Data Mining. The study used Philippine Supreme Court criminal decisions from 2015 to 2025, from the Supreme Court
+      E-Library. Victims’ names are withheld in the source, as the Court requires.</p>
+    <p>Prototype developed by <b>John Marco Delizo</b></p>
   </footer>
 
-  <script src="app.js?v=3"></script>
+  <script src="vendor/hairline.js?v=11"></script>
+  <script src="casefile.js?v=11"></script>
+  <script src="app.js?v=11"></script>
 </body>
 </html>

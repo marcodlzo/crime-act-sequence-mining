@@ -3,7 +3,7 @@ from pathlib import Path
 import pytest
 from sklearn.linear_model import LogisticRegression
 
-from analyze_decision import DecisionAnalyzer, paragraphs_from_text
+from analyze_decision import DecisionAnalyzer, paragraphs_from_text, rule_evidence
 from predict_offense import RuleClassifier, _SklearnSequenceModel
 
 SAMPLES = Path(__file__).resolve().parents[1] / "data" / "samples"
@@ -69,8 +69,16 @@ def test_the_rule_behind_the_prediction_is_shown(analyzer):
     rule = analyzer.analyze(paragraphs_from_text(STORY))["prediction"]["offense"]["rule"]
 
     assert rule["offense"] == "MURDER"
-    assert "STABBING" in rule["acts"]
+    assert rule["evidence"] == [{"step": 0, "acts": ["STABBING"]}, {"step": 1, "acts": ["FLEEING"]}]
     assert rule["confidence"] == 1.0
+
+
+def test_acts_that_a_rule_needs_in_one_sentence_stay_together():
+    sequence = [{"FLEEING"}, {"VICTIM_DIED"}, {"VICTIM_DIED", "STABBING"}, {"ARREST"}, {"FLEEING"}]
+
+    evidence = rule_evidence(sequence, (("VICTIM_DIED", "STABBING"), ("FLEEING",)))
+
+    assert evidence == [{"step": 2, "acts": ["STABBING", "VICTIM_DIED"]}, {"step": 4, "acts": ["FLEEING"]}]
 
 
 def test_text_without_any_act_gets_no_prediction(analyzer):
@@ -96,3 +104,60 @@ def test_each_act_points_to_the_words_that_matched_it(analyzer):
     start, end = step["acts"][0]["span"]
 
     assert step["sentence"][start:end] == "stabbed"
+
+
+def test_a_prediction_under_half_probability_is_marked_as_unsure(analyzer):
+    sure = analyzer.analyze(paragraphs_from_text(STORY))["prediction"]["group"]
+    unsure = analyzer.analyze(paragraphs_from_text("The accused stabbed the victim.\n\nHe then undressed her."))["prediction"]["group"]
+
+    assert sure["sure"] is True
+    assert unsure["sure"] is (unsure["probabilities"][0]["probability"] >= 0.5)
+
+
+def verdict_of(analyzer, ruling):
+    return analyzer.analyze(paragraphs_from_text(STORY + "\n\n" + ruling + "\n\nSO ORDERED."))["verdict"]
+
+
+def test_an_acquittal_is_read_even_when_the_reversed_ruling_had_affirmed_a_conviction(analyzer):
+    verdict = verdict_of(analyzer, "WHEREFORE, the Decision of the Court of Appeals, which in turn affirmed the judgment finding the "
+                                   "accused guilty beyond reasonable doubt of murder, is REVERSED and SET ASIDE. The accused is ACQUITTED.")
+
+    assert verdict["acquitted"] is True
+    assert verdict["final_offenses"] == []
+    assert verdict["final_group"] is None
+
+
+def test_an_acquittal_on_one_count_keeps_the_conviction_the_court_affirms(analyzer):
+    verdict = verdict_of(analyzer, "WHEREFORE, the Decision is AFFIRMED with MODIFICATION. The accused is found GUILTY of homicide. "
+                                   "The accused is ACQUITTED of murder in the other case.")
+
+    assert verdict["acquitted"] is False
+    assert "HOMICIDE" in verdict["final_offenses"]
+
+
+def test_a_ruling_that_enters_a_judgment_acquitting_the_accused_is_read(analyzer):
+    verdict = verdict_of(analyzer, "ACCORDINGLY, the Motion is GRANTED. The earlier Decision is REVERSED and SET ASIDE, and a new one is "
+                                   "entered ACQUITTING the accused.")
+
+    assert verdict["acquitted"] is True
+
+
+def test_a_release_order_after_the_acquittal_does_not_hide_it(analyzer):
+    verdict = verdict_of(analyzer, "ACCORDINGLY, the Petition is GRANTED. The Decision convicting petitioner of estafa is REVERSED. "
+                                   "Petitioner is ACQUITTED.\n\nAccordingly, petitioner is ORDERED IMMEDIATELY RELEASED.")
+
+    assert verdict["acquitted"] is True
+    assert verdict["final_offenses"] == []
+
+
+def test_a_ruling_that_opens_with_for_these_reasons_is_read(analyzer):
+    verdict = verdict_of(analyzer, "FOR THESE REASONS, the appeal is DISMISSED. The accused is found GUILTY beyond reasonable doubt of robbery.")
+
+    assert verdict["final_offenses"] == ["ROBBERY"]
+
+
+def test_a_conviction_of_a_co_accused_is_kept_when_the_appellant_is_acquitted(analyzer):
+    verdict = verdict_of(analyzer, "FOR THESE REASONS, the Decision is REVERSED and SET ASIDE. The accused-appellant is ACQUITTED. "
+                                   "The other accused is found GUILTY beyond reasonable doubt of carnapping.")
+
+    assert verdict["final_offenses"] == ["CARNAPPING"]
